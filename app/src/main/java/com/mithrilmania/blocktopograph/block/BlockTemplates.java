@@ -1698,13 +1698,13 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_ACACIA_WALL_SIGN).build(), new TexPathBlockIcon("blocks/acacia_planks.png"), 0xffa85a32, false)
         });
         allTemplates.put("minecraft:acacia_wood", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ACACIA_WOOD).build(), new TexPathBlockIcon("blocks/acacia_log.png"), 0xff676056, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ACACIA_WOOD).build(), new TexPathBlockIcon("blocks/acacia_planks.png"), 0xffa85a32, false)
         });
         allTemplates.put("minecraft:allium", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_ALLIUM).build(), new TexPathBlockIcon("blocks/allium.png"), 0xff9e89b7, false)
         });
         allTemplates.put("minecraft:allow", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ALLOW).build(), new NoBlockIcon(), 0xff797d8a, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ALLOW).build(), new TexPathBlockIcon("blocks/allow.png"), 0xff44c444, false)
         });
         allTemplates.put("minecraft:amethyst_block", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_AMETHYST_BLOCK).build(), new TexPathBlockIcon("blocks/amethyst_block.png"), 0xff8561bf, false)
@@ -1737,25 +1737,25 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_AZALEA_LEAVES).build(), new TexPathBlockIcon("blocks/azalea_leaves.png"), 0xff5a722c, true)
         });
         allTemplates.put("minecraft:azalea_leaves_flowered", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_AZALEA_LEAVES_FLOWERED).build(), new NoBlockIcon(), 0xff5f8a3c, true)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_AZALEA_LEAVES_FLOWERED).build(), new TexPathBlockIcon("blocks/flowering_azalea_leaves.png"), 0xff636f3c, true)
         });
         allTemplates.put("minecraft:azure_bluet", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_AZURE_BLUET).build(), new TexPathBlockIcon("blocks/azure_bluet.png"), 0xffa9cc7f, false)
         });
         allTemplates.put("minecraft:bamboo", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BAMBOO).build(), new TexPathBlockIcon("blocks/bamboo_planks.png"), 0xffc1ad50, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BAMBOO).build(), new TexPathBlockIcon("blocks/bamboo_stage0.png"), 0xff5c5923, false)
         });
         allTemplates.put("minecraft:bamboo_block", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_BAMBOO_BLOCK).build(), new TexPathBlockIcon("blocks/bamboo_block.png"), 0xff7f9039, false)
         });
         allTemplates.put("minecraft:bamboo_button", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BAMBOO_BUTTON).build(), new TexPathBlockIcon("blocks/bamboo_planks.png"), 0xffc1ad50, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BAMBOO_BUTTON).build(), new TexPathBlockIcon("blocks/bamboo_stage0.png"), 0xff5c5923, false)
         });
         allTemplates.put("minecraft:bamboo_door", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_BAMBOO_DOOR).build(), new TexPathBlockIcon("blocks/bamboo_door_top.png"), 0xffbfab51, false)
         });
         allTemplates.put("minecraft:bamboo_double_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BAMBOO_DOUBLE_SLAB).build(), new TexPathBlockIcon("blocks/bamboo_planks.png"), 0xffc1ad50, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BAMBOO_DOUBLE_SLAB).build(), new TexPathBlockIcon("blocks/bamboo_stage0.png"), 0xff5c5923, false)
         });
         allTemplates.put("minecraft:bamboo_fence", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_BAMBOO_FENCE).build(), new TexPathBlockIcon("blocks/bamboo_fence.png"), 0xffceba59, false)
@@ -1764,7 +1764,7 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_BAMBOO_FENCE_GATE).build(), new TexPathBlockIcon("blocks/bamboo_fence_gate.png"), 0xffceb956, false)
         });
         allTemplates.put("minecraft:bamboo_hanging_sign", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BAMBOO_HANGING_SIGN).build(), new TexPathBlockIcon("blocks/bamboo_planks.png"), 0xffc1ad50, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BAMBOO_HANGING_SIGN).build(), new TexPathBlockIcon("blocks/bamboo_stage0.png"), 0xff5c5923, false)
         });
         allTemplates.put("minecraft:bamboo_mosaic", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_BAMBOO_MOSAIC).build(), new TexPathBlockIcon("blocks/bamboo_mosaic.png"), 0xffbeaa4e, false)
@@ -1782,34 +1782,34 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_BAMBOO_PLANKS).build(), new TexPathBlockIcon("blocks/bamboo_planks.png"), 0xffc1ad50, false)
         });
         allTemplates.put("minecraft:bamboo_pressure_plate", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BAMBOO_PRESSURE_PLATE).build(), new TexPathBlockIcon("blocks/bamboo_planks.png"), 0xffc1ad50, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BAMBOO_PRESSURE_PLATE).build(), new TexPathBlockIcon("blocks/bamboo_stage0.png"), 0xff5c5923, false)
         });
         allTemplates.put("minecraft:bamboo_sapling", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BAMBOO_SAPLING).build(), new NoBlockIcon(), 0xff7a9c3a, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BAMBOO_SAPLING).build(), new TexPathBlockIcon("blocks/bamboo_stage0.png"), 0xff5c5923, false)
         });
         allTemplates.put("minecraft:bamboo_shelf", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BAMBOO_SHELF).build(), new TexPathBlockIcon("blocks/bamboo_planks.png"), 0xffc1ad50, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BAMBOO_SHELF).build(), new TexPathBlockIcon("blocks/bamboo_stage0.png"), 0xff5c5923, false)
         });
         allTemplates.put("minecraft:bamboo_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BAMBOO_SLAB).build(), new TexPathBlockIcon("blocks/bamboo_planks.png"), 0xffc1ad50, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BAMBOO_SLAB).build(), new TexPathBlockIcon("blocks/bamboo_stage0.png"), 0xff5c5923, false)
         });
         allTemplates.put("minecraft:bamboo_stairs", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BAMBOO_STAIRS).build(), new TexPathBlockIcon("blocks/bamboo_planks.png"), 0xffc1ad50, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BAMBOO_STAIRS).build(), new TexPathBlockIcon("blocks/bamboo_stage0.png"), 0xff5c5923, false)
         });
         allTemplates.put("minecraft:bamboo_standing_sign", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BAMBOO_STANDING_SIGN).build(), new TexPathBlockIcon("blocks/bamboo_planks.png"), 0xffc1ad50, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BAMBOO_STANDING_SIGN).build(), new TexPathBlockIcon("blocks/bamboo_stage0.png"), 0xff5c5923, false)
         });
         allTemplates.put("minecraft:bamboo_trapdoor", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_BAMBOO_TRAPDOOR).build(), new TexPathBlockIcon("blocks/bamboo_trapdoor.png"), 0xffc6b355, false)
         });
         allTemplates.put("minecraft:bamboo_wall_sign", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BAMBOO_WALL_SIGN).build(), new TexPathBlockIcon("blocks/bamboo_planks.png"), 0xffc1ad50, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BAMBOO_WALL_SIGN).build(), new TexPathBlockIcon("blocks/bamboo_stage0.png"), 0xff5c5923, false)
         });
         allTemplates.put("minecraft:barrel", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_BARREL).build(), new TexPathBlockIcon("blocks/barrel_top.png"), 0xff86643a, false)
         });
         allTemplates.put("minecraft:barrier", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BARRIER).build(), new NoBlockIcon(), 0xffa77e7a, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BARRIER).build(), new TexPathBlockIcon("blocks/barrier.png"), 0xffe03434, false)
         });
         allTemplates.put("minecraft:basalt", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_BASALT).build(), new TexPathBlockIcon("blocks/basalt_top.png"), 0xff505156, false)
@@ -1860,16 +1860,16 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_BIRCH_WALL_SIGN).build(), new TexPathBlockIcon("blocks/birch_planks.png"), 0xffc0af79, false)
         });
         allTemplates.put("minecraft:birch_wood", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BIRCH_WOOD).build(), new TexPathBlockIcon("blocks/birch_log.png"), 0xffd8d7d2, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BIRCH_WOOD).build(), new TexPathBlockIcon("blocks/birch_planks.png"), 0xffc0af79, false)
         });
         allTemplates.put("minecraft:black_candle", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_BLACK_CANDLE).build(), new TexPathBlockIcon("blocks/black_candle.png"), 0xff262439, false)
         });
         allTemplates.put("minecraft:black_candle_cake", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BLACK_CANDLE_CAKE).build(), new NoBlockIcon(), 0xff9a8f9c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BLACK_CANDLE_CAKE).build(), new TexPathBlockIcon("blocks/black_candle.png"), 0xff262439, false)
         });
         allTemplates.put("minecraft:black_carpet", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BLACK_CARPET).build(), new NoBlockIcon(), 0xff7b7487, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BLACK_CARPET).build(), new TexPathBlockIcon("blocks/black_wool.png"), 0xff141519, false)
         });
         allTemplates.put("minecraft:black_concrete", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_BLACK_CONCRETE).build(), new TexPathBlockIcon("blocks/black_concrete.png"), 0xff080a0f, false)
@@ -1914,10 +1914,10 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_BLUE_CANDLE).build(), new TexPathBlockIcon("blocks/blue_candle.png"), 0xff394ca1, false)
         });
         allTemplates.put("minecraft:blue_candle_cake", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BLUE_CANDLE_CAKE).build(), new NoBlockIcon(), 0xff758f7b, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BLUE_CANDLE_CAKE).build(), new TexPathBlockIcon("blocks/blue_candle.png"), 0xff394ca1, false)
         });
         allTemplates.put("minecraft:blue_carpet", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BLUE_CARPET).build(), new NoBlockIcon(), 0xff80818c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BLUE_CARPET).build(), new TexPathBlockIcon("blocks/blue_wool.png"), 0xff35399d, false)
         });
         allTemplates.put("minecraft:blue_concrete", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_BLUE_CONCRETE).build(), new TexPathBlockIcon("blocks/blue_concrete.png"), 0xff2c2e8f, false)
@@ -1944,7 +1944,7 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_BLUE_WOOL).build(), new TexPathBlockIcon("blocks/blue_wool.png"), 0xff35399d, false)
         });
         allTemplates.put("minecraft:border_block", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BORDER_BLOCK).build(), new NoBlockIcon(), 0xffaa9aac, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BORDER_BLOCK).build(), new TexPathBlockIcon("blocks/border.png"), 0xffb5392f, false)
         });
         allTemplates.put("minecraft:brain_coral", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_BRAIN_CORAL).build(), new TexPathBlockIcon("blocks/brain_coral.png"), 0xffc55498, false)
@@ -1956,25 +1956,25 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_BRAIN_CORAL_FAN).build(), new TexPathBlockIcon("blocks/brain_coral_fan.png"), 0xffca5499, false)
         });
         allTemplates.put("minecraft:brain_coral_wall_fan", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BRAIN_CORAL_WALL_FAN).build(), new NoBlockIcon(), 0xff857fa8, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BRAIN_CORAL_WALL_FAN).build(), new TexPathBlockIcon("blocks/brain_coral_fan.png"), 0xffca5499, false)
         });
         allTemplates.put("minecraft:brick_double_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BRICK_DOUBLE_SLAB).build(), new TexPathBlockIcon("blocks/bricks.png"), 0xff966153, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BRICK_DOUBLE_SLAB).build(), new TexPathBlockIcon("blocks/brick.png"), 0xff926356, false)
         });
         allTemplates.put("minecraft:brick_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BRICK_SLAB).build(), new TexPathBlockIcon("blocks/bricks.png"), 0xff966153, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BRICK_SLAB).build(), new TexPathBlockIcon("blocks/brick.png"), 0xff926356, false)
         });
         allTemplates.put("minecraft:brick_wall", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BRICK_WALL).build(), new TexPathBlockIcon("blocks/bricks.png"), 0xff966153, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BRICK_WALL).build(), new TexPathBlockIcon("blocks/brick.png"), 0xff926356, false)
         });
         allTemplates.put("minecraft:brown_candle", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_BROWN_CANDLE).build(), new TexPathBlockIcon("blocks/brown_candle.png"), 0xff6f4629, false)
         });
         allTemplates.put("minecraft:brown_candle_cake", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BROWN_CANDLE_CAKE).build(), new NoBlockIcon(), 0xff91aa99, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BROWN_CANDLE_CAKE).build(), new TexPathBlockIcon("blocks/brown_candle.png"), 0xff6f4629, false)
         });
         allTemplates.put("minecraft:brown_carpet", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BROWN_CARPET).build(), new NoBlockIcon(), 0xffa47f90, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BROWN_CARPET).build(), new TexPathBlockIcon("blocks/brown_wool.png"), 0xff724728, false)
         });
         allTemplates.put("minecraft:brown_concrete", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_BROWN_CONCRETE).build(), new TexPathBlockIcon("blocks/brown_concrete.png"), 0xff603b1f, false)
@@ -1998,7 +1998,7 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_BROWN_WOOL).build(), new TexPathBlockIcon("blocks/brown_wool.png"), 0xff724728, false)
         });
         allTemplates.put("minecraft:bubble_column", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BUBBLE_COLUMN).build(), new NoBlockIcon(), 0xff9989a2, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BUBBLE_COLUMN).build(), new TexPathBlockIcon("blocks/water_still.png"), 0xff7287fd, false)
         });
         allTemplates.put("minecraft:bubble_coral", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_BUBBLE_CORAL).build(), new TexPathBlockIcon("blocks/bubble_coral.png"), 0xffa1179f, false)
@@ -2010,16 +2010,16 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_BUBBLE_CORAL_FAN).build(), new TexPathBlockIcon("blocks/bubble_coral_fan.png"), 0xffa0209f, false)
         });
         allTemplates.put("minecraft:bubble_coral_wall_fan", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BUBBLE_CORAL_WALL_FAN).build(), new NoBlockIcon(), 0xffaf9d7f, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BUBBLE_CORAL_WALL_FAN).build(), new TexPathBlockIcon("blocks/bubble_coral_fan.png"), 0xffa0209f, false)
         });
         allTemplates.put("minecraft:budding_amethyst", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_BUDDING_AMETHYST).build(), new TexPathBlockIcon("blocks/budding_amethyst.png"), 0xff8460ba, false)
         });
         allTemplates.put("minecraft:bush", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BUSH).build(), new NoBlockIcon(), 0xff987795, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_BUSH).build(), new TexPathBlockIcon("blocks/bush.png"), 0xff777877, false)
         });
         allTemplates.put("minecraft:cactus_flower", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CACTUS_FLOWER).build(), new NoBlockIcon(), 0xff9d9a8e, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CACTUS_FLOWER).build(), new TexPathBlockIcon("blocks/cactus_flower.png"), 0xffd17887, false)
         });
         allTemplates.put("minecraft:calcite", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_CALCITE).build(), new TexPathBlockIcon("blocks/calcite.png"), 0xffdfe0dc, false)
@@ -2028,7 +2028,7 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_CALIBRATED_SCULK_SENSOR).build(), new TexPathBlockIcon("blocks/calibrated_sculk_sensor_top.png"), 0xff1b4f64, false)
         });
         allTemplates.put("minecraft:camera", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CAMERA).build(), new NoBlockIcon(), 0xff957c8c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CAMERA).build(), new TexPathBlockIcon("blocks/camera_top.png"), 0xff363636, false)
         });
         allTemplates.put("minecraft:campfire", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_CAMPFIRE).build(), new TexPathBlockIcon("blocks/campfire_log.png"), 0xff4f4a43, false)
@@ -2046,13 +2046,13 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_CAVE_VINES).build(), new TexPathBlockIcon("blocks/cave_vines.png"), 0xff5a6d28, false)
         });
         allTemplates.put("minecraft:cave_vines_body_with_berries", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CAVE_VINES_BODY_WITH_BERRIES).build(), new NoBlockIcon(), 0xff809f99, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CAVE_VINES_BODY_WITH_BERRIES).build(), new TexPathBlockIcon("blocks/cave_vines_lit.png"), 0xff697029, false)
         });
         allTemplates.put("minecraft:cave_vines_head_with_berries", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CAVE_VINES_HEAD_WITH_BERRIES).build(), new NoBlockIcon(), 0xff82a1a5, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CAVE_VINES_HEAD_WITH_BERRIES).build(), new TexPathBlockIcon("blocks/cave_vines_lit.png"), 0xff697029, false)
         });
         allTemplates.put("minecraft:chalkboard", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CHALKBOARD).build(), new NoBlockIcon(), 0xff9b7295, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CHALKBOARD).build(), new TexPathBlockIcon("blocks/black_concrete.png"), 0xff080a0f, false)
         });
         allTemplates.put("minecraft:cherry_button", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_CHERRY_BUTTON).build(), new TexPathBlockIcon("blocks/cherry_planks.png"), 0xffe2b2ac, false)
@@ -2106,7 +2106,7 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_CHERRY_WALL_SIGN).build(), new TexPathBlockIcon("blocks/cherry_planks.png"), 0xffe2b2ac, false)
         });
         allTemplates.put("minecraft:cherry_wood", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CHERRY_WOOD).build(), new TexPathBlockIcon("blocks/cherry_log.png"), 0xff36212c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CHERRY_WOOD).build(), new TexPathBlockIcon("blocks/cherry_planks.png"), 0xffe2b2ac, false)
         });
         allTemplates.put("minecraft:chipped_anvil", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_CHIPPED_ANVIL).build(), new TexPathBlockIcon("blocks/chipped_anvil_top.png"), 0xff484848, false)
@@ -2117,7 +2117,7 @@ public class BlockTemplates {
     }
     private static void initGenerated1() {
         allTemplates.put("minecraft:chiseled_cinnabar", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CHISELED_CINNABAR).build(), new NoBlockIcon(), 0xff9b2f2f, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CHISELED_CINNABAR).build(), new TexPathBlockIcon("blocks/chiseled_cinnabar.png"), 0xff711d1d, false)
         });
         allTemplates.put("minecraft:chiseled_copper", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_CHISELED_COPPER).build(), new TexPathBlockIcon("blocks/chiseled_copper.png"), 0xffb86449, false)
@@ -2138,7 +2138,7 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_CHISELED_RED_SANDSTONE).build(), new TexPathBlockIcon("blocks/chiseled_red_sandstone.png"), 0xffb7601b, false)
         });
         allTemplates.put("minecraft:chiseled_resin_bricks", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CHISELED_RESIN_BRICKS).build(), new NoBlockIcon(), 0xffd97a24, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CHISELED_RESIN_BRICKS).build(), new TexPathBlockIcon("blocks/chiseled_resin_bricks.png"), 0xffc85418, false)
         });
         allTemplates.put("minecraft:chiseled_sandstone", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_CHISELED_SANDSTONE).build(), new TexPathBlockIcon("blocks/chiseled_sandstone.png"), 0xffd8ca9b, false)
@@ -2147,7 +2147,7 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_CHISELED_STONE_BRICKS).build(), new TexPathBlockIcon("blocks/chiseled_stone_bricks.png"), 0xff777677, false)
         });
         allTemplates.put("minecraft:chiseled_sulfur", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CHISELED_SULFUR).build(), new NoBlockIcon(), 0xffd9c95c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CHISELED_SULFUR).build(), new TexPathBlockIcon("blocks/chiseled_sulfur.png"), 0xffb9a53c, false)
         });
         allTemplates.put("minecraft:chiseled_tuff", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_CHISELED_TUFF).build(), new TexPathBlockIcon("blocks/chiseled_tuff.png"), 0xff595e56, false)
@@ -2156,40 +2156,40 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_CHISELED_TUFF_BRICKS).build(), new TexPathBlockIcon("blocks/chiseled_tuff_bricks.png"), 0xff62675f, false)
         });
         allTemplates.put("minecraft:cinnabar", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CINNABAR).build(), new NoBlockIcon(), 0xff9b2f2f, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CINNABAR).build(), new TexPathBlockIcon("blocks/cinnabar.png"), 0xff9b2f2f, false)
         });
         allTemplates.put("minecraft:cinnabar_brick_double_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CINNABAR_BRICK_DOUBLE_SLAB).build(), new NoBlockIcon(), 0xff9b2f2f, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CINNABAR_BRICK_DOUBLE_SLAB).build(), new TexPathBlockIcon("blocks/cinnabar_bricks.png"), 0xff7c1b1b, false)
         });
         allTemplates.put("minecraft:cinnabar_brick_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CINNABAR_BRICK_SLAB).build(), new NoBlockIcon(), 0xff9b2f2f, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CINNABAR_BRICK_SLAB).build(), new TexPathBlockIcon("blocks/cinnabar_bricks.png"), 0xff7c1b1b, false)
         });
         allTemplates.put("minecraft:cinnabar_brick_stairs", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CINNABAR_BRICK_STAIRS).build(), new NoBlockIcon(), 0xff9b2f2f, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CINNABAR_BRICK_STAIRS).build(), new TexPathBlockIcon("blocks/cinnabar_bricks.png"), 0xff7c1b1b, false)
         });
         allTemplates.put("minecraft:cinnabar_brick_wall", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CINNABAR_BRICK_WALL).build(), new NoBlockIcon(), 0xff9b2f2f, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CINNABAR_BRICK_WALL).build(), new TexPathBlockIcon("blocks/cinnabar_bricks.png"), 0xff7c1b1b, false)
         });
         allTemplates.put("minecraft:cinnabar_bricks", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CINNABAR_BRICKS).build(), new NoBlockIcon(), 0xff9b2f2f, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CINNABAR_BRICKS).build(), new TexPathBlockIcon("blocks/cinnabar_bricks.png"), 0xff7c1b1b, false)
         });
         allTemplates.put("minecraft:cinnabar_double_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CINNABAR_DOUBLE_SLAB).build(), new NoBlockIcon(), 0xff9b2f2f, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CINNABAR_DOUBLE_SLAB).build(), new TexPathBlockIcon("blocks/cinnabar.png"), 0xff9b2f2f, false)
         });
         allTemplates.put("minecraft:cinnabar_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CINNABAR_SLAB).build(), new NoBlockIcon(), 0xff9b2f2f, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CINNABAR_SLAB).build(), new TexPathBlockIcon("blocks/cinnabar.png"), 0xff9b2f2f, false)
         });
         allTemplates.put("minecraft:cinnabar_stairs", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CINNABAR_STAIRS).build(), new NoBlockIcon(), 0xff9b2f2f, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CINNABAR_STAIRS).build(), new TexPathBlockIcon("blocks/cinnabar.png"), 0xff9b2f2f, false)
         });
         allTemplates.put("minecraft:cinnabar_wall", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CINNABAR_WALL).build(), new NoBlockIcon(), 0xff9b2f2f, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CINNABAR_WALL).build(), new TexPathBlockIcon("blocks/cinnabar.png"), 0xff9b2f2f, false)
         });
         allTemplates.put("minecraft:client_request_placeholder_block", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CLIENT_REQUEST_PLACEHOLDER_BLOCK).build(), new NoBlockIcon(), 0xff8d869d, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CLIENT_REQUEST_PLACEHOLDER_BLOCK).build(), new TexPathBlockIcon("blocks/client_request_placeholder_block.png"), 0xff9050c0, false)
         });
         allTemplates.put("minecraft:closed_eyeblossom", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CLOSED_EYEBLOSSOM).build(), new NoBlockIcon(), 0xff75a27a, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CLOSED_EYEBLOSSOM).build(), new TexPathBlockIcon("blocks/closed_eyeblossom.png"), 0xff6c6265, false)
         });
         allTemplates.put("minecraft:coarse_dirt", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_COARSE_DIRT).build(), new TexPathBlockIcon("blocks/coarse_dirt.png"), 0xff77553b, false)
@@ -2210,37 +2210,37 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_COBBLED_DEEPSLATE_WALL).build(), new TexPathBlockIcon("blocks/cobbled_deepslate.png"), 0xff4d4d50, false)
         });
         allTemplates.put("minecraft:cobblestone_double_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_COBBLESTONE_DOUBLE_SLAB).build(), new TexPathBlockIcon("blocks/cobblestone.png"), 0xff7f7f7f, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_COBBLESTONE_DOUBLE_SLAB).build(), new TexPathBlockIcon("blocks/cobblestone.png"), 0xff7a7a7a, false)
         });
         allTemplates.put("minecraft:cobblestone_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_COBBLESTONE_SLAB).build(), new TexPathBlockIcon("blocks/cobblestone.png"), 0xff7f7f7f, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_COBBLESTONE_SLAB).build(), new TexPathBlockIcon("blocks/cobblestone.png"), 0xff7a7a7a, false)
         });
         allTemplates.put("minecraft:colored_torch_blue", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_COLORED_TORCH_BLUE).build(), new NoBlockIcon(), 0xff8a9f8d, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_COLORED_TORCH_BLUE).build(), new TexPathBlockIcon("blocks/soul_torch.png"), 0xff6d7359, false)
         });
         allTemplates.put("minecraft:colored_torch_green", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_COLORED_TORCH_GREEN).build(), new NoBlockIcon(), 0xff737e99, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_COLORED_TORCH_GREEN).build(), new TexPathBlockIcon("blocks/torch.png"), 0xff8a713f, false)
         });
         allTemplates.put("minecraft:colored_torch_purple", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_COLORED_TORCH_PURPLE).build(), new NoBlockIcon(), 0xffac7cad, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_COLORED_TORCH_PURPLE).build(), new TexPathBlockIcon("blocks/torch.png"), 0xff8a713f, false)
         });
         allTemplates.put("minecraft:colored_torch_red", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_COLORED_TORCH_RED).build(), new NoBlockIcon(), 0xff81a499, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_COLORED_TORCH_RED).build(), new TexPathBlockIcon("blocks/redstone_torch.png"), 0xffab4f2c, false)
         });
         allTemplates.put("minecraft:command_block", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_COMMAND_BLOCK).build(), new TexPathBlockIcon("blocks/command_block_side.png"), 0xffb1856b, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_COMMAND_BLOCK).build(), new TexPathBlockIcon("blocks/command_block.png"), 0xffb2896f, false)
         });
         allTemplates.put("minecraft:composter", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_COMPOSTER).build(), new TexPathBlockIcon("blocks/composter_top.png"), 0xff986233, false)
         });
         allTemplates.put("minecraft:compound_creator", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_COMPOUND_CREATOR).build(), new NoBlockIcon(), 0xff888691, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_COMPOUND_CREATOR).build(), new TexPathBlockIcon("blocks/brewing_stand.png"), 0xff7c6751, false)
         });
         allTemplates.put("minecraft:conduit", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_CONDUIT).build(), new TexPathBlockIcon("blocks/conduit.png"), 0xff9f8b71, false)
         });
         allTemplates.put("minecraft:copper_bars", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_COPPER_BARS).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_COPPER_BARS).build(), new TexPathBlockIcon("blocks/copper_bars.png"), 0xff9b5037, false)
         });
         allTemplates.put("minecraft:copper_block", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_COPPER_BLOCK).build(), new TexPathBlockIcon("blocks/copper_block.png"), 0xffc06b4f, false)
@@ -2249,28 +2249,28 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_COPPER_BULB).build(), new TexPathBlockIcon("blocks/copper_bulb.png"), 0xff9c5639, false)
         });
         allTemplates.put("minecraft:copper_chain", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_COPPER_CHAIN).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_COPPER_CHAIN).build(), new TexPathBlockIcon("blocks/copper_chain.png"), 0xff974f36, false)
         });
         allTemplates.put("minecraft:copper_chest", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_COPPER_CHEST).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_COPPER_CHEST).build(), new TexPathBlockIcon("blocks/copper_block.png"), 0xffc06b4f, false)
         });
         allTemplates.put("minecraft:copper_door", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_COPPER_DOOR).build(), new TexPathBlockIcon("blocks/copper_door_top.png"), 0xffc06d52, false)
         });
         allTemplates.put("minecraft:copper_golem_statue", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_COPPER_GOLEM_STATUE).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_COPPER_GOLEM_STATUE).build(), new TexPathBlockIcon("blocks/copper_block.png"), 0xffc06b4f, false)
         });
         allTemplates.put("minecraft:copper_grate", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_COPPER_GRATE).build(), new TexPathBlockIcon("blocks/copper_grate.png"), 0xffbf6b4f, false)
         });
         allTemplates.put("minecraft:copper_lantern", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_COPPER_LANTERN).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_COPPER_LANTERN).build(), new TexPathBlockIcon("blocks/copper_lantern.png"), 0xff9e6c4b, false)
         });
         allTemplates.put("minecraft:copper_ore", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_COPPER_ORE).build(), new TexPathBlockIcon("blocks/copper_ore.png"), 0xff7c7d78, false)
         });
         allTemplates.put("minecraft:copper_torch", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_COPPER_TORCH).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_COPPER_TORCH).build(), new TexPathBlockIcon("blocks/copper_torch.png"), 0xff756d49, false)
         });
         allTemplates.put("minecraft:copper_trapdoor", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_COPPER_TRAPDOOR).build(), new TexPathBlockIcon("blocks/copper_trapdoor.png"), 0xffbe6a4f, false)
@@ -2297,10 +2297,10 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_CRAFTER).build(), new TexPathBlockIcon("blocks/crafter_top.png"), 0xff706263, false)
         });
         allTemplates.put("minecraft:creaking_heart", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CREAKING_HEART).build(), new NoBlockIcon(), 0xff999471, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CREAKING_HEART).build(), new TexPathBlockIcon("blocks/creaking_heart.png"), 0xff52443f, false)
         });
         allTemplates.put("minecraft:creeper_head", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CREEPER_HEAD).build(), new NoBlockIcon(), 0xff81987f, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CREEPER_HEAD).build(), new TexPathBlockIcon("blocks/creeper_head.png"), 0xff4a9036, false)
         });
         allTemplates.put("minecraft:crimson_button", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_CRIMSON_BUTTON).build(), new TexPathBlockIcon("blocks/crimson_planks.png"), 0xff653046, false)
@@ -2324,7 +2324,7 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_CRIMSON_HANGING_SIGN).build(), new TexPathBlockIcon("blocks/crimson_planks.png"), 0xff653046, false)
         });
         allTemplates.put("minecraft:crimson_hyphae", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CRIMSON_HYPHAE).build(), new NoBlockIcon(), 0xff7a2a3a, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CRIMSON_HYPHAE).build(), new TexPathBlockIcon("blocks/crimson_planks.png"), 0xff653046, false)
         });
         allTemplates.put("minecraft:crimson_nylium", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_CRIMSON_NYLIUM).build(), new TexPathBlockIcon("blocks/crimson_nylium.png"), 0xff821f1f, false)
@@ -2393,10 +2393,10 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_CYAN_CANDLE).build(), new TexPathBlockIcon("blocks/cyan_candle.png"), 0xff117b7b, false)
         });
         allTemplates.put("minecraft:cyan_candle_cake", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CYAN_CANDLE_CAKE).build(), new NoBlockIcon(), 0xff7e8497, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CYAN_CANDLE_CAKE).build(), new TexPathBlockIcon("blocks/cyan_candle.png"), 0xff117b7b, false)
         });
         allTemplates.put("minecraft:cyan_carpet", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CYAN_CARPET).build(), new NoBlockIcon(), 0xff97a5a1, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_CYAN_CARPET).build(), new TexPathBlockIcon("blocks/cyan_wool.png"), 0xff158991, false)
         });
         allTemplates.put("minecraft:cyan_concrete", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_CYAN_CONCRETE).build(), new TexPathBlockIcon("blocks/cyan_concrete.png"), 0xff157788, false)
@@ -2453,7 +2453,7 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_DARK_OAK_SLAB).build(), new TexPathBlockIcon("blocks/dark_oak_planks.png"), 0xff422b14, false)
         });
         allTemplates.put("minecraft:dark_oak_wood", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_DARK_OAK_WOOD).build(), new TexPathBlockIcon("blocks/dark_oak_log.png"), 0xff3c2e1a, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_DARK_OAK_WOOD).build(), new TexPathBlockIcon("blocks/dark_oak_planks.png"), 0xff422b14, false)
         });
         allTemplates.put("minecraft:dark_prismarine", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_DARK_PRISMARINE).build(), new TexPathBlockIcon("blocks/dark_prismarine.png"), 0xff335b4b, false)
@@ -2465,10 +2465,10 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_DARK_PRISMARINE_SLAB).build(), new TexPathBlockIcon("blocks/dark_prismarine.png"), 0xff335b4b, false)
         });
         allTemplates.put("minecraft:darkoak_standing_sign", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_DARKOAK_STANDING_SIGN).build(), new NoBlockIcon(), 0xffa480ae, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_DARKOAK_STANDING_SIGN).build(), new TexPathBlockIcon("blocks/dark_oak_planks.png"), 0xff422b14, false)
         });
         allTemplates.put("minecraft:darkoak_wall_sign", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_DARKOAK_WALL_SIGN).build(), new NoBlockIcon(), 0xffa6ad91, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_DARKOAK_WALL_SIGN).build(), new TexPathBlockIcon("blocks/dark_oak_planks.png"), 0xff422b14, false)
         });
         allTemplates.put("minecraft:dead_brain_coral", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_DEAD_BRAIN_CORAL).build(), new TexPathBlockIcon("blocks/dead_brain_coral.png"), 0xff857d78, false)
@@ -2480,7 +2480,7 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_DEAD_BRAIN_CORAL_FAN).build(), new TexPathBlockIcon("blocks/dead_brain_coral_fan.png"), 0xff847d79, false)
         });
         allTemplates.put("minecraft:dead_brain_coral_wall_fan", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_DEAD_BRAIN_CORAL_WALL_FAN).build(), new NoBlockIcon(), 0xff809390, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_DEAD_BRAIN_CORAL_WALL_FAN).build(), new TexPathBlockIcon("blocks/dead_brain_coral_fan.png"), 0xff847d79, false)
         });
         allTemplates.put("minecraft:dead_bubble_coral", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_DEAD_BUBBLE_CORAL).build(), new TexPathBlockIcon("blocks/dead_bubble_coral.png"), 0xff847c78, false)
@@ -2492,7 +2492,7 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_DEAD_BUBBLE_CORAL_FAN).build(), new TexPathBlockIcon("blocks/dead_bubble_coral_fan.png"), 0xff8c8682, false)
         });
         allTemplates.put("minecraft:dead_bubble_coral_wall_fan", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_DEAD_BUBBLE_CORAL_WALL_FAN).build(), new NoBlockIcon(), 0xff9487a1, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_DEAD_BUBBLE_CORAL_WALL_FAN).build(), new TexPathBlockIcon("blocks/dead_bubble_coral_fan.png"), 0xff8c8682, false)
         });
         allTemplates.put("minecraft:dead_fire_coral", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_DEAD_FIRE_CORAL).build(), new TexPathBlockIcon("blocks/dead_fire_coral.png"), 0xff88807c, false)
@@ -2504,7 +2504,7 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_DEAD_FIRE_CORAL_FAN).build(), new TexPathBlockIcon("blocks/dead_fire_coral_fan.png"), 0xff7c7672, false)
         });
         allTemplates.put("minecraft:dead_fire_coral_wall_fan", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_DEAD_FIRE_CORAL_WALL_FAN).build(), new NoBlockIcon(), 0xffaa7086, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_DEAD_FIRE_CORAL_WALL_FAN).build(), new TexPathBlockIcon("blocks/dead_fire_coral_fan.png"), 0xff7c7672, false)
         });
         allTemplates.put("minecraft:dead_horn_coral", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_DEAD_HORN_CORAL).build(), new TexPathBlockIcon("blocks/dead_horn_coral.png"), 0xff8e8781, false)
@@ -2516,7 +2516,7 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_DEAD_HORN_CORAL_FAN).build(), new TexPathBlockIcon("blocks/dead_horn_coral_fan.png"), 0xff867d79, false)
         });
         allTemplates.put("minecraft:dead_horn_coral_wall_fan", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_DEAD_HORN_CORAL_WALL_FAN).build(), new NoBlockIcon(), 0xff7da593, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_DEAD_HORN_CORAL_WALL_FAN).build(), new TexPathBlockIcon("blocks/dead_horn_coral_fan.png"), 0xff867d79, false)
         });
         allTemplates.put("minecraft:dead_tube_coral", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_DEAD_TUBE_CORAL).build(), new TexPathBlockIcon("blocks/dead_tube_coral.png"), 0xff766f6b, false)
@@ -2528,10 +2528,10 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_DEAD_TUBE_CORAL_FAN).build(), new TexPathBlockIcon("blocks/dead_tube_coral_fan.png"), 0xff807a76, false)
         });
         allTemplates.put("minecraft:dead_tube_coral_wall_fan", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_DEAD_TUBE_CORAL_WALL_FAN).build(), new NoBlockIcon(), 0xff9c78a7, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_DEAD_TUBE_CORAL_WALL_FAN).build(), new TexPathBlockIcon("blocks/dead_tube_coral_fan.png"), 0xff807a76, false)
         });
         allTemplates.put("minecraft:decorated_pot", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_DECORATED_POT).build(), new NoBlockIcon(), 0xff7d84ac, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_DECORATED_POT).build(), new TexPathBlockIcon("blocks/flower_pot.png"), 0xff764133, false)
         });
         allTemplates.put("minecraft:deepslate", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_DEEPSLATE).build(), new TexPathBlockIcon("blocks/deepslate.png"), 0xff505052, false)
@@ -2593,16 +2593,16 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_DEEPSLATE_TILES).build(), new TexPathBlockIcon("blocks/deepslate_tiles.png"), 0xff363637, false)
         });
         allTemplates.put("minecraft:deny", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_DENY).build(), new NoBlockIcon(), 0xff7ca89f, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_DENY).build(), new TexPathBlockIcon("blocks/deny.png"), 0xffe04444, false)
         });
         allTemplates.put("minecraft:deprecated_anvil", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_DEPRECATED_ANVIL).build(), new NoBlockIcon(), 0xff708da2, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_DEPRECATED_ANVIL).build(), new TexPathBlockIcon("blocks/anvil.png"), 0xff444444, false)
         });
         allTemplates.put("minecraft:deprecated_purpur_block_1", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_DEPRECATED_PURPUR_BLOCK_1).build(), new NoBlockIcon(), 0xff9ca293, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_DEPRECATED_PURPUR_BLOCK_1).build(), new TexPathBlockIcon("blocks/purpur_block.png"), 0xffa679a6, false)
         });
         allTemplates.put("minecraft:deprecated_purpur_block_2", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_DEPRECATED_PURPUR_BLOCK_2).build(), new NoBlockIcon(), 0xff9da293, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_DEPRECATED_PURPUR_BLOCK_2).build(), new TexPathBlockIcon("blocks/purpur_block.png"), 0xffa679a6, false)
         });
         allTemplates.put("minecraft:diorite", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_DIORITE).build(), new TexPathBlockIcon("blocks/diorite.png"), 0xffbcbcbc, false)
@@ -2620,379 +2620,379 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_DIORITE_WALL).build(), new TexPathBlockIcon("blocks/diorite.png"), 0xffbcbcbc, false)
         });
         allTemplates.put("minecraft:dirt_with_roots", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_DIRT_WITH_ROOTS).build(), new NoBlockIcon(), 0xff8073ae, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_DIRT_WITH_ROOTS).build(), new TexPathBlockIcon("blocks/rooted_dirt.png"), 0xff90674c, false)
         });
         allTemplates.put("minecraft:double_cut_copper_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_DOUBLE_CUT_COPPER_SLAB).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_DOUBLE_CUT_COPPER_SLAB).build(), new TexPathBlockIcon("blocks/cut_copper.png"), 0xffbf6a50, false)
         });
         allTemplates.put("minecraft:dragon_head", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_DRAGON_HEAD).build(), new NoBlockIcon(), 0xff7ca289, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_DRAGON_HEAD).build(), new TexPathBlockIcon("blocks/dragon_head.png"), 0xff271736, false)
         });
         allTemplates.put("minecraft:dried_ghast", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_DRIED_GHAST).build(), new NoBlockIcon(), 0xffaca392, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_DRIED_GHAST).build(), new TexPathBlockIcon("blocks/dried_ghast_hydration_0_top.png"), 0xff9f9191, false)
         });
         allTemplates.put("minecraft:dripstone_block", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_DRIPSTONE_BLOCK).build(), new TexPathBlockIcon("blocks/dripstone_block.png"), 0xff866b5c, false)
         });
         allTemplates.put("minecraft:element_1", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_1).build(), new NoBlockIcon(), 0xff9e9ea5, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_1).build(), new TexPathBlockIcon("blocks/element_nonmetal.png"), 0xff4f9ad9, false)
         });
         allTemplates.put("minecraft:element_10", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_10).build(), new NoBlockIcon(), 0xff729971, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_10).build(), new TexPathBlockIcon("blocks/element_noble.png"), 0xffb54fd9, false)
         });
         allTemplates.put("minecraft:element_100", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_100).build(), new NoBlockIcon(), 0xff9ea8a2, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_100).build(), new TexPathBlockIcon("blocks/element_actinide.png"), 0xffb54f8f, false)
         });
         allTemplates.put("minecraft:element_101", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_101).build(), new NoBlockIcon(), 0xff9fa8a2, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_101).build(), new TexPathBlockIcon("blocks/element_actinide.png"), 0xffb54f8f, false)
         });
         allTemplates.put("minecraft:element_102", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_102).build(), new NoBlockIcon(), 0xffa0a8a2, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_102).build(), new TexPathBlockIcon("blocks/element_actinide.png"), 0xffb54f8f, false)
         });
         allTemplates.put("minecraft:element_103", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_103).build(), new NoBlockIcon(), 0xffa1a8a2, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_103).build(), new TexPathBlockIcon("blocks/element_actinide.png"), 0xffb54f8f, false)
         });
         allTemplates.put("minecraft:element_104", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_104).build(), new NoBlockIcon(), 0xffa2a8a2, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_104).build(), new TexPathBlockIcon("blocks/element_unknown.png"), 0xff999999, false)
         });
         allTemplates.put("minecraft:element_105", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_105).build(), new NoBlockIcon(), 0xffa3a8a2, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_105).build(), new TexPathBlockIcon("blocks/element_unknown.png"), 0xff999999, false)
         });
         allTemplates.put("minecraft:element_106", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_106).build(), new NoBlockIcon(), 0xffa4a8a2, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_106).build(), new TexPathBlockIcon("blocks/element_unknown.png"), 0xff999999, false)
         });
         allTemplates.put("minecraft:element_107", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_107).build(), new NoBlockIcon(), 0xffa5a8a2, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_107).build(), new TexPathBlockIcon("blocks/element_unknown.png"), 0xff999999, false)
         });
         allTemplates.put("minecraft:element_108", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_108).build(), new NoBlockIcon(), 0xffa6a8a2, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_108).build(), new TexPathBlockIcon("blocks/element_unknown.png"), 0xff999999, false)
         });
         allTemplates.put("minecraft:element_109", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_109).build(), new NoBlockIcon(), 0xffa7a8a2, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_109).build(), new TexPathBlockIcon("blocks/element_unknown.png"), 0xff999999, false)
         });
         allTemplates.put("minecraft:element_11", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_11).build(), new NoBlockIcon(), 0xff739971, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_11).build(), new TexPathBlockIcon("blocks/element_alkali.png"), 0xffd94f4f, false)
         });
         allTemplates.put("minecraft:element_110", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_110).build(), new NoBlockIcon(), 0xff7da9a2, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_110).build(), new TexPathBlockIcon("blocks/element_unknown.png"), 0xff999999, false)
         });
         allTemplates.put("minecraft:element_111", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_111).build(), new NoBlockIcon(), 0xff7ea9a2, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_111).build(), new TexPathBlockIcon("blocks/element_unknown.png"), 0xff999999, false)
         });
         allTemplates.put("minecraft:element_112", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_112).build(), new NoBlockIcon(), 0xff7fa9a2, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_112).build(), new TexPathBlockIcon("blocks/element_unknown.png"), 0xff999999, false)
         });
         allTemplates.put("minecraft:element_113", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_113).build(), new NoBlockIcon(), 0xff80a9a2, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_113).build(), new TexPathBlockIcon("blocks/element_post_transition.png"), 0xff8fb56a, false)
         });
         allTemplates.put("minecraft:element_114", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_114).build(), new NoBlockIcon(), 0xff81a9a2, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_114).build(), new TexPathBlockIcon("blocks/element_post_transition.png"), 0xff8fb56a, false)
         });
         allTemplates.put("minecraft:element_115", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_115).build(), new NoBlockIcon(), 0xff82a9a2, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_115).build(), new TexPathBlockIcon("blocks/element_post_transition.png"), 0xff8fb56a, false)
         });
         allTemplates.put("minecraft:element_116", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_116).build(), new NoBlockIcon(), 0xff83a9a2, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_116).build(), new TexPathBlockIcon("blocks/element_post_transition.png"), 0xff8fb56a, false)
         });
         allTemplates.put("minecraft:element_117", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_117).build(), new NoBlockIcon(), 0xff84a9a2, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_117).build(), new TexPathBlockIcon("blocks/element_halogen.png"), 0xff7a6ad9, false)
         });
         allTemplates.put("minecraft:element_118", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_118).build(), new NoBlockIcon(), 0xff85a9a2, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_118).build(), new TexPathBlockIcon("blocks/element_noble.png"), 0xffb54fd9, false)
         });
         allTemplates.put("minecraft:element_12", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_12).build(), new NoBlockIcon(), 0xff749971, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_12).build(), new TexPathBlockIcon("blocks/element_alkaline.png"), 0xffd98a4f, false)
         });
         allTemplates.put("minecraft:element_13", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_13).build(), new NoBlockIcon(), 0xff759971, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_13).build(), new TexPathBlockIcon("blocks/element_post_transition.png"), 0xff8fb56a, false)
         });
         allTemplates.put("minecraft:element_14", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_14).build(), new NoBlockIcon(), 0xff769971, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_14).build(), new TexPathBlockIcon("blocks/element_metalloid.png"), 0xff4fb59a, false)
         });
         allTemplates.put("minecraft:element_15", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_15).build(), new NoBlockIcon(), 0xff779971, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_15).build(), new TexPathBlockIcon("blocks/element_nonmetal.png"), 0xff4f9ad9, false)
         });
         allTemplates.put("minecraft:element_16", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_16).build(), new NoBlockIcon(), 0xff789971, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_16).build(), new TexPathBlockIcon("blocks/element_nonmetal.png"), 0xff4f9ad9, false)
         });
         allTemplates.put("minecraft:element_17", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_17).build(), new NoBlockIcon(), 0xff799971, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_17).build(), new TexPathBlockIcon("blocks/element_halogen.png"), 0xff7a6ad9, false)
         });
         allTemplates.put("minecraft:element_18", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_18).build(), new NoBlockIcon(), 0xff7a9971, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_18).build(), new TexPathBlockIcon("blocks/element_noble.png"), 0xffb54fd9, false)
         });
         allTemplates.put("minecraft:element_19", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_19).build(), new NoBlockIcon(), 0xff7b9971, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_19).build(), new TexPathBlockIcon("blocks/element_alkali.png"), 0xffd94f4f, false)
         });
         allTemplates.put("minecraft:element_2", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_2).build(), new NoBlockIcon(), 0xff9f9ea5, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_2).build(), new TexPathBlockIcon("blocks/element_noble.png"), 0xffb54fd9, false)
         });
         allTemplates.put("minecraft:element_20", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_20).build(), new NoBlockIcon(), 0xff919971, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_20).build(), new TexPathBlockIcon("blocks/element_alkaline.png"), 0xffd98a4f, false)
         });
         allTemplates.put("minecraft:element_21", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_21).build(), new NoBlockIcon(), 0xff929971, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_21).build(), new TexPathBlockIcon("blocks/element_transition.png"), 0xffd9c04f, false)
         });
         allTemplates.put("minecraft:element_22", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_22).build(), new NoBlockIcon(), 0xff939971, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_22).build(), new TexPathBlockIcon("blocks/element_transition.png"), 0xffd9c04f, false)
         });
         allTemplates.put("minecraft:element_23", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_23).build(), new NoBlockIcon(), 0xff949971, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_23).build(), new TexPathBlockIcon("blocks/element_transition.png"), 0xffd9c04f, false)
         });
         allTemplates.put("minecraft:element_24", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_24).build(), new NoBlockIcon(), 0xff959971, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_24).build(), new TexPathBlockIcon("blocks/element_transition.png"), 0xffd9c04f, false)
         });
         allTemplates.put("minecraft:element_25", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_25).build(), new NoBlockIcon(), 0xff969971, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_25).build(), new TexPathBlockIcon("blocks/element_transition.png"), 0xffd9c04f, false)
         });
         allTemplates.put("minecraft:element_26", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_26).build(), new NoBlockIcon(), 0xff979971, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_26).build(), new TexPathBlockIcon("blocks/element_transition.png"), 0xffd9c04f, false)
         });
         allTemplates.put("minecraft:element_27", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_27).build(), new NoBlockIcon(), 0xff989971, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_27).build(), new TexPathBlockIcon("blocks/element_transition.png"), 0xffd9c04f, false)
         });
         allTemplates.put("minecraft:element_28", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_28).build(), new NoBlockIcon(), 0xff999971, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_28).build(), new TexPathBlockIcon("blocks/element_transition.png"), 0xffd9c04f, false)
         });
         allTemplates.put("minecraft:element_29", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_29).build(), new NoBlockIcon(), 0xff9a9971, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_29).build(), new TexPathBlockIcon("blocks/element_transition.png"), 0xffd9c04f, false)
         });
         allTemplates.put("minecraft:element_3", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_3).build(), new NoBlockIcon(), 0xffa09ea5, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_3).build(), new TexPathBlockIcon("blocks/element_alkali.png"), 0xffd94f4f, false)
         });
         allTemplates.put("minecraft:element_30", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_30).build(), new NoBlockIcon(), 0xff709a71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_30).build(), new TexPathBlockIcon("blocks/element_transition.png"), 0xffd9c04f, false)
         });
         allTemplates.put("minecraft:element_31", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_31).build(), new NoBlockIcon(), 0xff719a71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_31).build(), new TexPathBlockIcon("blocks/element_post_transition.png"), 0xff8fb56a, false)
         });
         allTemplates.put("minecraft:element_32", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_32).build(), new NoBlockIcon(), 0xff729a71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_32).build(), new TexPathBlockIcon("blocks/element_metalloid.png"), 0xff4fb59a, false)
         });
         allTemplates.put("minecraft:element_33", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_33).build(), new NoBlockIcon(), 0xff739a71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_33).build(), new TexPathBlockIcon("blocks/element_metalloid.png"), 0xff4fb59a, false)
         });
         allTemplates.put("minecraft:element_34", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_34).build(), new NoBlockIcon(), 0xff749a71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_34).build(), new TexPathBlockIcon("blocks/element_nonmetal.png"), 0xff4f9ad9, false)
         });
         allTemplates.put("minecraft:element_35", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_35).build(), new NoBlockIcon(), 0xff759a71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_35).build(), new TexPathBlockIcon("blocks/element_halogen.png"), 0xff7a6ad9, false)
         });
         allTemplates.put("minecraft:element_36", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_36).build(), new NoBlockIcon(), 0xff769a71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_36).build(), new TexPathBlockIcon("blocks/element_noble.png"), 0xffb54fd9, false)
         });
         allTemplates.put("minecraft:element_37", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_37).build(), new NoBlockIcon(), 0xff779a71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_37).build(), new TexPathBlockIcon("blocks/element_alkali.png"), 0xffd94f4f, false)
         });
         allTemplates.put("minecraft:element_38", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_38).build(), new NoBlockIcon(), 0xff789a71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_38).build(), new TexPathBlockIcon("blocks/element_alkaline.png"), 0xffd98a4f, false)
         });
         allTemplates.put("minecraft:element_39", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_39).build(), new NoBlockIcon(), 0xff799a71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_39).build(), new TexPathBlockIcon("blocks/element_transition.png"), 0xffd9c04f, false)
         });
         allTemplates.put("minecraft:element_4", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_4).build(), new NoBlockIcon(), 0xffa19ea5, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_4).build(), new TexPathBlockIcon("blocks/element_alkaline.png"), 0xffd98a4f, false)
         });
         allTemplates.put("minecraft:element_40", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_40).build(), new NoBlockIcon(), 0xff8f9a71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_40).build(), new TexPathBlockIcon("blocks/element_transition.png"), 0xffd9c04f, false)
         });
         allTemplates.put("minecraft:element_41", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_41).build(), new NoBlockIcon(), 0xff909a71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_41).build(), new TexPathBlockIcon("blocks/element_transition.png"), 0xffd9c04f, false)
         });
         allTemplates.put("minecraft:element_42", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_42).build(), new NoBlockIcon(), 0xff919a71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_42).build(), new TexPathBlockIcon("blocks/element_transition.png"), 0xffd9c04f, false)
         });
         allTemplates.put("minecraft:element_43", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_43).build(), new NoBlockIcon(), 0xff929a71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_43).build(), new TexPathBlockIcon("blocks/element_transition.png"), 0xffd9c04f, false)
         });
         allTemplates.put("minecraft:element_44", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_44).build(), new NoBlockIcon(), 0xff939a71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_44).build(), new TexPathBlockIcon("blocks/element_transition.png"), 0xffd9c04f, false)
         });
         allTemplates.put("minecraft:element_45", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_45).build(), new NoBlockIcon(), 0xff949a71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_45).build(), new TexPathBlockIcon("blocks/element_transition.png"), 0xffd9c04f, false)
         });
         allTemplates.put("minecraft:element_46", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_46).build(), new NoBlockIcon(), 0xff959a71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_46).build(), new TexPathBlockIcon("blocks/element_transition.png"), 0xffd9c04f, false)
         });
         allTemplates.put("minecraft:element_47", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_47).build(), new NoBlockIcon(), 0xff969a71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_47).build(), new TexPathBlockIcon("blocks/element_transition.png"), 0xffd9c04f, false)
         });
         allTemplates.put("minecraft:element_48", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_48).build(), new NoBlockIcon(), 0xff979a71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_48).build(), new TexPathBlockIcon("blocks/element_transition.png"), 0xffd9c04f, false)
         });
         allTemplates.put("minecraft:element_49", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_49).build(), new NoBlockIcon(), 0xff989a71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_49).build(), new TexPathBlockIcon("blocks/element_post_transition.png"), 0xff8fb56a, false)
         });
         allTemplates.put("minecraft:element_5", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_5).build(), new NoBlockIcon(), 0xffa29ea5, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_5).build(), new TexPathBlockIcon("blocks/element_metalloid.png"), 0xff4fb59a, false)
         });
         allTemplates.put("minecraft:element_50", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_50).build(), new NoBlockIcon(), 0xffae9a71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_50).build(), new TexPathBlockIcon("blocks/element_post_transition.png"), 0xff8fb56a, false)
         });
         allTemplates.put("minecraft:element_51", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_51).build(), new NoBlockIcon(), 0xffaf9a71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_51).build(), new TexPathBlockIcon("blocks/element_metalloid.png"), 0xff4fb59a, false)
         });
         allTemplates.put("minecraft:element_52", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_52).build(), new NoBlockIcon(), 0xff709b71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_52).build(), new TexPathBlockIcon("blocks/element_metalloid.png"), 0xff4fb59a, false)
         });
         allTemplates.put("minecraft:element_53", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_53).build(), new NoBlockIcon(), 0xff719b71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_53).build(), new TexPathBlockIcon("blocks/element_halogen.png"), 0xff7a6ad9, false)
         });
         allTemplates.put("minecraft:element_54", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_54).build(), new NoBlockIcon(), 0xff729b71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_54).build(), new TexPathBlockIcon("blocks/element_noble.png"), 0xffb54fd9, false)
         });
         allTemplates.put("minecraft:element_55", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_55).build(), new NoBlockIcon(), 0xff739b71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_55).build(), new TexPathBlockIcon("blocks/element_alkali.png"), 0xffd94f4f, false)
         });
         allTemplates.put("minecraft:element_56", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_56).build(), new NoBlockIcon(), 0xff749b71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_56).build(), new TexPathBlockIcon("blocks/element_alkaline.png"), 0xffd98a4f, false)
         });
         allTemplates.put("minecraft:element_57", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_57).build(), new NoBlockIcon(), 0xff759b71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_57).build(), new TexPathBlockIcon("blocks/element_lanthanide.png"), 0xffd94fb5, false)
         });
         allTemplates.put("minecraft:element_58", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_58).build(), new NoBlockIcon(), 0xff769b71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_58).build(), new TexPathBlockIcon("blocks/element_lanthanide.png"), 0xffd94fb5, false)
         });
         allTemplates.put("minecraft:element_59", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_59).build(), new NoBlockIcon(), 0xff779b71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_59).build(), new TexPathBlockIcon("blocks/element_lanthanide.png"), 0xffd94fb5, false)
         });
         allTemplates.put("minecraft:element_6", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_6).build(), new NoBlockIcon(), 0xffa39ea5, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_6).build(), new TexPathBlockIcon("blocks/element_nonmetal.png"), 0xff4f9ad9, false)
         });
         allTemplates.put("minecraft:element_60", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_60).build(), new NoBlockIcon(), 0xff8d9b71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_60).build(), new TexPathBlockIcon("blocks/element_lanthanide.png"), 0xffd94fb5, false)
         });
         allTemplates.put("minecraft:element_61", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_61).build(), new NoBlockIcon(), 0xff8e9b71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_61).build(), new TexPathBlockIcon("blocks/element_lanthanide.png"), 0xffd94fb5, false)
         });
         allTemplates.put("minecraft:element_62", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_62).build(), new NoBlockIcon(), 0xff8f9b71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_62).build(), new TexPathBlockIcon("blocks/element_lanthanide.png"), 0xffd94fb5, false)
         });
         allTemplates.put("minecraft:element_63", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_63).build(), new NoBlockIcon(), 0xff909b71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_63).build(), new TexPathBlockIcon("blocks/element_lanthanide.png"), 0xffd94fb5, false)
         });
         allTemplates.put("minecraft:element_64", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_64).build(), new NoBlockIcon(), 0xff919b71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_64).build(), new TexPathBlockIcon("blocks/element_lanthanide.png"), 0xffd94fb5, false)
         });
         allTemplates.put("minecraft:element_65", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_65).build(), new NoBlockIcon(), 0xff929b71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_65).build(), new TexPathBlockIcon("blocks/element_lanthanide.png"), 0xffd94fb5, false)
         });
         allTemplates.put("minecraft:element_66", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_66).build(), new NoBlockIcon(), 0xff939b71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_66).build(), new TexPathBlockIcon("blocks/element_lanthanide.png"), 0xffd94fb5, false)
         });
         allTemplates.put("minecraft:element_67", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_67).build(), new NoBlockIcon(), 0xff949b71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_67).build(), new TexPathBlockIcon("blocks/element_lanthanide.png"), 0xffd94fb5, false)
         });
         allTemplates.put("minecraft:element_68", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_68).build(), new NoBlockIcon(), 0xff959b71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_68).build(), new TexPathBlockIcon("blocks/element_lanthanide.png"), 0xffd94fb5, false)
         });
         allTemplates.put("minecraft:element_69", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_69).build(), new NoBlockIcon(), 0xff969b71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_69).build(), new TexPathBlockIcon("blocks/element_lanthanide.png"), 0xffd94fb5, false)
         });
         allTemplates.put("minecraft:element_7", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_7).build(), new NoBlockIcon(), 0xffa49ea5, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_7).build(), new TexPathBlockIcon("blocks/element_nonmetal.png"), 0xff4f9ad9, false)
         });
         allTemplates.put("minecraft:element_70", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_70).build(), new NoBlockIcon(), 0xffac9b71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_70).build(), new TexPathBlockIcon("blocks/element_lanthanide.png"), 0xffd94fb5, false)
         });
         allTemplates.put("minecraft:element_71", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_71).build(), new NoBlockIcon(), 0xffad9b71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_71).build(), new TexPathBlockIcon("blocks/element_lanthanide.png"), 0xffd94fb5, false)
         });
         allTemplates.put("minecraft:element_72", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_72).build(), new NoBlockIcon(), 0xffae9b71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_72).build(), new TexPathBlockIcon("blocks/element_transition.png"), 0xffd9c04f, false)
         });
         allTemplates.put("minecraft:element_73", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_73).build(), new NoBlockIcon(), 0xffaf9b71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_73).build(), new TexPathBlockIcon("blocks/element_transition.png"), 0xffd9c04f, false)
         });
         allTemplates.put("minecraft:element_74", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_74).build(), new NoBlockIcon(), 0xff709c71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_74).build(), new TexPathBlockIcon("blocks/element_transition.png"), 0xffd9c04f, false)
         });
         allTemplates.put("minecraft:element_75", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_75).build(), new NoBlockIcon(), 0xff719c71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_75).build(), new TexPathBlockIcon("blocks/element_transition.png"), 0xffd9c04f, false)
         });
         allTemplates.put("minecraft:element_76", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_76).build(), new NoBlockIcon(), 0xff729c71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_76).build(), new TexPathBlockIcon("blocks/element_transition.png"), 0xffd9c04f, false)
         });
         allTemplates.put("minecraft:element_77", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_77).build(), new NoBlockIcon(), 0xff739c71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_77).build(), new TexPathBlockIcon("blocks/element_transition.png"), 0xffd9c04f, false)
         });
         allTemplates.put("minecraft:element_78", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_78).build(), new NoBlockIcon(), 0xff749c71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_78).build(), new TexPathBlockIcon("blocks/element_transition.png"), 0xffd9c04f, false)
         });
         allTemplates.put("minecraft:element_79", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_79).build(), new NoBlockIcon(), 0xff759c71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_79).build(), new TexPathBlockIcon("blocks/element_transition.png"), 0xffd9c04f, false)
         });
         allTemplates.put("minecraft:element_8", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_8).build(), new NoBlockIcon(), 0xffa59ea5, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_8).build(), new TexPathBlockIcon("blocks/element_nonmetal.png"), 0xff4f9ad9, false)
         });
         allTemplates.put("minecraft:element_80", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_80).build(), new NoBlockIcon(), 0xff8b9c71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_80).build(), new TexPathBlockIcon("blocks/element_transition.png"), 0xffd9c04f, false)
         });
         allTemplates.put("minecraft:element_81", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_81).build(), new NoBlockIcon(), 0xff8c9c71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_81).build(), new TexPathBlockIcon("blocks/element_post_transition.png"), 0xff8fb56a, false)
         });
         allTemplates.put("minecraft:element_82", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_82).build(), new NoBlockIcon(), 0xff8d9c71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_82).build(), new TexPathBlockIcon("blocks/element_post_transition.png"), 0xff8fb56a, false)
         });
         allTemplates.put("minecraft:element_83", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_83).build(), new NoBlockIcon(), 0xff8e9c71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_83).build(), new TexPathBlockIcon("blocks/element_post_transition.png"), 0xff8fb56a, false)
         });
         allTemplates.put("minecraft:element_84", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_84).build(), new NoBlockIcon(), 0xff8f9c71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_84).build(), new TexPathBlockIcon("blocks/element_metalloid.png"), 0xff4fb59a, false)
         });
         allTemplates.put("minecraft:element_85", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_85).build(), new NoBlockIcon(), 0xff909c71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_85).build(), new TexPathBlockIcon("blocks/element_halogen.png"), 0xff7a6ad9, false)
         });
         allTemplates.put("minecraft:element_86", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_86).build(), new NoBlockIcon(), 0xff919c71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_86).build(), new TexPathBlockIcon("blocks/element_noble.png"), 0xffb54fd9, false)
         });
         allTemplates.put("minecraft:element_87", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_87).build(), new NoBlockIcon(), 0xff929c71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_87).build(), new TexPathBlockIcon("blocks/element_alkali.png"), 0xffd94f4f, false)
         });
         allTemplates.put("minecraft:element_88", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_88).build(), new NoBlockIcon(), 0xff939c71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_88).build(), new TexPathBlockIcon("blocks/element_alkaline.png"), 0xffd98a4f, false)
         });
         allTemplates.put("minecraft:element_89", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_89).build(), new NoBlockIcon(), 0xff949c71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_89).build(), new TexPathBlockIcon("blocks/element_actinide.png"), 0xffb54f8f, false)
         });
         allTemplates.put("minecraft:element_9", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_9).build(), new NoBlockIcon(), 0xffa69ea5, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_9).build(), new TexPathBlockIcon("blocks/element_halogen.png"), 0xff7a6ad9, false)
         });
         allTemplates.put("minecraft:element_90", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_90).build(), new NoBlockIcon(), 0xffaa9c71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_90).build(), new TexPathBlockIcon("blocks/element_actinide.png"), 0xffb54f8f, false)
         });
         allTemplates.put("minecraft:element_91", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_91).build(), new NoBlockIcon(), 0xffab9c71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_91).build(), new TexPathBlockIcon("blocks/element_actinide.png"), 0xffb54f8f, false)
         });
         allTemplates.put("minecraft:element_92", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_92).build(), new NoBlockIcon(), 0xffac9c71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_92).build(), new TexPathBlockIcon("blocks/element_actinide.png"), 0xffb54f8f, false)
         });
         allTemplates.put("minecraft:element_93", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_93).build(), new NoBlockIcon(), 0xffad9c71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_93).build(), new TexPathBlockIcon("blocks/element_actinide.png"), 0xffb54f8f, false)
         });
         allTemplates.put("minecraft:element_94", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_94).build(), new NoBlockIcon(), 0xffae9c71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_94).build(), new TexPathBlockIcon("blocks/element_actinide.png"), 0xffb54f8f, false)
         });
         allTemplates.put("minecraft:element_95", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_95).build(), new NoBlockIcon(), 0xffaf9c71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_95).build(), new TexPathBlockIcon("blocks/element_actinide.png"), 0xffb54f8f, false)
         });
         allTemplates.put("minecraft:element_96", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_96).build(), new NoBlockIcon(), 0xff709d71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_96).build(), new TexPathBlockIcon("blocks/element_actinide.png"), 0xffb54f8f, false)
         });
         allTemplates.put("minecraft:element_97", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_97).build(), new NoBlockIcon(), 0xff719d71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_97).build(), new TexPathBlockIcon("blocks/element_actinide.png"), 0xffb54f8f, false)
         });
         allTemplates.put("minecraft:element_98", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_98).build(), new NoBlockIcon(), 0xff729d71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_98).build(), new TexPathBlockIcon("blocks/element_actinide.png"), 0xffb54f8f, false)
         });
         allTemplates.put("minecraft:element_99", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_99).build(), new NoBlockIcon(), 0xff739d71, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_99).build(), new TexPathBlockIcon("blocks/element_actinide.png"), 0xffb54f8f, false)
         });
         allTemplates.put("minecraft:element_constructor", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_CONSTRUCTOR).build(), new NoBlockIcon(), 0xffa79cab, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ELEMENT_CONSTRUCTOR).build(), new TexPathBlockIcon("blocks/brewing_stand.png"), 0xff7c6751, false)
         });
         allTemplates.put("minecraft:end_brick_stairs", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_END_BRICK_STAIRS).build(), new NoBlockIcon(), 0xff9ca37f, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_END_BRICK_STAIRS).build(), new TexPathBlockIcon("blocks/end_bricks.png"), 0xffe1e6aa, false)
         });
         allTemplates.put("minecraft:end_stone_brick_double_slab", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_END_STONE_BRICK_DOUBLE_SLAB).build(), new TexPathBlockIcon("blocks/end_stone_bricks.png"), 0xffdae0a2, false)
@@ -3010,30 +3010,30 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_EXPOSED_COPPER).build(), new TexPathBlockIcon("blocks/exposed_copper.png"), 0xffa17d67, false)
         });
         allTemplates.put("minecraft:exposed_copper_bars", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_EXPOSED_COPPER_BARS).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_EXPOSED_COPPER_BARS).build(), new TexPathBlockIcon("blocks/exposed_copper_bars.png"), 0xff866b59, false)
         });
         allTemplates.put("minecraft:exposed_copper_bulb", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_EXPOSED_COPPER_BULB).build(), new TexPathBlockIcon("blocks/exposed_copper_bulb.png"), 0xff876b59, false)
         });
         allTemplates.put("minecraft:exposed_copper_chain", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_EXPOSED_COPPER_CHAIN).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_EXPOSED_COPPER_CHAIN).build(), new TexPathBlockIcon("blocks/exposed_copper_chain.png"), 0xff7e6553, false)
         });
     }
     private static void initGenerated3() {
         allTemplates.put("minecraft:exposed_copper_chest", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_EXPOSED_COPPER_CHEST).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_EXPOSED_COPPER_CHEST).build(), new TexPathBlockIcon("blocks/exposed_copper.png"), 0xffa17d67, false)
         });
         allTemplates.put("minecraft:exposed_copper_door", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_EXPOSED_COPPER_DOOR).build(), new TexPathBlockIcon("blocks/exposed_copper_door_top.png"), 0xffa47b6a, false)
         });
         allTemplates.put("minecraft:exposed_copper_golem_statue", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_EXPOSED_COPPER_GOLEM_STATUE).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_EXPOSED_COPPER_GOLEM_STATUE).build(), new TexPathBlockIcon("blocks/exposed_copper.png"), 0xffa17d67, false)
         });
         allTemplates.put("minecraft:exposed_copper_grate", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_EXPOSED_COPPER_GRATE).build(), new TexPathBlockIcon("blocks/exposed_copper_grate.png"), 0xffa17d68, false)
         });
         allTemplates.put("minecraft:exposed_copper_lantern", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_EXPOSED_COPPER_LANTERN).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_EXPOSED_COPPER_LANTERN).build(), new TexPathBlockIcon("blocks/exposed_copper_lantern.png"), 0xff948368, false)
         });
         allTemplates.put("minecraft:exposed_copper_trapdoor", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_EXPOSED_COPPER_TRAPDOOR).build(), new TexPathBlockIcon("blocks/exposed_copper_trapdoor.png"), 0xffa17d68, false)
@@ -3048,10 +3048,10 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_EXPOSED_CUT_COPPER_STAIRS).build(), new TexPathBlockIcon("blocks/exposed_cut_copper.png"), 0xff9a7965, false)
         });
         allTemplates.put("minecraft:exposed_double_cut_copper_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_EXPOSED_DOUBLE_CUT_COPPER_SLAB).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_EXPOSED_DOUBLE_CUT_COPPER_SLAB).build(), new TexPathBlockIcon("blocks/exposed_cut_copper.png"), 0xff9a7965, false)
         });
         allTemplates.put("minecraft:exposed_lightning_rod", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_EXPOSED_LIGHTNING_ROD).build(), new NoBlockIcon(), 0xffa38778, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_EXPOSED_LIGHTNING_ROD).build(), new TexPathBlockIcon("blocks/exposed_lightning_rod.png"), 0xff9f7867, false)
         });
         allTemplates.put("minecraft:fern", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_FERN).build(), new TexPathBlockIcon("blocks/fern.png"), 0xff7c7c7c, false)
@@ -3066,10 +3066,10 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_FIRE_CORAL_FAN).build(), new TexPathBlockIcon("blocks/fire_coral_fan.png"), 0xff9e222d, false)
         });
         allTemplates.put("minecraft:fire_coral_wall_fan", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_FIRE_CORAL_WALL_FAN).build(), new NoBlockIcon(), 0xff85728f, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_FIRE_CORAL_WALL_FAN).build(), new TexPathBlockIcon("blocks/fire_0.png"), 0xffd18732, false)
         });
         allTemplates.put("minecraft:firefly_bush", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_FIREFLY_BUSH).build(), new NoBlockIcon(), 0xff9aa98a, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_FIREFLY_BUSH).build(), new TexPathBlockIcon("blocks/firefly_bush.png"), 0xff57532b, false)
         });
         allTemplates.put("minecraft:fletching_table", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_FLETCHING_TABLE).build(), new TexPathBlockIcon("blocks/fletching_table_top.png"), 0xffc5b485, false)
@@ -3078,22 +3078,22 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_FLOWERING_AZALEA).build(), new TexPathBlockIcon("blocks/flowering_azalea_top.png"), 0xff707940, false)
         });
         allTemplates.put("minecraft:frog_spawn", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_FROG_SPAWN).build(), new NoBlockIcon(), 0xff907c92, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_FROG_SPAWN).build(), new TexPathBlockIcon("blocks/frogspawn.png"), 0xff6e5f56, false)
         });
         allTemplates.put("minecraft:frosted_ice", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_FROSTED_ICE).build(), new NoBlockIcon(), 0x9f9f8a82, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_FROSTED_ICE).build(), new TexPathBlockIcon("blocks/frosted_ice_0.png"), 0x9f8cb5fc, false)
         });
         allTemplates.put("minecraft:gilded_blackstone", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_GILDED_BLACKSTONE).build(), new TexPathBlockIcon("blocks/gilded_blackstone.png"), 0xff372a26, false)
         });
         allTemplates.put("minecraft:glow_frame", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_GLOW_FRAME).build(), new NoBlockIcon(), 0xffab8096, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_GLOW_FRAME).build(), new TexPathBlockIcon("blocks/glow_item_frame.png"), 0xff946740, false)
         });
         allTemplates.put("minecraft:glow_lichen", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_GLOW_LICHEN).build(), new TexPathBlockIcon("blocks/glow_lichen.png"), 0xff708279, false)
         });
         allTemplates.put("minecraft:golden_dandelion", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_GOLDEN_DANDELION).build(), new NoBlockIcon(), 0xffd9b42a, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_GOLDEN_DANDELION).build(), new TexPathBlockIcon("blocks/golden_dandelion.png"), 0xff9f6625, false)
         });
         allTemplates.put("minecraft:granite", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_GRANITE).build(), new TexPathBlockIcon("blocks/granite.png"), 0xff956755, false)
@@ -3117,10 +3117,10 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_GRAY_CANDLE).build(), new TexPathBlockIcon("blocks/gray_candle.png"), 0xff505e60, false)
         });
         allTemplates.put("minecraft:gray_candle_cake", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_GRAY_CANDLE_CAKE).build(), new NoBlockIcon(), 0xff7ea1a4, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_GRAY_CANDLE_CAKE).build(), new TexPathBlockIcon("blocks/gray_candle.png"), 0xff505e60, false)
         });
         allTemplates.put("minecraft:gray_carpet", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_GRAY_CARPET).build(), new NoBlockIcon(), 0xff97a87b, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_GRAY_CARPET).build(), new TexPathBlockIcon("blocks/gray_wool.png"), 0xff3e4447, false)
         });
         allTemplates.put("minecraft:gray_concrete", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_GRAY_CONCRETE).build(), new TexPathBlockIcon("blocks/gray_concrete.png"), 0xff36393d, false)
@@ -3147,10 +3147,10 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_GREEN_CANDLE).build(), new TexPathBlockIcon("blocks/green_candle.png"), 0xff486014, false)
         });
         allTemplates.put("minecraft:green_candle_cake", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_GREEN_CANDLE_CAKE).build(), new NoBlockIcon(), 0xff9e738a, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_GREEN_CANDLE_CAKE).build(), new TexPathBlockIcon("blocks/green_candle.png"), 0xff486014, false)
         });
         allTemplates.put("minecraft:green_carpet", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_GREEN_CARPET).build(), new NoBlockIcon(), 0xff778670, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_GREEN_CARPET).build(), new TexPathBlockIcon("blocks/green_wool.png"), 0xff546d1b, false)
         });
         allTemplates.put("minecraft:green_concrete", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_GREEN_CONCRETE).build(), new TexPathBlockIcon("blocks/green_concrete.png"), 0xff495b24, false)
@@ -3294,34 +3294,34 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_HORN_CORAL_FAN).build(), new TexPathBlockIcon("blocks/horn_coral_fan.png"), 0xffcdb73d, false)
         });
         allTemplates.put("minecraft:horn_coral_wall_fan", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_HORN_CORAL_WALL_FAN).build(), new NoBlockIcon(), 0xff98a69c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_HORN_CORAL_WALL_FAN).build(), new TexPathBlockIcon("blocks/horn_coral_fan.png"), 0xffcdb73d, false)
         });
         allTemplates.put("minecraft:infested_chiseled_stone_bricks", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_INFESTED_CHISELED_STONE_BRICKS).build(), new NoBlockIcon(), 0xff7a7a7a, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_INFESTED_CHISELED_STONE_BRICKS).build(), new TexPathBlockIcon("blocks/chiseled_stone_bricks.png"), 0xff777677, false)
         });
         allTemplates.put("minecraft:infested_cobblestone", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_INFESTED_COBBLESTONE).build(), new NoBlockIcon(), 0xff7a7a7a, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_INFESTED_COBBLESTONE).build(), new TexPathBlockIcon("blocks/cobblestone.png"), 0xff7a7a7a, false)
         });
         allTemplates.put("minecraft:infested_cracked_stone_bricks", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_INFESTED_CRACKED_STONE_BRICKS).build(), new NoBlockIcon(), 0xff7a7a7a, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_INFESTED_CRACKED_STONE_BRICKS).build(), new TexPathBlockIcon("blocks/cracked_stone_bricks.png"), 0xff767576, false)
         });
         allTemplates.put("minecraft:infested_deepslate", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_INFESTED_DEEPSLATE).build(), new NoBlockIcon(), 0xff4a4a4f, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_INFESTED_DEEPSLATE).build(), new TexPathBlockIcon("blocks/deepslate.png"), 0xff505052, false)
         });
         allTemplates.put("minecraft:infested_mossy_stone_bricks", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_INFESTED_MOSSY_STONE_BRICKS).build(), new NoBlockIcon(), 0xff5a7a2e, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_INFESTED_MOSSY_STONE_BRICKS).build(), new TexPathBlockIcon("blocks/mossy_stone_bricks.png"), 0xff737969, false)
         });
         allTemplates.put("minecraft:infested_stone", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_INFESTED_STONE).build(), new NoBlockIcon(), 0xff7a7a7a, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_INFESTED_STONE).build(), new TexPathBlockIcon("blocks/stone.png"), 0xff7d7d7d, false)
         });
         allTemplates.put("minecraft:infested_stone_bricks", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_INFESTED_STONE_BRICKS).build(), new NoBlockIcon(), 0xff7a7a7a, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_INFESTED_STONE_BRICKS).build(), new TexPathBlockIcon("blocks/stone_bricks.png"), 0xff7a797a, false)
         });
         allTemplates.put("minecraft:invisible_bedrock", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_INVISIBLE_BEDROCK).build(), new NoBlockIcon(), 0xff84a3a3, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_INVISIBLE_BEDROCK).build(), new TexPathBlockIcon("blocks/bedrock.png"), 0xff535353, false)
         });
         allTemplates.put("minecraft:iron_chain", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_IRON_CHAIN).build(), new NoBlockIcon(), 0xffb0b0b0, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_IRON_CHAIN).build(), new TexPathBlockIcon("blocks/iron_chain.png"), 0xff33394a, false)
         });
         allTemplates.put("minecraft:jigsaw", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_JIGSAW).build(), new TexPathBlockIcon("blocks/jigsaw_top.png"), 0xff504551, false)
@@ -3360,10 +3360,10 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_JUNGLE_WALL_SIGN).build(), new TexPathBlockIcon("blocks/jungle_planks.png"), 0xffa07350, false)
         });
         allTemplates.put("minecraft:jungle_wood", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_JUNGLE_WOOD).build(), new TexPathBlockIcon("blocks/jungle_log.png"), 0xff554319, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_JUNGLE_WOOD).build(), new TexPathBlockIcon("blocks/jungle_planks.png"), 0xffa07350, false)
         });
         allTemplates.put("minecraft:lab_table", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LAB_TABLE).build(), new NoBlockIcon(), 0xff8c7a72, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LAB_TABLE).build(), new TexPathBlockIcon("blocks/crafting_table_front.png"), 0xff735f3f, false)
         });
         allTemplates.put("minecraft:lantern", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_LANTERN).build(), new TexPathBlockIcon("blocks/lantern.png"), 0xff6a5b53, false)
@@ -3375,67 +3375,67 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_LARGE_FERN).build(), new TexPathBlockIcon("blocks/large_fern_top.png"), 0xff7d7d7d, false)
         });
         allTemplates.put("minecraft:leaf_litter", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LEAF_LITTER).build(), new NoBlockIcon(), 0xff9b9877, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LEAF_LITTER).build(), new TexPathBlockIcon("blocks/leaf_litter.png"), 0xffaaaaaa, false)
         });
         allTemplates.put("minecraft:lectern", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_LECTERN).build(), new TexPathBlockIcon("blocks/lectern_top.png"), 0xffad8953, false)
         });
         allTemplates.put("minecraft:light_block_0", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIGHT_BLOCK_0).build(), new NoBlockIcon(), 0xff858b74, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIGHT_BLOCK_0).build(), new TexPathBlockIcon("blocks/light_block.png"), 0xfffdf0b0, false)
         });
         allTemplates.put("minecraft:light_block_1", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIGHT_BLOCK_1).build(), new NoBlockIcon(), 0xff868b74, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIGHT_BLOCK_1).build(), new TexPathBlockIcon("blocks/light_block.png"), 0xfffdf0b0, false)
         });
         allTemplates.put("minecraft:light_block_10", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIGHT_BLOCK_10).build(), new NoBlockIcon(), 0xff8a8079, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIGHT_BLOCK_10).build(), new TexPathBlockIcon("blocks/light_block.png"), 0xfffdf0b0, false)
         });
         allTemplates.put("minecraft:light_block_11", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIGHT_BLOCK_11).build(), new NoBlockIcon(), 0xff8b8079, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIGHT_BLOCK_11).build(), new TexPathBlockIcon("blocks/light_block.png"), 0xfffdf0b0, false)
         });
         allTemplates.put("minecraft:light_block_12", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIGHT_BLOCK_12).build(), new NoBlockIcon(), 0xff8c8079, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIGHT_BLOCK_12).build(), new TexPathBlockIcon("blocks/light_block.png"), 0xfffdf0b0, false)
         });
         allTemplates.put("minecraft:light_block_13", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIGHT_BLOCK_13).build(), new NoBlockIcon(), 0xff8d8079, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIGHT_BLOCK_13).build(), new TexPathBlockIcon("blocks/light_block.png"), 0xfffdf0b0, false)
         });
         allTemplates.put("minecraft:light_block_14", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIGHT_BLOCK_14).build(), new NoBlockIcon(), 0xff8e8079, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIGHT_BLOCK_14).build(), new TexPathBlockIcon("blocks/light_block.png"), 0xfffdf0b0, false)
         });
         allTemplates.put("minecraft:light_block_15", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIGHT_BLOCK_15).build(), new NoBlockIcon(), 0xff8f8079, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIGHT_BLOCK_15).build(), new TexPathBlockIcon("blocks/light_block.png"), 0xfffdf0b0, false)
         });
         allTemplates.put("minecraft:light_block_2", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIGHT_BLOCK_2).build(), new NoBlockIcon(), 0xff878b74, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIGHT_BLOCK_2).build(), new TexPathBlockIcon("blocks/light_block.png"), 0xfffdf0b0, false)
         });
         allTemplates.put("minecraft:light_block_3", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIGHT_BLOCK_3).build(), new NoBlockIcon(), 0xff888b74, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIGHT_BLOCK_3).build(), new TexPathBlockIcon("blocks/light_block.png"), 0xfffdf0b0, false)
         });
         allTemplates.put("minecraft:light_block_4", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIGHT_BLOCK_4).build(), new NoBlockIcon(), 0xff898b74, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIGHT_BLOCK_4).build(), new TexPathBlockIcon("blocks/light_block.png"), 0xfffdf0b0, false)
         });
         allTemplates.put("minecraft:light_block_5", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIGHT_BLOCK_5).build(), new NoBlockIcon(), 0xff8a8b74, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIGHT_BLOCK_5).build(), new TexPathBlockIcon("blocks/light_block.png"), 0xfffdf0b0, false)
         });
         allTemplates.put("minecraft:light_block_6", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIGHT_BLOCK_6).build(), new NoBlockIcon(), 0xff8b8b74, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIGHT_BLOCK_6).build(), new TexPathBlockIcon("blocks/light_block.png"), 0xfffdf0b0, false)
         });
         allTemplates.put("minecraft:light_block_7", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIGHT_BLOCK_7).build(), new NoBlockIcon(), 0xff8c8b74, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIGHT_BLOCK_7).build(), new TexPathBlockIcon("blocks/light_block.png"), 0xfffdf0b0, false)
         });
         allTemplates.put("minecraft:light_block_8", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIGHT_BLOCK_8).build(), new NoBlockIcon(), 0xff8d8b74, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIGHT_BLOCK_8).build(), new TexPathBlockIcon("blocks/light_block.png"), 0xfffdf0b0, false)
         });
         allTemplates.put("minecraft:light_block_9", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIGHT_BLOCK_9).build(), new NoBlockIcon(), 0xff8e8b74, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIGHT_BLOCK_9).build(), new TexPathBlockIcon("blocks/light_block.png"), 0xfffdf0b0, false)
         });
         allTemplates.put("minecraft:light_blue_candle", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIGHT_BLUE_CANDLE).build(), new TexPathBlockIcon("blocks/light_blue_candle.png"), 0xff2289c4, false)
         });
         allTemplates.put("minecraft:light_blue_candle_cake", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIGHT_BLUE_CANDLE_CAKE).build(), new NoBlockIcon(), 0xff7e7f7f, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIGHT_BLUE_CANDLE_CAKE).build(), new TexPathBlockIcon("blocks/light_blue_candle.png"), 0xff2289c4, false)
         });
         allTemplates.put("minecraft:light_blue_carpet", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIGHT_BLUE_CARPET).build(), new NoBlockIcon(), 0xff978a76, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIGHT_BLUE_CARPET).build(), new TexPathBlockIcon("blocks/light_blue_wool.png"), 0xff3aafd9, false)
         });
         allTemplates.put("minecraft:light_blue_concrete", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIGHT_BLUE_CONCRETE).build(), new TexPathBlockIcon("blocks/light_blue_concrete.png"), 0xff2389c6, false)
@@ -3462,10 +3462,10 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIGHT_GRAY_CANDLE).build(), new TexPathBlockIcon("blocks/light_gray_candle.png"), 0xff767870, false)
         });
         allTemplates.put("minecraft:light_gray_candle_cake", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIGHT_GRAY_CANDLE_CAKE).build(), new NoBlockIcon(), 0xff8791a8, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIGHT_GRAY_CANDLE_CAKE).build(), new TexPathBlockIcon("blocks/light_gray_candle.png"), 0xff767870, false)
         });
         allTemplates.put("minecraft:light_gray_carpet", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIGHT_GRAY_CARPET).build(), new NoBlockIcon(), 0xffae71a6, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIGHT_GRAY_CARPET).build(), new TexPathBlockIcon("blocks/light_gray_wool.png"), 0xff8e8e86, false)
         });
         allTemplates.put("minecraft:light_gray_concrete", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIGHT_GRAY_CONCRETE).build(), new TexPathBlockIcon("blocks/light_gray_concrete.png"), 0xff7d7d73, false)
@@ -3503,10 +3503,10 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIME_CANDLE).build(), new TexPathBlockIcon("blocks/lime_candle.png"), 0xff62ab16, false)
         });
         allTemplates.put("minecraft:lime_candle_cake", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIME_CANDLE_CAKE).build(), new NoBlockIcon(), 0xff708b9d, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIME_CANDLE_CAKE).build(), new TexPathBlockIcon("blocks/lime_candle.png"), 0xff62ab16, false)
         });
         allTemplates.put("minecraft:lime_carpet", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIME_CARPET).build(), new NoBlockIcon(), 0xffa5817f, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIME_CARPET).build(), new TexPathBlockIcon("blocks/lime_wool.png"), 0xff70b919, false)
         });
         allTemplates.put("minecraft:lime_concrete", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIME_CONCRETE).build(), new TexPathBlockIcon("blocks/lime_concrete.png"), 0xff5ea818, false)
@@ -3530,13 +3530,13 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIME_WOOL).build(), new TexPathBlockIcon("blocks/lime_wool.png"), 0xff70b919, false)
         });
         allTemplates.put("minecraft:lit_blast_furnace", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIT_BLAST_FURNACE).build(), new NoBlockIcon(), 0xff99a98e, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIT_BLAST_FURNACE).build(), new TexPathBlockIcon("blocks/blast_furnace_front_on.png"), 0xff736e69, false)
         });
         allTemplates.put("minecraft:lit_deepslate_redstone_ore", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIT_DEEPSLATE_REDSTONE_ORE).build(), new NoBlockIcon(), 0xff4a4a4f, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIT_DEEPSLATE_REDSTONE_ORE).build(), new TexPathBlockIcon("blocks/deepslate_redstone_ore.png"), 0xff68494a, false)
         });
         allTemplates.put("minecraft:lit_smoker", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIT_SMOKER).build(), new NoBlockIcon(), 0xff7b8e9f, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_LIT_SMOKER).build(), new TexPathBlockIcon("blocks/smoker_front_on.png"), 0xff766142, false)
         });
         allTemplates.put("minecraft:lodestone", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_LODESTONE).build(), new TexPathBlockIcon("blocks/lodestone_top.png"), 0xff939598, false)
@@ -3548,10 +3548,10 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_MAGENTA_CANDLE).build(), new TexPathBlockIcon("blocks/magenta_candle.png"), 0xffa02d99, false)
         });
         allTemplates.put("minecraft:magenta_candle_cake", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_MAGENTA_CANDLE_CAKE).build(), new NoBlockIcon(), 0xff84768e, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_MAGENTA_CANDLE_CAKE).build(), new TexPathBlockIcon("blocks/magenta_candle.png"), 0xffa02d99, false)
         });
         allTemplates.put("minecraft:magenta_carpet", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_MAGENTA_CARPET).build(), new NoBlockIcon(), 0xff9184a7, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_MAGENTA_CARPET).build(), new TexPathBlockIcon("blocks/magenta_wool.png"), 0xffbd44b3, false)
         });
         allTemplates.put("minecraft:magenta_concrete", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_MAGENTA_CONCRETE).build(), new TexPathBlockIcon("blocks/magenta_concrete.png"), 0xffa9309f, false)
@@ -3629,10 +3629,10 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_MANGROVE_WALL_SIGN).build(), new TexPathBlockIcon("blocks/mangrove_planks.png"), 0xff753630, false)
         });
         allTemplates.put("minecraft:mangrove_wood", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_MANGROVE_WOOD).build(), new TexPathBlockIcon("blocks/mangrove_log.png"), 0xff534229, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_MANGROVE_WOOD).build(), new TexPathBlockIcon("blocks/mangrove_planks.png"), 0xff753630, false)
         });
         allTemplates.put("minecraft:material_reducer", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_MATERIAL_REDUCER).build(), new NoBlockIcon(), 0xffa4a29a, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_MATERIAL_REDUCER).build(), new TexPathBlockIcon("blocks/furnace_front.png"), 0xff5b5b5b, false)
         });
         allTemplates.put("minecraft:medium_amethyst_bud", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_MEDIUM_AMETHYST_BUD).build(), new TexPathBlockIcon("blocks/medium_amethyst_bud.png"), 0xff9e78c9, false)
@@ -3671,7 +3671,7 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_MOSSY_STONE_BRICKS).build(), new TexPathBlockIcon("blocks/mossy_stone_bricks.png"), 0xff737969, false)
         });
         allTemplates.put("minecraft:moving_block", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_MOVING_BLOCK).build(), new NoBlockIcon(), 0xff8ca5ad, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_MOVING_BLOCK).build(), new TexPathBlockIcon("blocks/piston_top.png"), 0xff997f55, false)
         });
         allTemplates.put("minecraft:mud", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_MUD).build(), new TexPathBlockIcon("blocks/mud.png"), 0xff3c393c, false)
@@ -3698,13 +3698,13 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_MUSHROOM_STEM).build(), new TexPathBlockIcon("blocks/mushroom_stem.png"), 0xffcbc4b9, false)
         });
         allTemplates.put("minecraft:nether_brick_double_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_NETHER_BRICK_DOUBLE_SLAB).build(), new TexPathBlockIcon("blocks/nether_bricks.png"), 0xff2c151a, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_NETHER_BRICK_DOUBLE_SLAB).build(), new TexPathBlockIcon("blocks/nether_brick.png"), 0xff562a33, false)
         });
         allTemplates.put("minecraft:nether_brick_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_NETHER_BRICK_SLAB).build(), new TexPathBlockIcon("blocks/nether_bricks.png"), 0xff2c151a, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_NETHER_BRICK_SLAB).build(), new TexPathBlockIcon("blocks/nether_brick.png"), 0xff562a33, false)
         });
         allTemplates.put("minecraft:nether_brick_wall", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_NETHER_BRICK_WALL).build(), new TexPathBlockIcon("blocks/nether_bricks.png"), 0xff2c151a, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_NETHER_BRICK_WALL).build(), new TexPathBlockIcon("blocks/nether_brick.png"), 0xff562a33, false)
         });
         allTemplates.put("minecraft:nether_gold_ore", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_NETHER_GOLD_ORE).build(), new TexPathBlockIcon("blocks/nether_gold_ore.png"), 0xff73362a, false)
@@ -3716,13 +3716,13 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_NETHERITE_BLOCK).build(), new TexPathBlockIcon("blocks/netherite_block.png"), 0xff423d3f, false)
         });
         allTemplates.put("minecraft:normal_stone_double_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_NORMAL_STONE_DOUBLE_SLAB).build(), new NoBlockIcon(), 0xff7a7a7a, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_NORMAL_STONE_DOUBLE_SLAB).build(), new TexPathBlockIcon("blocks/stone.png"), 0xff7d7d7d, false)
         });
         allTemplates.put("minecraft:normal_stone_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_NORMAL_STONE_SLAB).build(), new NoBlockIcon(), 0xff7a7a7a, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_NORMAL_STONE_SLAB).build(), new TexPathBlockIcon("blocks/stone.png"), 0xff7d7d7d, false)
         });
         allTemplates.put("minecraft:normal_stone_stairs", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_NORMAL_STONE_STAIRS).build(), new NoBlockIcon(), 0xff7a7a7a, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_NORMAL_STONE_STAIRS).build(), new TexPathBlockIcon("blocks/stone.png"), 0xff7d7d7d, false)
         });
         allTemplates.put("minecraft:oak_double_slab", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_OAK_DOUBLE_SLAB).build(), new TexPathBlockIcon("blocks/oak_planks.png"), 0xffa2824e, false)
@@ -3752,22 +3752,22 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_OAK_SLAB).build(), new TexPathBlockIcon("blocks/oak_planks.png"), 0xffa2824e, false)
         });
         allTemplates.put("minecraft:oak_wood", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_OAK_WOOD).build(), new TexPathBlockIcon("blocks/oak_log.png"), 0xff6d5532, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_OAK_WOOD).build(), new TexPathBlockIcon("blocks/oak_planks.png"), 0xffa2824e, false)
         });
         allTemplates.put("minecraft:ochre_froglight", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_OCHRE_FROGLIGHT).build(), new TexPathBlockIcon("blocks/ochre_froglight_top.png"), 0xfffaf5ce, false)
         });
         allTemplates.put("minecraft:open_eyeblossom", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_OPEN_EYEBLOSSOM).build(), new NoBlockIcon(), 0xff977385, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_OPEN_EYEBLOSSOM).build(), new TexPathBlockIcon("blocks/open_eyeblossom.png"), 0xff857c7f, false)
         });
         allTemplates.put("minecraft:orange_candle", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_ORANGE_CANDLE).build(), new TexPathBlockIcon("blocks/orange_candle.png"), 0xffdb6409, false)
         });
         allTemplates.put("minecraft:orange_candle_cake", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ORANGE_CANDLE_CAKE).build(), new NoBlockIcon(), 0xff89ae98, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ORANGE_CANDLE_CAKE).build(), new TexPathBlockIcon("blocks/orange_candle.png"), 0xffdb6409, false)
         });
         allTemplates.put("minecraft:orange_carpet", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ORANGE_CARPET).build(), new NoBlockIcon(), 0xffac8f85, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ORANGE_CARPET).build(), new TexPathBlockIcon("blocks/orange_wool.png"), 0xfff07613, false)
         });
         allTemplates.put("minecraft:orange_concrete", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_ORANGE_CONCRETE).build(), new TexPathBlockIcon("blocks/orange_concrete.png"), 0xffe06100, false)
@@ -3803,28 +3803,28 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_OXIDIZED_COPPER).build(), new TexPathBlockIcon("blocks/oxidized_copper.png"), 0xff52a284, false)
         });
         allTemplates.put("minecraft:oxidized_copper_bars", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_OXIDIZED_COPPER_BARS).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_OXIDIZED_COPPER_BARS).build(), new TexPathBlockIcon("blocks/oxidized_copper_bars.png"), 0xff407a64, false)
         });
         allTemplates.put("minecraft:oxidized_copper_bulb", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_OXIDIZED_COPPER_BULB).build(), new TexPathBlockIcon("blocks/oxidized_copper_bulb.png"), 0xff46846d, false)
         });
         allTemplates.put("minecraft:oxidized_copper_chain", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_OXIDIZED_COPPER_CHAIN).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_OXIDIZED_COPPER_CHAIN).build(), new TexPathBlockIcon("blocks/oxidized_copper_chain.png"), 0xff3d7663, false)
         });
         allTemplates.put("minecraft:oxidized_copper_chest", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_OXIDIZED_COPPER_CHEST).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_OXIDIZED_COPPER_CHEST).build(), new TexPathBlockIcon("blocks/oxidized_copper.png"), 0xff52a284, false)
         });
         allTemplates.put("minecraft:oxidized_copper_door", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_OXIDIZED_COPPER_DOOR).build(), new TexPathBlockIcon("blocks/oxidized_copper_door_top.png"), 0xff52a084, false)
         });
         allTemplates.put("minecraft:oxidized_copper_golem_statue", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_OXIDIZED_COPPER_GOLEM_STATUE).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_OXIDIZED_COPPER_GOLEM_STATUE).build(), new TexPathBlockIcon("blocks/oxidized_copper.png"), 0xff52a284, false)
         });
         allTemplates.put("minecraft:oxidized_copper_grate", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_OXIDIZED_COPPER_GRATE).build(), new TexPathBlockIcon("blocks/oxidized_copper_grate.png"), 0xff52a183, false)
         });
         allTemplates.put("minecraft:oxidized_copper_lantern", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_OXIDIZED_COPPER_LANTERN).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_OXIDIZED_COPPER_LANTERN).build(), new TexPathBlockIcon("blocks/oxidized_copper_lantern.png"), 0xff4e8a6f, false)
         });
         allTemplates.put("minecraft:oxidized_copper_trapdoor", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_OXIDIZED_COPPER_TRAPDOOR).build(), new TexPathBlockIcon("blocks/oxidized_copper_trapdoor.png"), 0xff53a184, false)
@@ -3839,76 +3839,76 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_OXIDIZED_CUT_COPPER_STAIRS).build(), new TexPathBlockIcon("blocks/oxidized_cut_copper.png"), 0xff4f997e, false)
         });
         allTemplates.put("minecraft:oxidized_double_cut_copper_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_OXIDIZED_DOUBLE_CUT_COPPER_SLAB).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_OXIDIZED_DOUBLE_CUT_COPPER_SLAB).build(), new TexPathBlockIcon("blocks/oxidized_cut_copper.png"), 0xff4f997e, false)
         });
         allTemplates.put("minecraft:oxidized_lightning_rod", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_OXIDIZED_LIGHTNING_ROD).build(), new NoBlockIcon(), 0xff979874, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_OXIDIZED_LIGHTNING_ROD).build(), new TexPathBlockIcon("blocks/oxidized_lightning_rod.png"), 0xff4f9a7f, false)
         });
         allTemplates.put("minecraft:packed_mud", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_PACKED_MUD).build(), new TexPathBlockIcon("blocks/packed_mud.png"), 0xff8e6a4f, false)
         });
         allTemplates.put("minecraft:pale_hanging_moss", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PALE_HANGING_MOSS).build(), new NoBlockIcon(), 0xff5a7a2e, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PALE_HANGING_MOSS).build(), new TexPathBlockIcon("blocks/pale_hanging_moss.png"), 0xff626761, false)
         });
         allTemplates.put("minecraft:pale_moss_block", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PALE_MOSS_BLOCK).build(), new NoBlockIcon(), 0xff5a7a2e, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PALE_MOSS_BLOCK).build(), new TexPathBlockIcon("blocks/pale_moss_block.png"), 0xff6a7068, false)
         });
         allTemplates.put("minecraft:pale_moss_carpet", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PALE_MOSS_CARPET).build(), new NoBlockIcon(), 0xff5a7a2e, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PALE_MOSS_CARPET).build(), new TexPathBlockIcon("blocks/pale_moss_carpet.png"), 0xff6a7068, false)
         });
         allTemplates.put("minecraft:pale_oak_button", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PALE_OAK_BUTTON).build(), new NoBlockIcon(), 0xffd6d2c6, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PALE_OAK_BUTTON).build(), new TexPathBlockIcon("blocks/pale_oak_planks.png"), 0xffe3d9d8, false)
         });
         allTemplates.put("minecraft:pale_oak_door", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PALE_OAK_DOOR).build(), new NoBlockIcon(), 0xffd6d2c6, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PALE_OAK_DOOR).build(), new TexPathBlockIcon("blocks/pale_oak_door_top.png"), 0xffd8d0ce, false)
         });
         allTemplates.put("minecraft:pale_oak_double_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PALE_OAK_DOUBLE_SLAB).build(), new NoBlockIcon(), 0xffd6d2c6, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PALE_OAK_DOUBLE_SLAB).build(), new TexPathBlockIcon("blocks/pale_oak_planks.png"), 0xffe3d9d8, false)
         });
         allTemplates.put("minecraft:pale_oak_fence", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PALE_OAK_FENCE).build(), new NoBlockIcon(), 0xffd6d2c6, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PALE_OAK_FENCE).build(), new TexPathBlockIcon("blocks/pale_oak_planks.png"), 0xffe3d9d8, false)
         });
         allTemplates.put("minecraft:pale_oak_fence_gate", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PALE_OAK_FENCE_GATE).build(), new NoBlockIcon(), 0xffd6d2c6, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PALE_OAK_FENCE_GATE).build(), new TexPathBlockIcon("blocks/pale_oak_planks.png"), 0xffe3d9d8, false)
         });
         allTemplates.put("minecraft:pale_oak_hanging_sign", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PALE_OAK_HANGING_SIGN).build(), new NoBlockIcon(), 0xffd6d2c6, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PALE_OAK_HANGING_SIGN).build(), new TexPathBlockIcon("blocks/pale_oak_planks.png"), 0xffe3d9d8, false)
         });
         allTemplates.put("minecraft:pale_oak_leaves", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PALE_OAK_LEAVES).build(), new NoBlockIcon(), 0xffd6d2c6, true)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PALE_OAK_LEAVES).build(), new TexPathBlockIcon("blocks/pale_oak_leaves.png"), 0xff747972, true)
         });
         allTemplates.put("minecraft:pale_oak_log", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PALE_OAK_LOG).build(), new NoBlockIcon(), 0xffd6d2c6, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PALE_OAK_LOG).build(), new TexPathBlockIcon("blocks/pale_oak_log.png"), 0xff574d4b, false)
         });
         allTemplates.put("minecraft:pale_oak_planks", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PALE_OAK_PLANKS).build(), new NoBlockIcon(), 0xffd6d2c6, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PALE_OAK_PLANKS).build(), new TexPathBlockIcon("blocks/pale_oak_planks.png"), 0xffe3d9d8, false)
         });
         allTemplates.put("minecraft:pale_oak_pressure_plate", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PALE_OAK_PRESSURE_PLATE).build(), new NoBlockIcon(), 0xffd6d2c6, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PALE_OAK_PRESSURE_PLATE).build(), new TexPathBlockIcon("blocks/pale_oak_planks.png"), 0xffe3d9d8, false)
         });
         allTemplates.put("minecraft:pale_oak_sapling", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PALE_OAK_SAPLING).build(), new NoBlockIcon(), 0xffd6d2c6, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PALE_OAK_SAPLING).build(), new TexPathBlockIcon("blocks/pale_oak_sapling.png"), 0xff6d6963, false)
         });
         allTemplates.put("minecraft:pale_oak_shelf", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PALE_OAK_SHELF).build(), new NoBlockIcon(), 0xffd6d2c6, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PALE_OAK_SHELF).build(), new TexPathBlockIcon("blocks/pale_oak_shelf.png"), 0xffe3d9d8, false)
         });
         allTemplates.put("minecraft:pale_oak_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PALE_OAK_SLAB).build(), new NoBlockIcon(), 0xffd6d2c6, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PALE_OAK_SLAB).build(), new TexPathBlockIcon("blocks/pale_oak_planks.png"), 0xffe3d9d8, false)
         });
         allTemplates.put("minecraft:pale_oak_stairs", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PALE_OAK_STAIRS).build(), new NoBlockIcon(), 0xffd6d2c6, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PALE_OAK_STAIRS).build(), new TexPathBlockIcon("blocks/pale_oak_planks.png"), 0xffe3d9d8, false)
         });
         allTemplates.put("minecraft:pale_oak_standing_sign", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PALE_OAK_STANDING_SIGN).build(), new NoBlockIcon(), 0xffd6d2c6, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PALE_OAK_STANDING_SIGN).build(), new TexPathBlockIcon("blocks/pale_oak_planks.png"), 0xffe3d9d8, false)
         });
         allTemplates.put("minecraft:pale_oak_trapdoor", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PALE_OAK_TRAPDOOR).build(), new NoBlockIcon(), 0xffd6d2c6, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PALE_OAK_TRAPDOOR).build(), new TexPathBlockIcon("blocks/pale_oak_trapdoor.png"), 0xffe5dcda, false)
         });
         allTemplates.put("minecraft:pale_oak_wall_sign", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PALE_OAK_WALL_SIGN).build(), new NoBlockIcon(), 0xffd6d2c6, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PALE_OAK_WALL_SIGN).build(), new TexPathBlockIcon("blocks/pale_oak_planks.png"), 0xffe3d9d8, false)
         });
         allTemplates.put("minecraft:pale_oak_wood", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PALE_OAK_WOOD).build(), new NoBlockIcon(), 0xffd6d2c6, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PALE_OAK_WOOD).build(), new TexPathBlockIcon("blocks/pale_oak_log.png"), 0xff574d4b, false)
         });
         allTemplates.put("minecraft:pearlescent_froglight", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_PEARLESCENT_FROGLIGHT).build(), new TexPathBlockIcon("blocks/pearlescent_froglight_top.png"), 0xfff5f0ef, false)
@@ -3917,24 +3917,24 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_PEONY).build(), new TexPathBlockIcon("blocks/peony_top.png"), 0xff817e8b, false)
         });
         allTemplates.put("minecraft:petrified_oak_double_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PETRIFIED_OAK_DOUBLE_SLAB).build(), new NoBlockIcon(), 0xffab7188, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PETRIFIED_OAK_DOUBLE_SLAB).build(), new TexPathBlockIcon("blocks/oak_planks.png"), 0xffa2824e, false)
         });
         allTemplates.put("minecraft:petrified_oak_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PETRIFIED_OAK_SLAB).build(), new NoBlockIcon(), 0xff778c77, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PETRIFIED_OAK_SLAB).build(), new TexPathBlockIcon("blocks/oak_planks.png"), 0xffa2824e, false)
         });
     }
     private static void initGenerated5() {
         allTemplates.put("minecraft:piglin_head", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PIGLIN_HEAD).build(), new NoBlockIcon(), 0xff8c9971, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PIGLIN_HEAD).build(), new TexPathBlockIcon("blocks/piglin_head.png"), 0xffd39081, false)
         });
         allTemplates.put("minecraft:pink_candle", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_PINK_CANDLE).build(), new TexPathBlockIcon("blocks/pink_candle.png"), 0xffd0658e, false)
         });
         allTemplates.put("minecraft:pink_candle_cake", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PINK_CANDLE_CAKE).build(), new NoBlockIcon(), 0xff91ab93, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PINK_CANDLE_CAKE).build(), new TexPathBlockIcon("blocks/pink_candle.png"), 0xffd0658e, false)
         });
         allTemplates.put("minecraft:pink_carpet", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PINK_CARPET).build(), new NoBlockIcon(), 0xffa49ea3, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PINK_CARPET).build(), new TexPathBlockIcon("blocks/pink_wool.png"), 0xffed8dac, false)
         });
         allTemplates.put("minecraft:pink_concrete", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_PINK_CONCRETE).build(), new TexPathBlockIcon("blocks/pink_concrete.png"), 0xffd5658e, false)
@@ -3964,19 +3964,19 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_PINK_WOOL).build(), new TexPathBlockIcon("blocks/pink_wool.png"), 0xffed8dac, false)
         });
         allTemplates.put("minecraft:piston_arm_collision", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PISTON_ARM_COLLISION).build(), new NoBlockIcon(), 0xff7983a3, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PISTON_ARM_COLLISION).build(), new TexPathBlockIcon("blocks/piston_side.png"), 0xff6a665f, false)
         });
         allTemplates.put("minecraft:pitcher_crop", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_PITCHER_CROP).build(), new TexPathBlockIcon("blocks/pitcher_crop_top.png"), 0xffc1a567, false)
         });
         allTemplates.put("minecraft:pitcher_plant", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PITCHER_PLANT).build(), new NoBlockIcon(), 0xff898e9d, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PITCHER_PLANT).build(), new TexPathBlockIcon("blocks/pitcher_crop_top.png"), 0xffc1a567, false)
         });
         allTemplates.put("minecraft:player_head", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PLAYER_HEAD).build(), new NoBlockIcon(), 0xffae71a9, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PLAYER_HEAD).build(), new TexPathBlockIcon("blocks/player_head.png"), 0xffbd9067, false)
         });
         allTemplates.put("minecraft:pointed_dripstone", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_POINTED_DRIPSTONE).build(), new NoBlockIcon(), 0xff86625b, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_POINTED_DRIPSTONE).build(), new TexPathBlockIcon("blocks/pointed_dripstone_up_base.png"), 0xff816659, false)
         });
         allTemplates.put("minecraft:polished_andesite", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_POLISHED_ANDESITE).build(), new TexPathBlockIcon("blocks/polished_andesite.png"), 0xff848685, false)
@@ -4030,19 +4030,19 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_POLISHED_BLACKSTONE_WALL).build(), new TexPathBlockIcon("blocks/polished_blackstone.png"), 0xff353038, false)
         });
         allTemplates.put("minecraft:polished_cinnabar", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_POLISHED_CINNABAR).build(), new NoBlockIcon(), 0xff9b2f2f, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_POLISHED_CINNABAR).build(), new TexPathBlockIcon("blocks/polished_cinnabar.png"), 0xffa63a3a, false)
         });
         allTemplates.put("minecraft:polished_cinnabar_double_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_POLISHED_CINNABAR_DOUBLE_SLAB).build(), new NoBlockIcon(), 0xff9b2f2f, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_POLISHED_CINNABAR_DOUBLE_SLAB).build(), new TexPathBlockIcon("blocks/polished_cinnabar.png"), 0xffa63a3a, false)
         });
         allTemplates.put("minecraft:polished_cinnabar_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_POLISHED_CINNABAR_SLAB).build(), new NoBlockIcon(), 0xff9b2f2f, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_POLISHED_CINNABAR_SLAB).build(), new TexPathBlockIcon("blocks/polished_cinnabar.png"), 0xffa63a3a, false)
         });
         allTemplates.put("minecraft:polished_cinnabar_stairs", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_POLISHED_CINNABAR_STAIRS).build(), new NoBlockIcon(), 0xff9b2f2f, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_POLISHED_CINNABAR_STAIRS).build(), new TexPathBlockIcon("blocks/polished_cinnabar.png"), 0xffa63a3a, false)
         });
         allTemplates.put("minecraft:polished_cinnabar_wall", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_POLISHED_CINNABAR_WALL).build(), new NoBlockIcon(), 0xff9b2f2f, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_POLISHED_CINNABAR_WALL).build(), new TexPathBlockIcon("blocks/polished_cinnabar.png"), 0xffa63a3a, false)
         });
         allTemplates.put("minecraft:polished_deepslate", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_POLISHED_DEEPSLATE).build(), new TexPathBlockIcon("blocks/polished_deepslate.png"), 0xff484849, false)
@@ -4084,19 +4084,19 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_POLISHED_GRANITE_STAIRS).build(), new TexPathBlockIcon("blocks/polished_granite.png"), 0xff9a6a59, false)
         });
         allTemplates.put("minecraft:polished_sulfur", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_POLISHED_SULFUR).build(), new NoBlockIcon(), 0xffd9c95c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_POLISHED_SULFUR).build(), new TexPathBlockIcon("blocks/polished_sulfur.png"), 0xffe0d06a, false)
         });
         allTemplates.put("minecraft:polished_sulfur_double_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_POLISHED_SULFUR_DOUBLE_SLAB).build(), new NoBlockIcon(), 0xffd9c95c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_POLISHED_SULFUR_DOUBLE_SLAB).build(), new TexPathBlockIcon("blocks/polished_sulfur.png"), 0xffe0d06a, false)
         });
         allTemplates.put("minecraft:polished_sulfur_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_POLISHED_SULFUR_SLAB).build(), new NoBlockIcon(), 0xffd9c95c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_POLISHED_SULFUR_SLAB).build(), new TexPathBlockIcon("blocks/polished_sulfur.png"), 0xffe0d06a, false)
         });
         allTemplates.put("minecraft:polished_sulfur_stairs", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_POLISHED_SULFUR_STAIRS).build(), new NoBlockIcon(), 0xffd9c95c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_POLISHED_SULFUR_STAIRS).build(), new TexPathBlockIcon("blocks/polished_sulfur.png"), 0xffe0d06a, false)
         });
         allTemplates.put("minecraft:polished_sulfur_wall", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_POLISHED_SULFUR_WALL).build(), new NoBlockIcon(), 0xffd9c95c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_POLISHED_SULFUR_WALL).build(), new TexPathBlockIcon("blocks/polished_sulfur.png"), 0xffe0d06a, false)
         });
         allTemplates.put("minecraft:polished_tuff", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_POLISHED_TUFF).build(), new TexPathBlockIcon("blocks/polished_tuff.png"), 0xff616863, false)
@@ -4117,19 +4117,19 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_POPPY).build(), new TexPathBlockIcon("blocks/poppy.png"), 0xff804025, false)
         });
         allTemplates.put("minecraft:potent_sulfur", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_POTENT_SULFUR).build(), new NoBlockIcon(), 0xffd9c95c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_POTENT_SULFUR).build(), new TexPathBlockIcon("blocks/potent_sulfur.png"), 0xffbfe04a, false)
         });
         allTemplates.put("minecraft:powder_snow", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_POWDER_SNOW).build(), new TexPathBlockIcon("blocks/powder_snow.png"), 0xfff8fdfd, false)
         });
         allTemplates.put("minecraft:prismarine_brick_double_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PRISMARINE_BRICK_DOUBLE_SLAB).build(), new TexPathBlockIcon("blocks/prismarine_bricks.png"), 0xff63ab9e, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PRISMARINE_BRICK_DOUBLE_SLAB).build(), new TexPathBlockIcon("blocks/prismarine_bricks.png"), 0xff63a08f, false)
         });
         allTemplates.put("minecraft:prismarine_brick_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PRISMARINE_BRICK_SLAB).build(), new TexPathBlockIcon("blocks/prismarine_bricks.png"), 0xff63ab9e, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PRISMARINE_BRICK_SLAB).build(), new TexPathBlockIcon("blocks/prismarine_bricks.png"), 0xff63a08f, false)
         });
         allTemplates.put("minecraft:prismarine_bricks", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PRISMARINE_BRICKS).build(), new TexPathBlockIcon("blocks/prismarine_bricks.png"), 0xff63ab9e, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PRISMARINE_BRICKS).build(), new TexPathBlockIcon("blocks/prismarine_bricks.png"), 0xff63a08f, false)
         });
         allTemplates.put("minecraft:prismarine_double_slab", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_PRISMARINE_DOUBLE_SLAB).build(), new TexPathBlockIcon("blocks/prismarine.png"), 0xff639c97, false)
@@ -4144,10 +4144,10 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_PURPLE_CANDLE).build(), new TexPathBlockIcon("blocks/purple_candle.png"), 0xff69229f, false)
         });
         allTemplates.put("minecraft:purple_candle_cake", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PURPLE_CANDLE_CAKE).build(), new NoBlockIcon(), 0xff97a088, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PURPLE_CANDLE_CAKE).build(), new TexPathBlockIcon("blocks/purple_candle.png"), 0xff69229f, false)
         });
         allTemplates.put("minecraft:purple_carpet", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PURPLE_CARPET).build(), new NoBlockIcon(), 0xff9e9a93, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PURPLE_CARPET).build(), new TexPathBlockIcon("blocks/purple_wool.png"), 0xff792aac, false)
         });
         allTemplates.put("minecraft:purple_concrete", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_PURPLE_CONCRETE).build(), new TexPathBlockIcon("blocks/purple_concrete.png"), 0xff641f9c, false)
@@ -4171,25 +4171,25 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_PURPLE_WOOL).build(), new TexPathBlockIcon("blocks/purple_wool.png"), 0xff792aac, false)
         });
         allTemplates.put("minecraft:purpur_double_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PURPUR_DOUBLE_SLAB).build(), new TexPathBlockIcon("blocks/purpur_block.png"), 0xffa97da9, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PURPUR_DOUBLE_SLAB).build(), new TexPathBlockIcon("blocks/purpur_block.png"), 0xffa679a6, false)
         });
         allTemplates.put("minecraft:purpur_pillar", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PURPUR_PILLAR).build(), new TexPathBlockIcon("blocks/purpur_pillar.png"), 0xffab81ab, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PURPUR_PILLAR).build(), new TexPathBlockIcon("blocks/purpur_pillar.png"), 0xffaa7eaa, false)
         });
         allTemplates.put("minecraft:purpur_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PURPUR_SLAB).build(), new TexPathBlockIcon("blocks/purpur_block.png"), 0xffa97da9, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_PURPUR_SLAB).build(), new TexPathBlockIcon("blocks/purpur_block.png"), 0xffa679a6, false)
         });
         allTemplates.put("minecraft:quartz_bricks", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_QUARTZ_BRICKS).build(), new TexPathBlockIcon("blocks/quartz_bricks.png"), 0xffeae5dd, false)
         });
         allTemplates.put("minecraft:quartz_double_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_QUARTZ_DOUBLE_SLAB).build(), new TexPathBlockIcon("blocks/quartz_block_top.png"), 0xffebe5de, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_QUARTZ_DOUBLE_SLAB).build(), new TexPathBlockIcon("blocks/quartz_block_top.png"), 0xffece9e2, false)
         });
         allTemplates.put("minecraft:quartz_pillar", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_QUARTZ_PILLAR).build(), new TexPathBlockIcon("blocks/quartz_pillar.png"), 0xffebe6e0, false)
         });
         allTemplates.put("minecraft:quartz_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_QUARTZ_SLAB).build(), new TexPathBlockIcon("blocks/quartz_block_top.png"), 0xffebe5de, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_QUARTZ_SLAB).build(), new TexPathBlockIcon("blocks/quartz_block_top.png"), 0xffece9e2, false)
         });
         allTemplates.put("minecraft:raw_copper_block", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_RAW_COPPER_BLOCK).build(), new TexPathBlockIcon("blocks/raw_copper_block.png"), 0xff9a694f, false)
@@ -4204,10 +4204,10 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_RED_CANDLE).build(), new TexPathBlockIcon("blocks/red_candle.png"), 0xff992624, false)
         });
         allTemplates.put("minecraft:red_candle_cake", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_RED_CANDLE_CAKE).build(), new NoBlockIcon(), 0xffac859a, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_RED_CANDLE_CAKE).build(), new TexPathBlockIcon("blocks/red_candle.png"), 0xff992624, false)
         });
         allTemplates.put("minecraft:red_carpet", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_RED_CARPET).build(), new NoBlockIcon(), 0xffa9708e, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_RED_CARPET).build(), new TexPathBlockIcon("blocks/red_wool.png"), 0xffa02722, false)
         });
         allTemplates.put("minecraft:red_concrete", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_RED_CONCRETE).build(), new TexPathBlockIcon("blocks/red_concrete.png"), 0xff8e2020, false)
@@ -4228,7 +4228,7 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_RED_NETHER_BRICK_WALL).build(), new TexPathBlockIcon("blocks/red_nether_bricks.png"), 0xff450709, false)
         });
         allTemplates.put("minecraft:red_sand", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_RED_SAND).build(), new TexPathBlockIcon("blocks/red_sand.png"), 0xffbe6621, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_RED_SAND).build(), new TexPathBlockIcon("blocks/red_sand.png"), 0xffa95821, false)
         });
         allTemplates.put("minecraft:red_sandstone_double_slab", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_RED_SANDSTONE_DOUBLE_SLAB).build(), new TexPathBlockIcon("blocks/red_sandstone.png"), 0xffba631d, false)
@@ -4261,25 +4261,25 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_REINFORCED_DEEPSLATE).build(), new TexPathBlockIcon("blocks/reinforced_deepslate_top.png"), 0xff50524e, false)
         });
         allTemplates.put("minecraft:resin_block", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_RESIN_BLOCK).build(), new NoBlockIcon(), 0xffd97a24, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_RESIN_BLOCK).build(), new TexPathBlockIcon("blocks/resin_block.png"), 0xffd96319, false)
         });
         allTemplates.put("minecraft:resin_brick_double_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_RESIN_BRICK_DOUBLE_SLAB).build(), new NoBlockIcon(), 0xffd97a24, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_RESIN_BRICK_DOUBLE_SLAB).build(), new TexPathBlockIcon("blocks/resin_bricks.png"), 0xffcd5818, false)
         });
         allTemplates.put("minecraft:resin_brick_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_RESIN_BRICK_SLAB).build(), new NoBlockIcon(), 0xffd97a24, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_RESIN_BRICK_SLAB).build(), new TexPathBlockIcon("blocks/resin_bricks.png"), 0xffcd5818, false)
         });
         allTemplates.put("minecraft:resin_brick_stairs", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_RESIN_BRICK_STAIRS).build(), new NoBlockIcon(), 0xffd97a24, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_RESIN_BRICK_STAIRS).build(), new TexPathBlockIcon("blocks/resin_bricks.png"), 0xffcd5818, false)
         });
         allTemplates.put("minecraft:resin_brick_wall", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_RESIN_BRICK_WALL).build(), new NoBlockIcon(), 0xffd97a24, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_RESIN_BRICK_WALL).build(), new TexPathBlockIcon("blocks/resin_bricks.png"), 0xffcd5818, false)
         });
         allTemplates.put("minecraft:resin_bricks", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_RESIN_BRICKS).build(), new NoBlockIcon(), 0xffd97a24, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_RESIN_BRICKS).build(), new TexPathBlockIcon("blocks/resin_bricks.png"), 0xffcd5818, false)
         });
         allTemplates.put("minecraft:resin_clump", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_RESIN_CLUMP).build(), new NoBlockIcon(), 0xffd97a24, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_RESIN_CLUMP).build(), new TexPathBlockIcon("blocks/resin_clump.png"), 0xffdf6f1b, false)
         });
         allTemplates.put("minecraft:respawn_anchor", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_RESPAWN_ANCHOR).build(), new TexPathBlockIcon("blocks/respawn_anchor_top.png"), 0xff4b1992, false)
@@ -4318,7 +4318,7 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_SEA_LANTERN).build(), new TexPathBlockIcon("blocks/sea_lantern.png"), 0xffacc7be, false)
         });
         allTemplates.put("minecraft:short_dry_grass", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SHORT_DRY_GRASS).build(), new NoBlockIcon(), 0xff8f7879, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SHORT_DRY_GRASS).build(), new TexPathBlockIcon("blocks/short_dry_grass.png"), 0xffbb9e6c, false)
         });
         allTemplates.put("minecraft:short_grass", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_SHORT_GRASS).build(), new TexPathBlockIcon("blocks/short_grass.png"), 0xff919191, false)
@@ -4327,13 +4327,13 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_SHROOMLIGHT).build(), new TexPathBlockIcon("blocks/shroomlight.png"), 0xfff09246, false)
         });
         allTemplates.put("minecraft:skeleton_skull", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SKELETON_SKULL).build(), new NoBlockIcon(), 0xff9b8392, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SKELETON_SKULL).build(), new TexPathBlockIcon("blocks/skeleton_skull.png"), 0xffcbcbbc, false)
         });
         allTemplates.put("minecraft:small_amethyst_bud", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_SMALL_AMETHYST_BUD).build(), new TexPathBlockIcon("blocks/small_amethyst_bud.png"), 0xff8363c0, false)
         });
         allTemplates.put("minecraft:small_dripleaf_block", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SMALL_DRIPLEAF_BLOCK).build(), new NoBlockIcon(), 0xff897a84, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SMALL_DRIPLEAF_BLOCK).build(), new TexPathBlockIcon("blocks/small_dripleaf_top.png"), 0xff5e772d, false)
         });
         allTemplates.put("minecraft:smithing_table", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_SMITHING_TABLE).build(), new TexPathBlockIcon("blocks/smithing_table_top.png"), 0xff393a46, false)
@@ -4345,42 +4345,42 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_SMOOTH_BASALT).build(), new TexPathBlockIcon("blocks/smooth_basalt.png"), 0xff48484e, false)
         });
         allTemplates.put("minecraft:smooth_quartz", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SMOOTH_QUARTZ).build(), new NoBlockIcon(), 0xff7c89a9, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SMOOTH_QUARTZ).build(), new TexPathBlockIcon("blocks/quartz_block_bottom.png"), 0xffe7e4db, false)
         });
         allTemplates.put("minecraft:smooth_quartz_double_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SMOOTH_QUARTZ_DOUBLE_SLAB).build(), new NoBlockIcon(), 0xffa579ac, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SMOOTH_QUARTZ_DOUBLE_SLAB).build(), new TexPathBlockIcon("blocks/quartz_block_bottom.png"), 0xffe7e4db, false)
         });
         allTemplates.put("minecraft:smooth_quartz_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SMOOTH_QUARTZ_SLAB).build(), new NoBlockIcon(), 0xff7d99a1, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SMOOTH_QUARTZ_SLAB).build(), new TexPathBlockIcon("blocks/quartz_block_bottom.png"), 0xffe7e4db, false)
         });
         allTemplates.put("minecraft:smooth_quartz_stairs", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SMOOTH_QUARTZ_STAIRS).build(), new NoBlockIcon(), 0xff8dae99, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SMOOTH_QUARTZ_STAIRS).build(), new TexPathBlockIcon("blocks/quartz_block_bottom.png"), 0xffe7e4db, false)
         });
         allTemplates.put("minecraft:smooth_red_sandstone", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SMOOTH_RED_SANDSTONE).build(), new NoBlockIcon(), 0xff7a7a7a, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SMOOTH_RED_SANDSTONE).build(), new TexPathBlockIcon("blocks/red_sandstone_top.png"), 0xffa6551d, false)
         });
         allTemplates.put("minecraft:smooth_red_sandstone_double_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SMOOTH_RED_SANDSTONE_DOUBLE_SLAB).build(), new NoBlockIcon(), 0xff7a7a7a, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SMOOTH_RED_SANDSTONE_DOUBLE_SLAB).build(), new TexPathBlockIcon("blocks/red_sandstone_top.png"), 0xffa6551d, false)
         });
         allTemplates.put("minecraft:smooth_red_sandstone_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SMOOTH_RED_SANDSTONE_SLAB).build(), new NoBlockIcon(), 0xff7a7a7a, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SMOOTH_RED_SANDSTONE_SLAB).build(), new TexPathBlockIcon("blocks/red_sandstone_top.png"), 0xffa6551d, false)
         });
         allTemplates.put("minecraft:smooth_red_sandstone_stairs", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SMOOTH_RED_SANDSTONE_STAIRS).build(), new NoBlockIcon(), 0xff7a7a7a, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SMOOTH_RED_SANDSTONE_STAIRS).build(), new TexPathBlockIcon("blocks/red_sandstone_top.png"), 0xffa6551d, false)
         });
         allTemplates.put("minecraft:smooth_sandstone", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SMOOTH_SANDSTONE).build(), new NoBlockIcon(), 0xff7a7a7a, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SMOOTH_SANDSTONE).build(), new TexPathBlockIcon("blocks/sandstone_top.png"), 0xffdad29e, false)
         });
         allTemplates.put("minecraft:smooth_sandstone_double_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SMOOTH_SANDSTONE_DOUBLE_SLAB).build(), new NoBlockIcon(), 0xff7a7a7a, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SMOOTH_SANDSTONE_DOUBLE_SLAB).build(), new TexPathBlockIcon("blocks/sandstone_top.png"), 0xffdad29e, false)
         });
     }
     private static void initGenerated6() {
         allTemplates.put("minecraft:smooth_sandstone_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SMOOTH_SANDSTONE_SLAB).build(), new NoBlockIcon(), 0xff7a7a7a, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SMOOTH_SANDSTONE_SLAB).build(), new TexPathBlockIcon("blocks/sandstone_top.png"), 0xffdad29e, false)
         });
         allTemplates.put("minecraft:smooth_sandstone_stairs", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SMOOTH_SANDSTONE_STAIRS).build(), new NoBlockIcon(), 0xff7a7a7a, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SMOOTH_SANDSTONE_STAIRS).build(), new TexPathBlockIcon("blocks/sandstone_top.png"), 0xffdad29e, false)
         });
         allTemplates.put("minecraft:smooth_stone", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_SMOOTH_STONE).build(), new TexPathBlockIcon("blocks/smooth_stone.png"), 0xff9e9e9e, false)
@@ -4392,13 +4392,13 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_SMOOTH_STONE_SLAB).build(), new TexPathBlockIcon("blocks/smooth_stone_slab_side.png"), 0xffa7a7a7, false)
         });
         allTemplates.put("minecraft:sniffer_egg", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SNIFFER_EGG).build(), new NoBlockIcon(), 0xff917679, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SNIFFER_EGG).build(), new TexPathBlockIcon("blocks/sniffer_egg_not_cracked_top.png"), 0xff876943, false)
         });
         allTemplates.put("minecraft:soul_campfire", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SOUL_CAMPFIRE).build(), new NoBlockIcon(), 0xff738478, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SOUL_CAMPFIRE).build(), new TexPathBlockIcon("blocks/soul_campfire_fire.png"), 0xff4cc9cc, false)
         });
         allTemplates.put("minecraft:soul_fire", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SOUL_FIRE).build(), new NoBlockIcon(), 0xff7294a7, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SOUL_FIRE).build(), new TexPathBlockIcon("blocks/soul_fire_0.png"), 0xff30bdc1, false)
         });
         allTemplates.put("minecraft:soul_lantern", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_SOUL_LANTERN).build(), new TexPathBlockIcon("blocks/soul_lantern.png"), 0xff476372, false)
@@ -4446,13 +4446,13 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_SPRUCE_WALL_SIGN).build(), new TexPathBlockIcon("blocks/spruce_planks.png"), 0xff725430, false)
         });
         allTemplates.put("minecraft:spruce_wood", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SPRUCE_WOOD).build(), new TexPathBlockIcon("blocks/spruce_log.png"), 0xff3a2510, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SPRUCE_WOOD).build(), new TexPathBlockIcon("blocks/spruce_planks.png"), 0xff725430, false)
         });
         allTemplates.put("minecraft:standing_banner", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_STANDING_BANNER).build(), new NoBlockIcon(), 0xffaf7991, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_STANDING_BANNER).build(), new TexPathBlockIcon("blocks/white_wool.png"), 0xffe9ecec, false)
         });
         allTemplates.put("minecraft:sticky_piston_arm_collision", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_STICKY_PISTON_ARM_COLLISION).build(), new NoBlockIcon(), 0xff8f9579, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_STICKY_PISTON_ARM_COLLISION).build(), new TexPathBlockIcon("blocks/piston_side.png"), 0xff6a665f, false)
         });
         allTemplates.put("minecraft:stone_brick_double_slab", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_STONE_BRICK_DOUBLE_SLAB).build(), new TexPathBlockIcon("blocks/stone_bricks.png"), 0xff7a797a, false)
@@ -4467,7 +4467,7 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_STONE_BRICKS).build(), new TexPathBlockIcon("blocks/stone_bricks.png"), 0xff7a797a, false)
         });
         allTemplates.put("minecraft:stonecutter_block", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_STONECUTTER_BLOCK).build(), new NoBlockIcon(), 0xff7a7a7a, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_STONECUTTER_BLOCK).build(), new TexPathBlockIcon("blocks/stonecutter_top.png"), 0xff727474, false)
         });
         allTemplates.put("minecraft:stripped_acacia_wood", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_STRIPPED_ACACIA_WOOD).build(), new TexPathBlockIcon("blocks/stripped_acacia_log.png"), 0xffae5c3b, false)
@@ -4485,7 +4485,7 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_STRIPPED_CHERRY_WOOD).build(), new TexPathBlockIcon("blocks/stripped_cherry_log.png"), 0xffd79194, false)
         });
         allTemplates.put("minecraft:stripped_crimson_hyphae", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_STRIPPED_CRIMSON_HYPHAE).build(), new NoBlockIcon(), 0xff7a2a3a, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_STRIPPED_CRIMSON_HYPHAE).build(), new TexPathBlockIcon("blocks/stripped_crimson_stem.png"), 0xff89395a, false)
         });
         allTemplates.put("minecraft:stripped_crimson_stem", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_STRIPPED_CRIMSON_STEM).build(), new TexPathBlockIcon("blocks/stripped_crimson_stem.png"), 0xff89395a, false)
@@ -4506,70 +4506,70 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_STRIPPED_OAK_WOOD).build(), new TexPathBlockIcon("blocks/stripped_oak_log.png"), 0xffb19056, false)
         });
         allTemplates.put("minecraft:stripped_pale_oak_log", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_STRIPPED_PALE_OAK_LOG).build(), new NoBlockIcon(), 0xffd6d2c6, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_STRIPPED_PALE_OAK_LOG).build(), new TexPathBlockIcon("blocks/stripped_pale_oak_log.png"), 0xfff5eeec, false)
         });
         allTemplates.put("minecraft:stripped_pale_oak_wood", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_STRIPPED_PALE_OAK_WOOD).build(), new NoBlockIcon(), 0xffd6d2c6, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_STRIPPED_PALE_OAK_WOOD).build(), new TexPathBlockIcon("blocks/stripped_pale_oak_log.png"), 0xfff5eeec, false)
         });
         allTemplates.put("minecraft:stripped_spruce_wood", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_STRIPPED_SPRUCE_WOOD).build(), new TexPathBlockIcon("blocks/stripped_spruce_log.png"), 0xff735934, false)
         });
         allTemplates.put("minecraft:stripped_warped_hyphae", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_STRIPPED_WARPED_HYPHAE).build(), new NoBlockIcon(), 0xff2a7a74, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_STRIPPED_WARPED_HYPHAE).build(), new TexPathBlockIcon("blocks/stripped_warped_stem.png"), 0xff399693, false)
         });
         allTemplates.put("minecraft:stripped_warped_stem", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_STRIPPED_WARPED_STEM).build(), new TexPathBlockIcon("blocks/stripped_warped_stem.png"), 0xff399693, false)
         });
         allTemplates.put("minecraft:structure_void", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_STRUCTURE_VOID).build(), new NoBlockIcon(), 0xff90a394, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_STRUCTURE_VOID).build(), new TexPathBlockIcon("blocks/structure_void.png"), 0xff0b0000, false)
         });
         allTemplates.put("minecraft:sulfur", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SULFUR).build(), new NoBlockIcon(), 0xffd9c95c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SULFUR).build(), new TexPathBlockIcon("blocks/sulfur.png"), 0xffd9c95c, false)
         });
         allTemplates.put("minecraft:sulfur_brick_double_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SULFUR_BRICK_DOUBLE_SLAB).build(), new NoBlockIcon(), 0xffd9c95c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SULFUR_BRICK_DOUBLE_SLAB).build(), new TexPathBlockIcon("blocks/sulfur_bricks.png"), 0xffb9a83a, false)
         });
         allTemplates.put("minecraft:sulfur_brick_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SULFUR_BRICK_SLAB).build(), new NoBlockIcon(), 0xffd9c95c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SULFUR_BRICK_SLAB).build(), new TexPathBlockIcon("blocks/sulfur_bricks.png"), 0xffb9a83a, false)
         });
         allTemplates.put("minecraft:sulfur_brick_stairs", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SULFUR_BRICK_STAIRS).build(), new NoBlockIcon(), 0xffd9c95c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SULFUR_BRICK_STAIRS).build(), new TexPathBlockIcon("blocks/sulfur_bricks.png"), 0xffb9a83a, false)
         });
         allTemplates.put("minecraft:sulfur_brick_wall", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SULFUR_BRICK_WALL).build(), new NoBlockIcon(), 0xffd9c95c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SULFUR_BRICK_WALL).build(), new TexPathBlockIcon("blocks/sulfur_bricks.png"), 0xffb9a83a, false)
         });
         allTemplates.put("minecraft:sulfur_bricks", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SULFUR_BRICKS).build(), new NoBlockIcon(), 0xffd9c95c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SULFUR_BRICKS).build(), new TexPathBlockIcon("blocks/sulfur_bricks.png"), 0xffb9a83a, false)
         });
         allTemplates.put("minecraft:sulfur_double_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SULFUR_DOUBLE_SLAB).build(), new NoBlockIcon(), 0xffd9c95c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SULFUR_DOUBLE_SLAB).build(), new TexPathBlockIcon("blocks/sulfur.png"), 0xffd9c95c, false)
         });
         allTemplates.put("minecraft:sulfur_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SULFUR_SLAB).build(), new NoBlockIcon(), 0xffd9c95c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SULFUR_SLAB).build(), new TexPathBlockIcon("blocks/sulfur.png"), 0xffd9c95c, false)
         });
         allTemplates.put("minecraft:sulfur_spike", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SULFUR_SPIKE).build(), new NoBlockIcon(), 0xffd9c95c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SULFUR_SPIKE).build(), new TexPathBlockIcon("blocks/sulfur_spike.png"), 0xffeade70, false)
         });
         allTemplates.put("minecraft:sulfur_stairs", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SULFUR_STAIRS).build(), new NoBlockIcon(), 0xffd9c95c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SULFUR_STAIRS).build(), new TexPathBlockIcon("blocks/sulfur.png"), 0xffd9c95c, false)
         });
         allTemplates.put("minecraft:sulfur_wall", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SULFUR_WALL).build(), new NoBlockIcon(), 0xffd9c95c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SULFUR_WALL).build(), new TexPathBlockIcon("blocks/sulfur.png"), 0xffd9c95c, false)
         });
         allTemplates.put("minecraft:sunflower", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_SUNFLOWER).build(), new TexPathBlockIcon("blocks/sunflower_top.png"), 0xff31811b, false)
         });
         allTemplates.put("minecraft:suspicious_gravel", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SUSPICIOUS_GRAVEL).build(), new NoBlockIcon(), 0xff99a886, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SUSPICIOUS_GRAVEL).build(), new TexPathBlockIcon("blocks/suspicious_gravel_0.png"), 0xff817d7c, false)
         });
         allTemplates.put("minecraft:suspicious_sand", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SUSPICIOUS_SAND).build(), new NoBlockIcon(), 0xffd9cf9c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SUSPICIOUS_SAND).build(), new TexPathBlockIcon("blocks/suspicious_sand_0.png"), 0xffd9cc9f, false)
         });
         allTemplates.put("minecraft:sweet_berry_bush", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SWEET_BERRY_BUSH).build(), new NoBlockIcon(), 0xff908885, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_SWEET_BERRY_BUSH).build(), new TexPathBlockIcon("blocks/sweet_berry_bush_stage0.png"), 0xff2a5938, false)
         });
         allTemplates.put("minecraft:tall_dry_grass", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_TALL_DRY_GRASS).build(), new NoBlockIcon(), 0xff8094a7, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_TALL_DRY_GRASS).build(), new TexPathBlockIcon("blocks/tall_dry_grass.png"), 0xffc4ab7a, false)
         });
         allTemplates.put("minecraft:tall_grass", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_TALL_GRASS).build(), new TexPathBlockIcon("blocks/tall_grass_top.png"), 0xff979597, false)
@@ -4584,13 +4584,13 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_TORCHFLOWER).build(), new TexPathBlockIcon("blocks/torchflower.png"), 0xff64654d, false)
         });
         allTemplates.put("minecraft:torchflower_crop", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_TORCHFLOWER_CROP).build(), new NoBlockIcon(), 0xffa87175, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_TORCHFLOWER_CROP).build(), new TexPathBlockIcon("blocks/torchflower_crop_stage0.png"), 0xff1c6143, false)
         });
         allTemplates.put("minecraft:trial_spawner", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_TRIAL_SPAWNER).build(), new TexPathBlockIcon("blocks/trial_spawner_bottom.png"), 0xff293b4c, false)
         });
         allTemplates.put("minecraft:trip_wire", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_TRIP_WIRE).build(), new NoBlockIcon(), 0xff8f81ac, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_TRIP_WIRE).build(), new TexPathBlockIcon("blocks/trip_wire.png"), 0xff919191, false)
         });
         allTemplates.put("minecraft:tube_coral", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_TUBE_CORAL).build(), new TexPathBlockIcon("blocks/tube_coral.png"), 0xff2f53c5, false)
@@ -4602,7 +4602,7 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_TUBE_CORAL_FAN).build(), new TexPathBlockIcon("blocks/tube_coral_fan.png"), 0xff325bd0, false)
         });
         allTemplates.put("minecraft:tube_coral_wall_fan", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_TUBE_CORAL_WALL_FAN).build(), new NoBlockIcon(), 0xff777a70, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_TUBE_CORAL_WALL_FAN).build(), new TexPathBlockIcon("blocks/tube_coral_fan.png"), 0xff325bd0, false)
         });
         allTemplates.put("minecraft:tuff", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_TUFF).build(), new TexPathBlockIcon("blocks/tuff.png"), 0xff6c6d66, false)
@@ -4641,13 +4641,13 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_TWISTING_VINES).build(), new TexPathBlockIcon("blocks/twisting_vines.png"), 0xff148f7c, false)
         });
         allTemplates.put("minecraft:underwater_tnt", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_UNDERWATER_TNT).build(), new NoBlockIcon(), 0x802e43f4, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_UNDERWATER_TNT).build(), new TexPathBlockIcon("blocks/tnt_side.png"), 0x80a95c47, false)
         });
         allTemplates.put("minecraft:undyed_shulker_box", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_UNDYED_SHULKER_BOX).build(), new NoBlockIcon(), 0xff76ac75, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_UNDYED_SHULKER_BOX).build(), new TexPathBlockIcon("blocks/shulker_box.png"), 0xff8b608b, false)
         });
         allTemplates.put("minecraft:unknown", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_UNKNOWN).build(), new NoBlockIcon(), 0xff7aa18a, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_UNKNOWN).build(), new TexPathBlockIcon("blocks/unknown.png"), 0xff808080, false)
         });
         allTemplates.put("minecraft:vault", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_VAULT).build(), new TexPathBlockIcon("blocks/vault_top.png"), 0xff36454f, false)
@@ -4656,7 +4656,7 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_VERDANT_FROGLIGHT).build(), new TexPathBlockIcon("blocks/verdant_froglight_top.png"), 0xffe5f4e4, false)
         });
         allTemplates.put("minecraft:wall_banner", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WALL_BANNER).build(), new NoBlockIcon(), 0xff717d93, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WALL_BANNER).build(), new TexPathBlockIcon("blocks/white_wool.png"), 0xffe9ecec, false)
         });
         allTemplates.put("minecraft:warped_button", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_WARPED_BUTTON).build(), new TexPathBlockIcon("blocks/warped_planks.png"), 0xff2b6863, false)
@@ -4680,7 +4680,7 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_WARPED_HANGING_SIGN).build(), new TexPathBlockIcon("blocks/warped_planks.png"), 0xff2b6863, false)
         });
         allTemplates.put("minecraft:warped_hyphae", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WARPED_HYPHAE).build(), new NoBlockIcon(), 0xff2a7a74, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WARPED_HYPHAE).build(), new TexPathBlockIcon("blocks/warped_planks.png"), 0xff2b6863, false)
         });
         allTemplates.put("minecraft:warped_nylium", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_WARPED_NYLIUM).build(), new TexPathBlockIcon("blocks/warped_nylium.png"), 0xff2b7265, false)
@@ -4719,198 +4719,198 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_WARPED_WART_BLOCK).build(), new TexPathBlockIcon("blocks/warped_wart_block.png"), 0xff167779, false)
         });
         allTemplates.put("minecraft:waxed_chiseled_copper", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_CHISELED_COPPER).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_CHISELED_COPPER).build(), new TexPathBlockIcon("blocks/chiseled_copper.png"), 0xffb86449, false)
         });
         allTemplates.put("minecraft:waxed_copper", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_COPPER).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_COPPER).build(), new TexPathBlockIcon("blocks/copper_block.png"), 0xffc06b4f, false)
         });
         allTemplates.put("minecraft:waxed_copper_bars", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_COPPER_BARS).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_COPPER_BARS).build(), new TexPathBlockIcon("blocks/copper_bars.png"), 0xff9b5037, false)
         });
         allTemplates.put("minecraft:waxed_copper_bulb", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_COPPER_BULB).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_COPPER_BULB).build(), new TexPathBlockIcon("blocks/copper_bulb.png"), 0xff9c5639, false)
         });
         allTemplates.put("minecraft:waxed_copper_chain", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_COPPER_CHAIN).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_COPPER_CHAIN).build(), new TexPathBlockIcon("blocks/copper_chain.png"), 0xff974f36, false)
         });
         allTemplates.put("minecraft:waxed_copper_chest", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_COPPER_CHEST).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_COPPER_CHEST).build(), new TexPathBlockIcon("blocks/copper_block.png"), 0xffc06b4f, false)
         });
         allTemplates.put("minecraft:waxed_copper_door", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_COPPER_DOOR).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_COPPER_DOOR).build(), new TexPathBlockIcon("blocks/copper_door_top.png"), 0xffc06d52, false)
         });
         allTemplates.put("minecraft:waxed_copper_golem_statue", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_COPPER_GOLEM_STATUE).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_COPPER_GOLEM_STATUE).build(), new TexPathBlockIcon("blocks/copper_block.png"), 0xffc06b4f, false)
         });
         allTemplates.put("minecraft:waxed_copper_grate", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_COPPER_GRATE).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_COPPER_GRATE).build(), new TexPathBlockIcon("blocks/copper_grate.png"), 0xffbf6b4f, false)
         });
         allTemplates.put("minecraft:waxed_copper_lantern", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_COPPER_LANTERN).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_COPPER_LANTERN).build(), new TexPathBlockIcon("blocks/copper_lantern.png"), 0xff9e6c4b, false)
         });
         allTemplates.put("minecraft:waxed_copper_trapdoor", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_COPPER_TRAPDOOR).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_COPPER_TRAPDOOR).build(), new TexPathBlockIcon("blocks/copper_trapdoor.png"), 0xffbe6a4f, false)
         });
         allTemplates.put("minecraft:waxed_cut_copper", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_CUT_COPPER).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_CUT_COPPER).build(), new TexPathBlockIcon("blocks/cut_copper.png"), 0xffbf6a50, false)
         });
         allTemplates.put("minecraft:waxed_cut_copper_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_CUT_COPPER_SLAB).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_CUT_COPPER_SLAB).build(), new TexPathBlockIcon("blocks/cut_copper.png"), 0xffbf6a50, false)
         });
         allTemplates.put("minecraft:waxed_cut_copper_stairs", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_CUT_COPPER_STAIRS).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_CUT_COPPER_STAIRS).build(), new TexPathBlockIcon("blocks/cut_copper.png"), 0xffbf6a50, false)
         });
         allTemplates.put("minecraft:waxed_double_cut_copper_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_DOUBLE_CUT_COPPER_SLAB).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_DOUBLE_CUT_COPPER_SLAB).build(), new TexPathBlockIcon("blocks/cut_copper.png"), 0xffbf6a50, false)
         });
         allTemplates.put("minecraft:waxed_exposed_chiseled_copper", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_EXPOSED_CHISELED_COPPER).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_EXPOSED_CHISELED_COPPER).build(), new TexPathBlockIcon("blocks/exposed_chiseled_copper.png"), 0xff9a7764, false)
         });
         allTemplates.put("minecraft:waxed_exposed_copper", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_EXPOSED_COPPER).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_EXPOSED_COPPER).build(), new TexPathBlockIcon("blocks/exposed_copper.png"), 0xffa17d67, false)
         });
         allTemplates.put("minecraft:waxed_exposed_copper_bars", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_EXPOSED_COPPER_BARS).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_EXPOSED_COPPER_BARS).build(), new TexPathBlockIcon("blocks/exposed_copper_bars.png"), 0xff866b59, false)
         });
         allTemplates.put("minecraft:waxed_exposed_copper_bulb", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_EXPOSED_COPPER_BULB).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_EXPOSED_COPPER_BULB).build(), new TexPathBlockIcon("blocks/exposed_copper_bulb.png"), 0xff876b59, false)
         });
         allTemplates.put("minecraft:waxed_exposed_copper_chain", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_EXPOSED_COPPER_CHAIN).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_EXPOSED_COPPER_CHAIN).build(), new TexPathBlockIcon("blocks/exposed_copper_chain.png"), 0xff7e6553, false)
         });
         allTemplates.put("minecraft:waxed_exposed_copper_chest", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_EXPOSED_COPPER_CHEST).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_EXPOSED_COPPER_CHEST).build(), new TexPathBlockIcon("blocks/exposed_copper.png"), 0xffa17d67, false)
         });
         allTemplates.put("minecraft:waxed_exposed_copper_door", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_EXPOSED_COPPER_DOOR).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_EXPOSED_COPPER_DOOR).build(), new TexPathBlockIcon("blocks/exposed_copper_door_top.png"), 0xffa47b6a, false)
         });
         allTemplates.put("minecraft:waxed_exposed_copper_golem_statue", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_EXPOSED_COPPER_GOLEM_STATUE).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_EXPOSED_COPPER_GOLEM_STATUE).build(), new TexPathBlockIcon("blocks/exposed_copper.png"), 0xffa17d67, false)
         });
         allTemplates.put("minecraft:waxed_exposed_copper_grate", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_EXPOSED_COPPER_GRATE).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_EXPOSED_COPPER_GRATE).build(), new TexPathBlockIcon("blocks/exposed_copper_grate.png"), 0xffa17d68, false)
         });
         allTemplates.put("minecraft:waxed_exposed_copper_lantern", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_EXPOSED_COPPER_LANTERN).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_EXPOSED_COPPER_LANTERN).build(), new TexPathBlockIcon("blocks/exposed_copper_lantern.png"), 0xff948368, false)
         });
         allTemplates.put("minecraft:waxed_exposed_copper_trapdoor", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_EXPOSED_COPPER_TRAPDOOR).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_EXPOSED_COPPER_TRAPDOOR).build(), new TexPathBlockIcon("blocks/exposed_copper_trapdoor.png"), 0xffa17d68, false)
         });
         allTemplates.put("minecraft:waxed_exposed_cut_copper", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_EXPOSED_CUT_COPPER).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_EXPOSED_CUT_COPPER).build(), new TexPathBlockIcon("blocks/exposed_cut_copper.png"), 0xff9a7965, false)
         });
         allTemplates.put("minecraft:waxed_exposed_cut_copper_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_EXPOSED_CUT_COPPER_SLAB).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_EXPOSED_CUT_COPPER_SLAB).build(), new TexPathBlockIcon("blocks/exposed_cut_copper.png"), 0xff9a7965, false)
         });
         allTemplates.put("minecraft:waxed_exposed_cut_copper_stairs", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_EXPOSED_CUT_COPPER_STAIRS).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_EXPOSED_CUT_COPPER_STAIRS).build(), new TexPathBlockIcon("blocks/exposed_cut_copper.png"), 0xff9a7965, false)
         });
         allTemplates.put("minecraft:waxed_exposed_double_cut_copper_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_EXPOSED_DOUBLE_CUT_COPPER_SLAB).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_EXPOSED_DOUBLE_CUT_COPPER_SLAB).build(), new TexPathBlockIcon("blocks/exposed_cut_copper.png"), 0xff9a7965, false)
         });
         allTemplates.put("minecraft:waxed_exposed_lightning_rod", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_EXPOSED_LIGHTNING_ROD).build(), new NoBlockIcon(), 0xff717d86, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_EXPOSED_LIGHTNING_ROD).build(), new TexPathBlockIcon("blocks/exposed_lightning_rod.png"), 0xff9f7867, false)
         });
         allTemplates.put("minecraft:waxed_lightning_rod", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_LIGHTNING_ROD).build(), new NoBlockIcon(), 0xff90789d, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_LIGHTNING_ROD).build(), new TexPathBlockIcon("blocks/lightning_rod.png"), 0xffc46f53, false)
         });
         allTemplates.put("minecraft:waxed_oxidized_chiseled_copper", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_OXIDIZED_CHISELED_COPPER).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_OXIDIZED_CHISELED_COPPER).build(), new TexPathBlockIcon("blocks/oxidized_chiseled_copper.png"), 0xff53a184, false)
         });
         allTemplates.put("minecraft:waxed_oxidized_copper", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_OXIDIZED_COPPER).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_OXIDIZED_COPPER).build(), new TexPathBlockIcon("blocks/oxidized_copper.png"), 0xff52a284, false)
         });
         allTemplates.put("minecraft:waxed_oxidized_copper_bars", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_OXIDIZED_COPPER_BARS).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_OXIDIZED_COPPER_BARS).build(), new TexPathBlockIcon("blocks/oxidized_copper_bars.png"), 0xff407a64, false)
         });
         allTemplates.put("minecraft:waxed_oxidized_copper_bulb", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_OXIDIZED_COPPER_BULB).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_OXIDIZED_COPPER_BULB).build(), new TexPathBlockIcon("blocks/oxidized_copper_bulb.png"), 0xff46846d, false)
         });
     }
     private static void initGenerated7() {
         allTemplates.put("minecraft:waxed_oxidized_copper_chain", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_OXIDIZED_COPPER_CHAIN).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_OXIDIZED_COPPER_CHAIN).build(), new TexPathBlockIcon("blocks/oxidized_copper_chain.png"), 0xff3d7663, false)
         });
         allTemplates.put("minecraft:waxed_oxidized_copper_chest", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_OXIDIZED_COPPER_CHEST).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_OXIDIZED_COPPER_CHEST).build(), new TexPathBlockIcon("blocks/oxidized_copper.png"), 0xff52a284, false)
         });
         allTemplates.put("minecraft:waxed_oxidized_copper_door", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_OXIDIZED_COPPER_DOOR).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_OXIDIZED_COPPER_DOOR).build(), new TexPathBlockIcon("blocks/oxidized_copper_door_top.png"), 0xff52a084, false)
         });
         allTemplates.put("minecraft:waxed_oxidized_copper_golem_statue", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_OXIDIZED_COPPER_GOLEM_STATUE).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_OXIDIZED_COPPER_GOLEM_STATUE).build(), new TexPathBlockIcon("blocks/oxidized_copper.png"), 0xff52a284, false)
         });
         allTemplates.put("minecraft:waxed_oxidized_copper_grate", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_OXIDIZED_COPPER_GRATE).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_OXIDIZED_COPPER_GRATE).build(), new TexPathBlockIcon("blocks/oxidized_copper_grate.png"), 0xff52a183, false)
         });
         allTemplates.put("minecraft:waxed_oxidized_copper_lantern", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_OXIDIZED_COPPER_LANTERN).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_OXIDIZED_COPPER_LANTERN).build(), new TexPathBlockIcon("blocks/oxidized_copper_lantern.png"), 0xff4e8a6f, false)
         });
         allTemplates.put("minecraft:waxed_oxidized_copper_trapdoor", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_OXIDIZED_COPPER_TRAPDOOR).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_OXIDIZED_COPPER_TRAPDOOR).build(), new TexPathBlockIcon("blocks/oxidized_copper_trapdoor.png"), 0xff53a184, false)
         });
         allTemplates.put("minecraft:waxed_oxidized_cut_copper", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_OXIDIZED_CUT_COPPER).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_OXIDIZED_CUT_COPPER).build(), new TexPathBlockIcon("blocks/oxidized_cut_copper.png"), 0xff4f997e, false)
         });
         allTemplates.put("minecraft:waxed_oxidized_cut_copper_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_OXIDIZED_CUT_COPPER_SLAB).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_OXIDIZED_CUT_COPPER_SLAB).build(), new TexPathBlockIcon("blocks/oxidized_cut_copper.png"), 0xff4f997e, false)
         });
         allTemplates.put("minecraft:waxed_oxidized_cut_copper_stairs", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_OXIDIZED_CUT_COPPER_STAIRS).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_OXIDIZED_CUT_COPPER_STAIRS).build(), new TexPathBlockIcon("blocks/oxidized_cut_copper.png"), 0xff4f997e, false)
         });
         allTemplates.put("minecraft:waxed_oxidized_double_cut_copper_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_OXIDIZED_DOUBLE_CUT_COPPER_SLAB).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_OXIDIZED_DOUBLE_CUT_COPPER_SLAB).build(), new TexPathBlockIcon("blocks/oxidized_cut_copper.png"), 0xff4f997e, false)
         });
         allTemplates.put("minecraft:waxed_oxidized_lightning_rod", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_OXIDIZED_LIGHTNING_ROD).build(), new NoBlockIcon(), 0xff898aa1, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_OXIDIZED_LIGHTNING_ROD).build(), new TexPathBlockIcon("blocks/oxidized_lightning_rod.png"), 0xff4f9a7f, false)
         });
         allTemplates.put("minecraft:waxed_weathered_chiseled_copper", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_WEATHERED_CHISELED_COPPER).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_WEATHERED_CHISELED_COPPER).build(), new TexPathBlockIcon("blocks/weathered_chiseled_copper.png"), 0xff68966f, false)
         });
         allTemplates.put("minecraft:waxed_weathered_copper", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_WEATHERED_COPPER).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_WEATHERED_COPPER).build(), new TexPathBlockIcon("blocks/weathered_copper.png"), 0xff6c996e, false)
         });
         allTemplates.put("minecraft:waxed_weathered_copper_bars", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_WEATHERED_COPPER_BARS).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_WEATHERED_COPPER_BARS).build(), new TexPathBlockIcon("blocks/weathered_copper_bars.png"), 0xff547b5e, false)
         });
         allTemplates.put("minecraft:waxed_weathered_copper_bulb", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_WEATHERED_COPPER_BULB).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_WEATHERED_COPPER_BULB).build(), new TexPathBlockIcon("blocks/weathered_copper_bulb.png"), 0xff5c7e63, false)
         });
         allTemplates.put("minecraft:waxed_weathered_copper_chain", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_WEATHERED_COPPER_CHAIN).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_WEATHERED_COPPER_CHAIN).build(), new TexPathBlockIcon("blocks/weathered_copper_chain.png"), 0xff486c5b, false)
         });
         allTemplates.put("minecraft:waxed_weathered_copper_chest", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_WEATHERED_COPPER_CHEST).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_WEATHERED_COPPER_CHEST).build(), new TexPathBlockIcon("blocks/weathered_copper.png"), 0xff6c996e, false)
         });
         allTemplates.put("minecraft:waxed_weathered_copper_door", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_WEATHERED_COPPER_DOOR).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_WEATHERED_COPPER_DOOR).build(), new TexPathBlockIcon("blocks/weathered_copper_door_top.png"), 0xff6e966d, false)
         });
         allTemplates.put("minecraft:waxed_weathered_copper_golem_statue", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_WEATHERED_COPPER_GOLEM_STATUE).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_WEATHERED_COPPER_GOLEM_STATUE).build(), new TexPathBlockIcon("blocks/weathered_copper.png"), 0xff6c996e, false)
         });
         allTemplates.put("minecraft:waxed_weathered_copper_grate", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_WEATHERED_COPPER_GRATE).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_WEATHERED_COPPER_GRATE).build(), new TexPathBlockIcon("blocks/weathered_copper_grate.png"), 0xff6a986e, false)
         });
         allTemplates.put("minecraft:waxed_weathered_copper_lantern", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_WEATHERED_COPPER_LANTERN).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_WEATHERED_COPPER_LANTERN).build(), new TexPathBlockIcon("blocks/weathered_copper_lantern.png"), 0xff5f8563, false)
         });
         allTemplates.put("minecraft:waxed_weathered_copper_trapdoor", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_WEATHERED_COPPER_TRAPDOOR).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_WEATHERED_COPPER_TRAPDOOR).build(), new TexPathBlockIcon("blocks/weathered_copper_trapdoor.png"), 0xff6c996e, false)
         });
         allTemplates.put("minecraft:waxed_weathered_cut_copper", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_WEATHERED_CUT_COPPER).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_WEATHERED_CUT_COPPER).build(), new TexPathBlockIcon("blocks/weathered_cut_copper.png"), 0xff6d916b, false)
         });
         allTemplates.put("minecraft:waxed_weathered_cut_copper_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_WEATHERED_CUT_COPPER_SLAB).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_WEATHERED_CUT_COPPER_SLAB).build(), new TexPathBlockIcon("blocks/weathered_cut_copper.png"), 0xff6d916b, false)
         });
         allTemplates.put("minecraft:waxed_weathered_cut_copper_stairs", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_WEATHERED_CUT_COPPER_STAIRS).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_WEATHERED_CUT_COPPER_STAIRS).build(), new TexPathBlockIcon("blocks/weathered_cut_copper.png"), 0xff6d916b, false)
         });
         allTemplates.put("minecraft:waxed_weathered_double_cut_copper_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_WEATHERED_DOUBLE_CUT_COPPER_SLAB).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_WEATHERED_DOUBLE_CUT_COPPER_SLAB).build(), new TexPathBlockIcon("blocks/weathered_cut_copper.png"), 0xff6d916b, false)
         });
         allTemplates.put("minecraft:waxed_weathered_lightning_rod", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_WEATHERED_LIGHTNING_ROD).build(), new NoBlockIcon(), 0xffa48383, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WAXED_WEATHERED_LIGHTNING_ROD).build(), new TexPathBlockIcon("blocks/weathered_lightning_rod.png"), 0xff618e69, false)
         });
         allTemplates.put("minecraft:weathered_chiseled_copper", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_WEATHERED_CHISELED_COPPER).build(), new TexPathBlockIcon("blocks/weathered_chiseled_copper.png"), 0xff68966f, false)
@@ -4919,28 +4919,28 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_WEATHERED_COPPER).build(), new TexPathBlockIcon("blocks/weathered_copper.png"), 0xff6c996e, false)
         });
         allTemplates.put("minecraft:weathered_copper_bars", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WEATHERED_COPPER_BARS).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WEATHERED_COPPER_BARS).build(), new TexPathBlockIcon("blocks/weathered_copper_bars.png"), 0xff547b5e, false)
         });
         allTemplates.put("minecraft:weathered_copper_bulb", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_WEATHERED_COPPER_BULB).build(), new TexPathBlockIcon("blocks/weathered_copper_bulb.png"), 0xff5c7e63, false)
         });
         allTemplates.put("minecraft:weathered_copper_chain", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WEATHERED_COPPER_CHAIN).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WEATHERED_COPPER_CHAIN).build(), new TexPathBlockIcon("blocks/weathered_copper_chain.png"), 0xff486c5b, false)
         });
         allTemplates.put("minecraft:weathered_copper_chest", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WEATHERED_COPPER_CHEST).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WEATHERED_COPPER_CHEST).build(), new TexPathBlockIcon("blocks/weathered_copper.png"), 0xff6c996e, false)
         });
         allTemplates.put("minecraft:weathered_copper_door", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_WEATHERED_COPPER_DOOR).build(), new TexPathBlockIcon("blocks/weathered_copper_door_top.png"), 0xff6e966d, false)
         });
         allTemplates.put("minecraft:weathered_copper_golem_statue", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WEATHERED_COPPER_GOLEM_STATUE).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WEATHERED_COPPER_GOLEM_STATUE).build(), new TexPathBlockIcon("blocks/weathered_copper.png"), 0xff6c996e, false)
         });
         allTemplates.put("minecraft:weathered_copper_grate", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_WEATHERED_COPPER_GRATE).build(), new TexPathBlockIcon("blocks/weathered_copper_grate.png"), 0xff6a986e, false)
         });
         allTemplates.put("minecraft:weathered_copper_lantern", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WEATHERED_COPPER_LANTERN).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WEATHERED_COPPER_LANTERN).build(), new TexPathBlockIcon("blocks/weathered_copper_lantern.png"), 0xff5f8563, false)
         });
         allTemplates.put("minecraft:weathered_copper_trapdoor", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_WEATHERED_COPPER_TRAPDOOR).build(), new TexPathBlockIcon("blocks/weathered_copper_trapdoor.png"), 0xff6c996e, false)
@@ -4955,10 +4955,10 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_WEATHERED_CUT_COPPER_STAIRS).build(), new TexPathBlockIcon("blocks/weathered_cut_copper.png"), 0xff6d916b, false)
         });
         allTemplates.put("minecraft:weathered_double_cut_copper_slab", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WEATHERED_DOUBLE_CUT_COPPER_SLAB).build(), new NoBlockIcon(), 0xffc06d4c, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WEATHERED_DOUBLE_CUT_COPPER_SLAB).build(), new TexPathBlockIcon("blocks/weathered_cut_copper.png"), 0xff6d916b, false)
         });
         allTemplates.put("minecraft:weathered_lightning_rod", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WEATHERED_LIGHTNING_ROD).build(), new NoBlockIcon(), 0xff967c97, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WEATHERED_LIGHTNING_ROD).build(), new TexPathBlockIcon("blocks/weathered_lightning_rod.png"), 0xff618e69, false)
         });
         allTemplates.put("minecraft:weeping_vines", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_WEEPING_VINES).build(), new TexPathBlockIcon("blocks/weeping_vines.png"), 0xff680100, false)
@@ -4970,10 +4970,10 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_WHITE_CANDLE).build(), new TexPathBlockIcon("blocks/white_candle.png"), 0xffd2d8d9, false)
         });
         allTemplates.put("minecraft:white_candle_cake", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WHITE_CANDLE_CAKE).build(), new NoBlockIcon(), 0xff848491, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WHITE_CANDLE_CAKE).build(), new TexPathBlockIcon("blocks/white_candle.png"), 0xffd2d8d9, false)
         });
         allTemplates.put("minecraft:white_carpet", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WHITE_CARPET).build(), new NoBlockIcon(), 0xff917681, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WHITE_CARPET).build(), new TexPathBlockIcon("blocks/white_wool.png"), 0xffe9ecec, false)
         });
         allTemplates.put("minecraft:white_concrete", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_WHITE_CONCRETE).build(), new TexPathBlockIcon("blocks/white_concrete.png"), 0xffcfd5d6, false)
@@ -5000,22 +5000,22 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_WHITE_WOOL).build(), new TexPathBlockIcon("blocks/white_wool.png"), 0xffe9ecec, false)
         });
         allTemplates.put("minecraft:wildflowers", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WILDFLOWERS).build(), new NoBlockIcon(), 0xff9e998a, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WILDFLOWERS).build(), new TexPathBlockIcon("blocks/wildflowers.png"), 0xffedd575, false)
         });
         allTemplates.put("minecraft:wither_rose", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_WITHER_ROSE).build(), new TexPathBlockIcon("blocks/wither_rose.png"), 0xff292c17, false)
         });
         allTemplates.put("minecraft:wither_skeleton_skull", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WITHER_SKELETON_SKULL).build(), new NoBlockIcon(), 0xffa79aa2, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_WITHER_SKELETON_SKULL).build(), new TexPathBlockIcon("blocks/wither_skeleton_skull.png"), 0xff2f2f2f, false)
         });
         allTemplates.put("minecraft:yellow_candle", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_YELLOW_CANDLE).build(), new TexPathBlockIcon("blocks/yellow_candle.png"), 0xffd1a432, false)
         });
         allTemplates.put("minecraft:yellow_candle_cake", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_YELLOW_CANDLE_CAKE).build(), new NoBlockIcon(), 0xff8f83a9, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_YELLOW_CANDLE_CAKE).build(), new TexPathBlockIcon("blocks/yellow_candle.png"), 0xffd1a432, false)
         });
         allTemplates.put("minecraft:yellow_carpet", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_YELLOW_CARPET).build(), new NoBlockIcon(), 0xffa6aba9, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_YELLOW_CARPET).build(), new TexPathBlockIcon("blocks/yellow_wool.png"), 0xfff8c527, false)
         });
         allTemplates.put("minecraft:yellow_concrete", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_YELLOW_CONCRETE).build(), new TexPathBlockIcon("blocks/yellow_concrete.png"), 0xfff0af15, false)
@@ -5039,7 +5039,7 @@ public class BlockTemplates {
                 new BlockTemplate(null, new Block.Builder(BlockType.GEN_YELLOW_WOOL).build(), new TexPathBlockIcon("blocks/yellow_wool.png"), 0xfff8c527, false)
         });
         allTemplates.put("minecraft:zombie_head", new BlockTemplate[]{
-                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ZOMBIE_HEAD).build(), new NoBlockIcon(), 0xff89919f, false)
+                new BlockTemplate(null, new Block.Builder(BlockType.GEN_ZOMBIE_HEAD).build(), new TexPathBlockIcon("blocks/zombie_head.png"), 0xff548136, false)
         });
     }
 

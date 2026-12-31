@@ -126,18 +126,365 @@ def load_canonical_states(path):
 # ---------------------------------------------------------------------------
 # Texture lookup + color helpers
 # ---------------------------------------------------------------------------
+ASSET_VERSIONS = ['1.21.1', '1.21.4', '1.21.5', '1.21.6', '1.21.9', '1.21.11', '26.1']
+
+REPLACEMENTS = [
+    ('waxed_', ''),
+    ('hard_', ''),
+    ('darkoak', 'dark_oak'),
+    ('trip_wire', 'tripwire'),
+    ('frog_spawn', 'frogspawn'),
+    ('glow_frame', 'glow_item_frame'),
+]
+
+ALIASES = {
+    'petrified_oak': 'oak_planks',
+    'normal_stone': 'stone',
+    'smooth_quartz': 'quartz_block_bottom',
+    'smooth_sandstone': 'sandstone_top',
+    'smooth_red_sandstone': 'red_sandstone_top',
+    'suspicious_sand': 'suspicious_sand_0',
+    'suspicious_gravel': 'suspicious_gravel_0',
+    'sniffer_egg': 'sniffer_egg_not_cracked_top',
+    'pitcher_plant': 'pitcher_crop_top',
+    'torchflower_crop': 'torchflower_crop_stage1',
+    'cave_vines_body_with_berries': 'cave_vines_lit',
+    'cave_vines_head_with_berries': 'cave_vines_lit',
+    'sweet_berry_bush': 'sweet_berry_bush_stage3',
+    'small_dripleaf_block': 'small_dripleaf_top',
+    'pointed_dripstone': 'pointed_dripstone_up_base',
+    'azalea_leaves_flowered': 'flowering_azalea_leaves',
+    'soul_campfire': 'soul_campfire_fire',
+    'lit_blast_furnace': 'blast_furnace_front_on',
+    'lit_smoker': 'smoker_front_on',
+    'lit_deepslate_redstone_ore': 'deepslate_redstone_ore',
+    'frosted_ice': 'frosted_ice_0',
+    'soul_fire': 'soul_fire_0',
+    'underwater_tnt': 'tnt_side',
+    'dried_ghast': 'dried_ghast_hydration_0_top',
+    'pale_oak_standing_sign': 'pale_oak_planks',
+    'pale_oak_wall_sign': 'pale_oak_planks',
+    'pale_oak_hanging_sign': 'pale_oak_planks',
+    'pale_oak_double_slab': 'pale_oak_planks',
+    'pale_oak_slab': 'pale_oak_planks',
+    'pale_oak_stairs': 'pale_oak_planks',
+    'pale_oak_fence': 'pale_oak_planks',
+    'pale_oak_fence_gate': 'pale_oak_planks',
+    'pale_oak_button': 'pale_oak_planks',
+    'pale_oak_pressure_plate': 'pale_oak_planks',
+    'pale_oak_shelf': 'pale_oak_planks',
+    'pale_oak_door': 'pale_oak_door_bottom',
+    'pale_oak_wood': 'pale_oak_log',
+    'pale_oak_sapling': 'pale_oak_sapling',
+    'darkoak_standing_sign': 'dark_oak_planks',
+    'darkoak_wall_sign': 'dark_oak_planks',
+    'standing_banner': 'white_wool',
+    'wall_banner': 'white_wool',
+    'decorated_pot': 'flower_pot',
+    'colored_torch_red': 'redstone_torch',
+    'colored_torch_green': 'torch',
+    'colored_torch_blue': 'soul_torch',
+    'colored_torch_purple': 'torch',
+    'bubble_column': 'water_still',
+    'camera': 'observer_front',
+    'chalkboard': 'black_concrete',
+    'compound_creator': 'brewing_stand',
+    'element_constructor': 'brewing_stand',
+    'lab_table': 'crafting_table_front',
+    'material_reducer': 'furnace_front',
+    'invisible_bedrock': 'bedrock',
+    'deprecated_anvil': 'anvil',
+    'deprecated_purpur_block_1': 'purpur_block',
+    'deprecated_purpur_block_2': 'purpur_block',
+    'dirt_with_roots': 'rooted_dirt',
+    'infested_stone': 'stone',
+    'infested_cobblestone': 'cobblestone',
+    'infested_stone_bricks': 'stone_bricks',
+    'infested_mossy_stone_bricks': 'mossy_stone_bricks',
+    'infested_cracked_stone_bricks': 'cracked_stone_bricks',
+    'infested_chiseled_stone_bricks': 'chiseled_stone_bricks',
+    'infested_deepslate': 'deepslate',
+    'copper_golem_statue': 'copper_block',
+    'exposed_copper_golem_statue': 'exposed_copper',
+    'weathered_copper_golem_statue': 'weathered_copper',
+    'oxidized_copper_golem_statue': 'oxidized_copper',
+    'copper_chest': 'copper_block',
+    'exposed_copper_chest': 'exposed_copper',
+    'weathered_copper_chest': 'weathered_copper',
+    'oxidized_copper_chest': 'oxidized_copper',
+    'undyed_shulker_box': 'shulker_box',
+    'piston_arm_collision': 'piston_side',
+    'sticky_piston_arm_collision': 'piston_side',
+    'moving_block': 'piston_top',
+    'sulfur_brick': 'sulfur_bricks',
+    'cinnabar_brick': 'cinnabar_bricks',
+    'resin_brick': 'resin_bricks',
+    'end_brick': 'end_stone_bricks',
+    'copper': 'copper_block',
+    'campfire': 'campfire_log',
+}
+
 SUFFIX_STRIP = sorted([
     '_wall', '_slab', '_double_slab', '_stairs', '_fence', '_fence_gate', '_door',
     '_trapdoor', '_button', '_pressure_plate', '_standing_sign', '_wall_sign',
     '_hanging_sign', '_ceiling_hanging_sign', '_shelf', '_carpet', '_concrete_powder',
-    '_concrete', '_glazed_terracotta', '_terracotta', '_coral_fan', '_coral_wall_fan',
+    '_concrete', '_glazed_terracotta', '_terracotta', '_coral_wall_fan', '_coral_fan',
     '_coral_block', '_coral', '_wall_banner', '_banner', '_candle_cake', '_candle',
-    '_cake', '_potted', '_pane', '_wall_post',
+    '_cake', '_potted', '_pane', '_wall_post', '_bars', '_chest', '_chain', '_lantern',
+    '_torch', '_post', '_gateway', '_spike', '_clump', '_block', '_bricks', '_brick',
+    '_wood', '_hyphae', '_stem', '_log', '_leaves', '_sapling', '_mushroom_block',
+    '_mushroom', '_glass', '_wool',
 ], key=len, reverse=True)
 
 TEXTURE_SUFFIX_TRY = [
     '', '_top', '_side', '_front', '_still', '_base', '_bottom', '_inner', '_outer',
+    '_0', '_stage0', '_stage3',
 ]
+
+# Synthesised textures for blocks that have no vanilla Java texture (Bedrock-only /
+# Education / newer features).  Values are (rgb, pattern, alpha).
+SYNTH_TEXTURES = {
+    'sulfur': ((0xd9, 0xc9, 0x5c), 'solid', 0xff),
+    'sulfur_bricks': ((0xc9, 0xb8, 0x4a), 'bricks', 0xff),
+    'chiseled_sulfur': ((0xc2, 0xae, 0x45), 'chiseled', 0xff),
+    'polished_sulfur': ((0xe0, 0xd0, 0x6a), 'solid', 0xff),
+    'potent_sulfur': ((0xbf, 0xe0, 0x4a), 'solid', 0xff),
+    'sulfur_spike': ((0xe6, 0xd8, 0x6a), 'spike', 0xff),
+    'cinnabar': ((0x9b, 0x2f, 0x2f), 'solid', 0xff),
+    'cinnabar_bricks': ((0x8c, 0x2a, 0x2a), 'bricks', 0xff),
+    'chiseled_cinnabar': ((0x7a, 0x22, 0x22), 'chiseled', 0xff),
+    'polished_cinnabar': ((0xa6, 0x3a, 0x3a), 'solid', 0xff),
+    'barrier': ((0xd0, 0x20, 0x20), 'cross', 0xc0),
+    'allow': ((0x30, 0xb0, 0x30), 'cross', 0xc0),
+    'deny': ((0xd0, 0x30, 0x30), 'cross', 0xc0),
+    'client_request_placeholder_block': ((0x90, 0x50, 0xc0), 'checker', 0xff),
+    'unknown': ((0x80, 0x80, 0x80), 'solid', 0xff),
+    'light_block': ((0xff, 0xf0, 0xb0), 'solid', 0xc0),
+    'creeper_head': ((0x4f, 0x9a, 0x3a), 'face', 0xff),
+    'dragon_head': ((0x2a, 0x1a, 0x3a), 'face', 0xff),
+    'piglin_head': ((0xe0, 0x9a, 0x8a), 'face', 0xff),
+    'player_head': ((0xc9, 0x9a, 0x6e), 'face', 0xff),
+    'skeleton_skull': ((0xd8, 0xd8, 0xc8), 'face', 0xff),
+    'wither_skeleton_skull': ((0x33, 0x33, 0x33), 'face', 0xff),
+    'zombie_head': ((0x5a, 0x8a, 0x3a), 'face', 0xff),
+}
+
+ELEMENT_CATEGORIES = [
+    ('nonmetal', (0x4f, 0x9a, 0xd9), {1, 6, 7, 8, 15, 16, 34}),
+    ('halogen', (0x7a, 0x6a, 0xd9), {9, 17, 35, 53, 85, 117}),
+    ('noble', (0xb5, 0x4f, 0xd9), {2, 10, 18, 36, 54, 86, 118}),
+    ('metalloid', (0x4f, 0xb5, 0x9a), {5, 14, 32, 33, 51, 52, 84}),
+    ('post_transition', (0x8f, 0xb5, 0x6a), {13, 31, 49, 50, 81, 82, 83, 113, 114, 115, 116}),
+    ('lanthanide', (0xd9, 0x4f, 0xb5), set(range(57, 72))),
+    ('actinide', (0xb5, 0x4f, 0x8f), set(range(89, 104))),
+    ('alkali', (0xd9, 0x4f, 0x4f), {3, 11, 19, 37, 55, 87}),
+    ('alkaline', (0xd9, 0x8a, 0x4f), {4, 12, 20, 38, 56, 88}),
+    ('transition', (0xd9, 0xc0, 0x4f), set(range(21, 31)) | set(range(39, 49)) | set(range(72, 81))),
+]
+
+
+def _variants(base):
+    out = []
+    seen = set()
+    queue = [base]
+    while queue:
+        n = queue.pop(0)
+        if not n or n in seen:
+            continue
+        seen.add(n)
+        out.append(n)
+        for old, new in REPLACEMENTS:
+            if n.startswith(old):
+                queue.append(new + n[len(old):])
+        if n in ALIASES:
+            queue.append(ALIASES[n])
+        if n == 'double_cut_copper' or n.endswith('_double_cut_copper'):
+            stem = '' if n == 'double_cut_copper' else n[:-len('_double_cut_copper')]
+            queue.append((stem + '_' if stem else '') + 'cut_copper')
+        if n.startswith('lit_'):
+            queue.append(n[4:])
+        for suf in SUFFIX_STRIP:
+            if n.endswith(suf) and len(n) > len(suf):
+                stem = n[:-len(suf)]
+                queue.append(stem)
+                for extra in ('_planks', '_block', '_bricks', '_stone', '_wood', '_log',
+                              '_sign', '_chest', '_chain', 's'):
+                    queue.append(stem + extra)
+                if suf == '_carpet' and 'moss' not in n:
+                    queue.append(stem + '_wool')
+                elif suf == '_candle_cake':
+                    queue.append(stem + '_candle')
+                elif suf == '_coral_wall_fan':
+                    queue.append(stem + '_coral_fan')
+                elif suf in ('_standing_sign', '_wall_sign'):
+                    queue.append(stem + '_planks')
+                    queue.append(stem + '_sign')
+                elif suf == '_hanging_sign':
+                    queue.append(stem + '_planks')
+                elif suf == '_hyphae':
+                    queue.append(stem + '_stem')
+                elif suf == '_shelf':
+                    queue.append(stem + '_planks')
+                elif suf == '_wood':
+                    queue.append(stem + '_log')
+                break
+    return out
+
+
+def _candidate_files(base):
+    variants = _variants(base)
+    out = []
+    seen = set()
+    for n in variants:
+        for suf in TEXTURE_SUFFIX_TRY:
+            fn = n + suf + '.png'
+            if fn not in seen:
+                seen.add(fn); out.append(fn)
+    return out
+
+
+_SYNTH_FILES = {b + '.png' for b in SYNTH_TEXTURES}
+_SYNTH_FILES.update('element_' + c + '.png' for c, _, _ in ELEMENT_CATEGORIES)
+_SYNTH_FILES.add('element_unknown.png')
+
+
+def resolve_texture(name, search_dirs):
+    base = name.split(':', 1)[-1]
+    for fn in _candidate_files(base):
+        if fn in _SYNTH_FILES:
+            continue
+        for d in search_dirs:
+            p = os.path.join(d, fn)
+            if os.path.isfile(p):
+                return fn, p
+    return None
+
+
+def _element_category(num):
+    for cat, rgb, numbers in ELEMENT_CATEGORIES:
+        if num in numbers:
+            return cat, rgb
+    return 'unknown', (0x99, 0x99, 0x99)
+
+
+def _synth_base(base):
+    if base.startswith('element_') and base[8:].isdigit():
+        return 'element_' + _element_category(int(base[8:]))[0]
+    if base.startswith('light_block_'):
+        return 'light_block'
+    b = base
+    for suf in ('_double_slab', '_slab', '_stairs', '_wall'):
+        if b.endswith(suf):
+            b = b[:-len(suf)]
+            break
+    if b in SYNTH_TEXTURES:
+        return b
+    if b.endswith('_brick') and (b + 's') in SYNTH_TEXTURES:
+        return b + 's'
+    return None
+
+
+def _synth_spec(base):
+    if base.startswith('element_'):
+        cat = base[len('element_'):]
+        for c, rgb, _ in ELEMENT_CATEGORIES:
+            if c == cat:
+                return rgb, 'solid', 0xff
+        return (0x99, 0x99, 0x99), 'solid', 0xff
+    return SYNTH_TEXTURES.get(base, ((0x80, 0x80, 0x80), 'solid', 0xff))
+
+
+def ensure_synth_texture(assets_dir, base):
+    if Image is None:
+        raise RuntimeError('Pillow is required to generate texture ' + base)
+    fname = base + '.png'
+    path = os.path.join(assets_dir, fname)
+    (r, g, b), pattern, alpha = _synth_spec(base)
+    im = Image.new('RGBA', (16, 16), (r, g, b, alpha))
+    px = im.load()
+    if pattern == 'solid':
+        for y in range(16):
+            for x in range(16):
+                d = ((x + y) & 1) * 6 - 3
+                px[x, y] = (max(0, min(255, r + d)), max(0, min(255, g + d)), max(0, min(255, b + d)), alpha)
+    elif pattern == 'bricks':
+        mortar = (max(0, r - 45), max(0, g - 45), max(0, b - 45), alpha)
+        for y in range(16):
+            for x in range(16):
+                row = y // 4
+                off = 0 if row % 2 == 0 else 4
+                if y % 4 == 3 or (x + off) % 8 == 7:
+                    px[x, y] = mortar
+                else:
+                    d = ((x ^ y) & 1) * 8 - 4
+                    px[x, y] = (max(0, min(255, r + d)), max(0, min(255, g + d)), max(0, min(255, b + d)), alpha)
+    elif pattern == 'chiseled':
+        dark = (max(0, r - 50), max(0, g - 50), max(0, b - 50), alpha)
+        light = (min(255, r + 25), min(255, g + 25), min(255, b + 25), alpha)
+        for y in range(16):
+            for x in range(16):
+                if x in (0, 15) or y in (0, 15):
+                    px[x, y] = dark
+                elif 3 <= x <= 12 and 3 <= y <= 12:
+                    px[x, y] = light if (x in (3, 12) or y in (3, 12)) else (r, g, b, alpha)
+    elif pattern == 'spike':
+        for y in range(16):
+            for x in range(16):
+                d = (x * 11 + y * 5) % 24 - 12
+                px[x, y] = (max(0, min(255, r + d)), max(0, min(255, g + d)), max(0, min(255, b + d)), alpha)
+        for y in range(4, 16):
+            half = max(0, (15 - y) // 3)
+            for x in range(8 - half, 9 + half):
+                px[x, y] = (min(255, r + 35), min(255, g + 35), min(255, b + 35), alpha)
+    elif pattern == 'cross':
+        for y in range(16):
+            for x in range(16):
+                if abs(x - y) <= 1 or abs(x + y - 15) <= 1:
+                    px[x, y] = (min(255, r + 60), min(255, g + 60), min(255, b + 60), alpha)
+                else:
+                    px[x, y] = (r, g, b, alpha)
+    elif pattern == 'checker':
+        for y in range(16):
+            for x in range(16):
+                d = 28 if ((x // 4 + y // 4) & 1) else -28
+                px[x, y] = (max(0, min(255, r + d)), max(0, min(255, g + d)), max(0, min(255, b + d)), alpha)
+    elif pattern == 'face':
+        dark = (25, 20, 20, 255)
+        for y in range(16):
+            for x in range(16):
+                d = 10 if (x + y) % 5 == 0 else 0
+                px[x, y] = (max(0, min(255, r - d)), max(0, min(255, g - d)), max(0, min(255, b - d)), alpha)
+        for y in (5, 6):
+            for x in (4, 5, 10, 11):
+                px[x, y] = dark
+        for x in range(5, 11):
+            px[x, 11] = dark
+    im.save(path)
+    return fname, path
+
+
+def average_color(path):
+    if Image is None:
+        return None
+    try:
+        im = Image.open(path).convert('RGBA')
+    except Exception:
+        return None
+    im = im.resize((min(im.width, 64), min(im.height, 64)))
+    pixels = list(im.getdata())
+    total = [0, 0, 0]
+    n = 0
+    for r, g, b, a in pixels:
+        if a < 32:
+            continue
+        total[0] += r
+        total[1] += g
+        total[2] += b
+        n += 1
+    if n == 0:
+        return None
+    return tuple(v // n for v in total)
+
 
 FALLBACK_COLORS = [
     ('deepslate', (0x4a, 0x4a, 0x4f)),
@@ -182,71 +529,6 @@ FALLBACK_COLORS = [
     ('lapis', (0x1a, 0x35, 0xa0)),
     ('coal', (0x22, 0x22, 0x22)),
 ]
-
-
-def texture_candidates(name):
-    base = name.split(':', 1)[-1]
-    cands = []
-    pieces = [base]
-    b = base
-    changed = True
-    while changed:
-        changed = False
-        for suf in SUFFIX_STRIP:
-            if b.endswith(suf) and len(b) > len(suf):
-                b = b[:-len(suf)]
-                pieces.append(b)
-                changed = True
-                break
-    # handle _wood -> _log
-    for p in list(pieces):
-        if p.endswith('_wood'):
-            pieces.append(p[:-5] + '_log')
-    for p in list(pieces):
-        if p.startswith('hard_'):
-            pieces.append(p[5:])
-    expanded = []
-    for p in pieces:
-        expanded.append(p)
-        for extra in ('_planks', '_block', '_bricks', '_brick', '_stone', '_wood', '_log',
-                      '_sign', '_hanging_sign', '_chest', '_chain', 's'):
-            expanded.append(p + extra)
-    for p in expanded:
-        for suf in TEXTURE_SUFFIX_TRY:
-            cands.append(p + suf + '.png')
-    if base.endswith('_stem'):
-        cands.append(base + '.png')
-        cands.append(base + '_top.png')
-    seen = set()
-    out = []
-    for c in cands:
-        if c not in seen:
-            seen.add(c)
-            out.append(c)
-    return out
-
-
-def average_color(path):
-    if Image is None:
-        return None
-    try:
-        im = Image.open(path).convert('RGBA')
-    except Exception:
-        return None
-    im = im.resize((min(im.width, 64), min(im.height, 64)))
-    pixels = list(im.getdata())
-    total = [0, 0, 0]
-    n = 0
-    for r, g, b, a in pixels:
-        if a < 32:
-            continue
-        total[0] += r
-        total[1] += g
-        total[2] += b
-        n += 1
-    if n == 0:
-        return None
-    return tuple(v // n for v in total)
 
 
 def fallback_color(name):
@@ -331,7 +613,9 @@ def java_const_name(name, used):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--data-dir', default='/tmp/BedrockData')
-    ap.add_argument('--textures', default='/tmp/mca/data/1.21.1/blocks')
+    ap.add_argument('--textures', default=None, help='single directory of vanilla block textures')
+    ap.add_argument('--textures-root', default='/tmp/mca/data',
+                    help='directory containing per-version folders like 1.21.1/blocks')
     ap.add_argument('--root', default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     args = ap.parse_args()
 
@@ -354,38 +638,56 @@ def main():
     print('canonical block names: %d, missing templates: %d' % (len(blocks), len(missing)))
 
     os.makedirs(assets_dir, exist_ok=True)
+    search_dirs = []
+    if os.path.isdir(assets_dir):
+        search_dirs.append(assets_dir)
+    if args.textures_root:
+        for ver in ASSET_VERSIONS:
+            d = os.path.join(args.textures_root, ver, 'blocks')
+            if os.path.isdir(d):
+                search_dirs.append(d)
+    if args.textures and os.path.isdir(args.textures):
+        search_dirs.append(args.textures)
+    print('texture search dirs: %d' % len(search_dirs))
+
     bt_lines = []
     tpl_lines = []
-    stats = {'tex': 0, 'fallback': 0}
+    stats = {'tex': 0, 'synth': 0, 'fallback': 0}
+    unresolved = []
     for name in missing:
         if name == 'minecraft:air':
             continue
         const = java_const_name(name, used_const_names)
         if name not in existing_bt:
             bt_lines.append('    %s("%s", new BlockProperty[]{}),' % (const, name))
-        # find texture + color
+        base = name.split(':', 1)[-1]
         tex_file = None
         color = None
-        for cand in texture_candidates(name):
-            p = os.path.join(args.textures, cand)
-            if os.path.isfile(p):
-                c = average_color(p)
-                if c is not None:
-                    tex_file = cand
-                    color = c
-                    break
-        if color is None:
-            color = fallback_color(name)
-            stats['fallback'] += 1
-        else:
-            stats['tex'] += 1
-        if tex_file:
-            dst = os.path.join(assets_dir, tex_file)
-            if not os.path.exists(dst):
-                shutil.copyfile(os.path.join(args.textures, tex_file), dst)
+        resolved = resolve_texture(name, search_dirs)
+        if resolved is not None:
+            tex_file, src_path = resolved
+            color = average_color(src_path)
+            if color is not None:
+                dst = os.path.join(assets_dir, tex_file)
+                if os.path.abspath(src_path) != os.path.abspath(dst) and not os.path.exists(dst):
+                    shutil.copyfile(src_path, dst)
+                stats['tex'] += 1
+            else:
+                tex_file = None
+        if tex_file is None:
+            synth_base = _synth_base(base)
+            if synth_base is not None:
+                tex_file, src_path = ensure_synth_texture(assets_dir, synth_base)
+                color = average_color(src_path)
+                if color is not None:
+                    stats['synth'] += 1
+        if tex_file is not None and color is not None:
             icon = 'new TexPathBlockIcon("blocks/%s")' % tex_file
         else:
+            color = fallback_color(name)
             icon = 'new NoBlockIcon()'
+            stats['fallback'] += 1
+            unresolved.append(name)
         argb = 0xFF000000 | (color[0] << 16) | (color[1] << 8) | color[2]
         argb = (argb & 0x00FFFFFF) | (alpha_for(name) << 24)
         shade = 'true' if biome_shading(name) else 'false'
@@ -393,7 +695,9 @@ def main():
                 new BlockTemplate(null, new Block.Builder(BlockType.%s).build(), %s, 0x%08x, %s)
         });''' % (name, const, icon, argb, shade))
 
-    print('textures: %d, fallback colors: %d' % (stats['tex'], stats['fallback']))
+    print('textures: %d, synthetic: %d, fallback: %d' % (stats['tex'], stats['synth'], stats['fallback']))
+    if unresolved:
+        print('UNRESOLVED (%d): %s' % (len(unresolved), ' '.join(unresolved)))
 
     bt_body = '\n'.join(bt_lines) + ('\n' if bt_lines else '')
     bt_src = insert_section(bt_src, BEGIN_BT, END_BT, bt_body,
