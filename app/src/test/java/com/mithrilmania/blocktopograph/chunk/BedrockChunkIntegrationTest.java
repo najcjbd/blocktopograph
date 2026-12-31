@@ -82,7 +82,11 @@ public class BedrockChunkIntegrationTest {
     }
 
     private static byte[] loadFixture() throws Exception {
-        InputStream in = BedrockChunkIntegrationTest.class.getResourceAsStream("/chunk_modern.bin");
+        return loadFixture("/chunk_modern.bin");
+    }
+
+    private static byte[] loadFixture(String resource) throws Exception {
+        InputStream in = BedrockChunkIntegrationTest.class.getResourceAsStream(resource);
         assertNotNull(in);
         ByteArrayOutputStream baos = new ByteArrayOutputStream();
         byte[] buf = new byte[8192];
@@ -163,5 +167,92 @@ public class BedrockChunkIntegrationTest {
         assertTrue(data3d.length >= 512);
         Chunk chunk2 = Chunk.create(wd, CHUNK_X, CHUNK_Z, Dimension.OVERWORLD, false, null);
         assertEquals("minecraft:glass", chunk2.getBlock(3, -60, 5, 0).getName());
+    }
+
+    @Test
+    public void readEarly118ChunkWithZeroBitSubchunk() throws Exception {
+        FakeWorldData wd = new FakeWorldData(loadFixture("/chunk_1_18_0.bin"));
+        Chunk chunk = Chunk.create(wd, 0, -1608, Dimension.OVERWORLD, false, null);
+        assertTrue(chunk instanceof BedrockChunk);
+        assertFalse(chunk.isError());
+        assertFalse(chunk.isVoid());
+        assertEquals(Version.V1_18_PLUS, chunk.mVersion);
+        assertEquals(-64, chunk.getMinY());
+        assertEquals(320, chunk.getHeightLimit());
+
+        int nonAir = 0;
+        int unknown = 0;
+        for (int y = chunk.getMinY(); y < chunk.getHeightLimit(); y++) {
+            for (int z = 0; z < 16; z++) {
+                for (int x = 0; x < 16; x++) {
+                    BlockTemplate t = chunk.getBlockTemplate(x, y, z, 0);
+                    if (t != BlockTemplates.getAirTemplate()) {
+                        nonAir++;
+                        if (t == BlockTemplates.getUnknownBlockTemplate()) unknown++;
+                    }
+                }
+            }
+        }
+        assertTrue("terrain should contain blocks", nonAir > 100);
+        assertEquals(0, unknown);
+
+        // Sub-chunk -2 stores a single-value water palette in the zero-bit format.
+        assertEquals("minecraft:water", chunk.getBlock(0, -20, 0, 0).getName());
+        assertEquals("minecraft:water", chunk.getBlockTemplate(5, -30, 9, 0).getBlock().getName());
+        assertTrue(chunk.getHeightMapValue(0, 0) > chunk.getMinY());
+        assertTrue(chunk.getBiome(0, 0) >= 0);
+
+        Block glass = BlockTemplates.getOfType("minecraft:glass")[0].getBlock();
+        chunk.setBlock(2, -20, 3, 0, glass);
+        assertEquals("minecraft:glass", chunk.getBlock(2, -20, 3, 0).getName());
+        chunk.save();
+
+        byte[] raw = wd.getChunkData(0, -1608, ChunkTag.TERRAIN, Dimension.OVERWORLD, (byte) -2, true);
+        assertNotNull(raw);
+        assertEquals(9, raw[0] & 0xff);
+        assertEquals(0xFE, raw[2] & 0xff);
+        assertTrue("edited sub-chunk should no longer be zero-bit", (raw[3] >> 1) != 0);
+
+        Chunk reloaded = Chunk.create(wd, 0, -1608, Dimension.OVERWORLD, false, null);
+        assertEquals("minecraft:glass", reloaded.getBlock(2, -20, 3, 0).getName());
+        assertEquals("minecraft:water", reloaded.getBlock(0, -20, 0, 0).getName());
+    }
+
+    @Test
+    public void read260Chunk() throws Exception {
+        FakeWorldData wd = new FakeWorldData(loadFixture("/chunk_26_0.bin"));
+        Chunk chunk = Chunk.create(wd, 127, 67, Dimension.OVERWORLD, false, null);
+        assertTrue(chunk instanceof BedrockChunk);
+        assertFalse(chunk.isError());
+        assertFalse(chunk.isVoid());
+        assertEquals(Version.V1_18_PLUS, chunk.mVersion);
+        assertEquals(-64, chunk.getMinY());
+        assertEquals(320, chunk.getHeightLimit());
+
+        int nonAir = 0;
+        int unknown = 0;
+        for (int y = chunk.getMinY(); y < chunk.getHeightLimit(); y++) {
+            for (int z = 0; z < 16; z++) {
+                for (int x = 0; x < 16; x++) {
+                    BlockTemplate t = chunk.getBlockTemplate(x, y, z, 0);
+                    if (t != BlockTemplates.getAirTemplate()) {
+                        nonAir++;
+                        if (t == BlockTemplates.getUnknownBlockTemplate()) unknown++;
+                    }
+                }
+            }
+        }
+        assertTrue("terrain should contain blocks", nonAir > 1000);
+        assertEquals("all vanilla blocks should be mapped", 0, unknown);
+        assertTrue(chunk.getHeightMapValue(3, 4) > chunk.getMinY());
+        assertTrue(chunk.getBiome(3, 4) >= 0);
+
+        Block glass = BlockTemplates.getOfType("minecraft:glass")[0].getBlock();
+        chunk.setBlock(1, -60, 2, 0, glass);
+        assertEquals("minecraft:glass", chunk.getBlock(1, -60, 2, 0).getName());
+        chunk.save();
+        Chunk reloaded = Chunk.create(wd, 127, 67, Dimension.OVERWORLD, false, null);
+        assertEquals("minecraft:glass", reloaded.getBlock(1, -60, 2, 0).getName());
+        assertEquals(Version.V1_18_PLUS, reloaded.mVersion);
     }
 }

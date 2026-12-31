@@ -320,7 +320,7 @@ public final class BedrockChunk extends Chunk {
                 mVoidList[idx] = true;
                 return null;
             }
-            if (raw == null) {
+            if (raw == null || raw.length == 0) {
                 int preferredVersion;
                 if (mVersion.isLegacyNumericTerrain()) preferredVersion = 0;
                 else if (mVersion.usesData3D()) preferredVersion = 9;

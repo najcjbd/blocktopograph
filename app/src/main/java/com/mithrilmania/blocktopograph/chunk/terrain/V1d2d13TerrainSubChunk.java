@@ -292,9 +292,22 @@ public final class V1d2d13TerrainSubChunk extends TerrainSubChunk {
                 bbuff.order(ByteOrder.LITTLE_ENDIAN);
                 records = bbuff.asIntBuffer();
             }
-            if (pos + 4 > data.length) throw new IOException("Truncated palette size");
-            int paletteSize = readIntLE(data, pos);
-            pos += 4;
+            int paletteSize;
+            if (blockCodeLength == 0) {
+                // Single-value storage: Bedrock writes one palette NBT compound directly
+                // after the header, without a 4-byte palette count.
+                if (pos < data.length && (data[pos] & 0xff) == 0x0a) {
+                    paletteSize = 1;
+                } else {
+                    if (pos + 4 > data.length) throw new IOException("Truncated palette size");
+                    paletteSize = readIntLE(data, pos);
+                    pos += 4;
+                }
+            } else {
+                if (pos + 4 > data.length) throw new IOException("Truncated palette size");
+                paletteSize = readIntLE(data, pos);
+                pos += 4;
+            }
             if (paletteSize < 0 || paletteSize > 65536) throw new IOException("Invalid palette size: " + paletteSize);
             palette = new ArrayList<>(Math.max(4, paletteSize));
             renderPalette = new ArrayList<>(Math.max(4, paletteSize));
@@ -435,7 +448,10 @@ public final class V1d2d13TerrainSubChunk extends TerrainSubChunk {
             stream.write(blockCodeLength << 1);
             stream.write(raw);
             int size = palette.size();
-            stream.writeInt(size);
+            // Single-value storage has no palette count; the single NBT compound follows directly.
+            if (blockCodeLength != 0) {
+                stream.writeInt(size);
+            }
             NBTOutputStream nos = new NBTOutputStream(stream, false, true);
             int defaultStateVersion = 2012;
             for (int i = 0; i < palette.size(); i++) {
@@ -447,7 +463,8 @@ public final class V1d2d13TerrainSubChunk extends TerrainSubChunk {
                     }
                 }
             }
-            for (int j = 0; j < size; j++) {
+            int limit = blockCodeLength == 0 ? 1 : size;
+            for (int j = 0; j < limit; j++) {
                 CompoundTag rawTag = rawPalette.get(j);
                 if (rawTag != null) {
                     nos.writeTag(rawTag);

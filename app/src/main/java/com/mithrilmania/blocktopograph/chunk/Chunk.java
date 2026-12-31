@@ -72,9 +72,11 @@ public abstract class Chunk {
                                boolean createIfMissing, Version createOfVersion) {
         Version version;
         try {
-            byte[] data = worldData.getChunkData(chunkX, chunkZ, ChunkTag.VERSION_PRE16, dimension);
+            // Prefer the modern Version record (0x2C): since 1.16.100 the game may also
+            // keep a legacy 0x76 record (often containing 7) in worlds upgraded from 1.2.13+.
+            byte[] data = worldData.getChunkData(chunkX, chunkZ, ChunkTag.VERSION, dimension);
             if (data == null)
-                data = worldData.getChunkData(chunkX, chunkZ, ChunkTag.VERSION, dimension);
+                data = worldData.getChunkData(chunkX, chunkZ, ChunkTag.VERSION_PRE16, dimension);
             if (data == null && createIfMissing)
                 return createEmpty(worldData, chunkX, chunkZ, dimension, createOfVersion);
             if (data == null) {

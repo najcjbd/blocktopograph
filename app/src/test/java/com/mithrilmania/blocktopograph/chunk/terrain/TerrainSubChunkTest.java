@@ -197,4 +197,35 @@ public class TerrainSubChunkTest {
         assertEquals(15, sc.getSkyLightValue(4, 5, 6));
         assertEquals(0, sc.getBlockLightValue(4, 5, 6));
     }
+
+    @Test
+    public void zeroBitSingleValueDirectNbt() throws Exception {
+        // Real Bedrock format for a single-value storage: header byte 0, then one
+        // palette NBT compound directly (no palette count, no index words).
+        byte[] tag = nbtBlock("minecraft:water", 18168865);
+        byte[] raw = concat(subChunk((byte) 9, (byte) 1, (byte) 0xFE), new byte[]{0}, tag);
+        V1d2d13TerrainSubChunk sc = (V1d2d13TerrainSubChunk) TerrainSubChunk.create(raw);
+        assertNotNull(sc);
+        assertFalse(sc.isError());
+        assertEquals(9, sc.getVersion());
+        assertEquals(-2, sc.getIndex());
+        assertEquals("minecraft:water", sc.getBlock(0, 0, 0, 0).getName());
+        assertEquals("minecraft:water", sc.getBlock(15, 15, 15, 0).getName());
+        byte[] out = sc.serialize(-2);
+        assertEquals(0, out[3] & 0xff); // zero-bit header
+        assertEquals(0x0A, out[4] & 0xff); // palette NBT follows directly
+        V1d2d13TerrainSubChunk reparsed = (V1d2d13TerrainSubChunk) TerrainSubChunk.create(out);
+        assertFalse(reparsed.isError());
+        assertEquals("minecraft:water", reparsed.getBlock(1, 2, 3, 0).getName());
+
+        // Editing the single-value sub-chunk extends it to a normal 1-bit palette.
+        Block glass = BlockTemplates.getOfType("minecraft:glass")[0].getBlock();
+        sc.setBlock(2, 3, 4, 0, glass);
+        assertEquals("minecraft:glass", sc.getBlock(2, 3, 4, 0).getName());
+        assertEquals("minecraft:water", sc.getBlock(0, 0, 0, 0).getName());
+        V1d2d13TerrainSubChunk edited = (V1d2d13TerrainSubChunk) TerrainSubChunk.create(sc.serialize(-2));
+        assertFalse(edited.isError());
+        assertEquals("minecraft:glass", edited.getBlock(2, 3, 4, 0).getName());
+        assertEquals("minecraft:water", edited.getBlock(0, 0, 0, 0).getName());
+    }
 }

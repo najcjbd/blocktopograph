@@ -224,6 +224,29 @@ ALIASES = {
     'campfire': 'campfire_log',
 }
 
+# Vanilla Bedrock block names that appear in real worlds but are absent from the
+# canonical block state dump (legacy names / short-lived aliases).
+EXTRA_BLOCKS = {
+    'minecraft:wood': 'oak_log',
+    'minecraft:stone_block_slab': 'smooth_stone',
+    'minecraft:stone_block_slab2': 'smooth_stone',
+    'minecraft:stone_block_slab3': 'smooth_stone',
+    'minecraft:stone_block_slab4': 'smooth_stone',
+    'minecraft:double_stone_block_slab': 'smooth_stone',
+    'minecraft:double_stone_block_slab2': 'smooth_stone',
+    'minecraft:double_stone_block_slab3': 'smooth_stone',
+    'minecraft:double_stone_block_slab4': 'smooth_stone',
+    'minecraft:stone_slab3': 'smooth_stone',
+    'minecraft:stone_slab4': 'smooth_stone',
+    'minecraft:double_stone_slab4': 'smooth_stone',
+    'minecraft:light_block': 'light_block',
+    'minecraft:concrete_powder': 'white_concrete_powder',
+    'minecraft:chain': 'chain',
+    'minecraft:lava_cauldron': 'lava_still',
+    'minecraft:stickyPistonArmCollision': 'piston_side',
+    'minecraft:null': 'unknown',
+}
+
 SUFFIX_STRIP = sorted([
     '_wall', '_slab', '_double_slab', '_stairs', '_fence', '_fence_gate', '_door',
     '_trapdoor', '_button', '_pressure_plate', '_standing_sign', '_wall_sign',
@@ -634,7 +657,8 @@ def main():
     existing_bt = set(re.findall(r'\("(minecraft:[^"]+)"', bt_base))
     used_const_names = set(re.findall(r'^\s*([A-Z0-9_]+)\(', bt_base, re.M))
 
-    missing = sorted(n for n in blocks if n not in existing_tpl)
+    missing = sorted(set(n for n in blocks if n not in existing_tpl)
+                     | set(n for n in EXTRA_BLOCKS if n not in existing_tpl))
     print('canonical block names: %d, missing templates: %d' % (len(blocks), len(missing)))
 
     os.makedirs(assets_dir, exist_ok=True)
@@ -660,10 +684,11 @@ def main():
         const = java_const_name(name, used_const_names)
         if name not in existing_bt:
             bt_lines.append('    %s("%s", new BlockProperty[]{}),' % (const, name))
-        base = name.split(':', 1)[-1]
+        plain_base = name.split(':', 1)[-1]
+        base = EXTRA_BLOCKS.get(name, plain_base)
         tex_file = None
         color = None
-        resolved = resolve_texture(name, search_dirs)
+        resolved = resolve_texture('minecraft:' + base, search_dirs)
         if resolved is not None:
             tex_file, src_path = resolved
             color = average_color(src_path)
@@ -689,8 +714,8 @@ def main():
             stats['fallback'] += 1
             unresolved.append(name)
         argb = 0xFF000000 | (color[0] << 16) | (color[1] << 8) | color[2]
-        argb = (argb & 0x00FFFFFF) | (alpha_for(name) << 24)
-        shade = 'true' if biome_shading(name) else 'false'
+        argb = (argb & 0x00FFFFFF) | (alpha_for(plain_base) << 24)
+        shade = 'true' if biome_shading(plain_base) else 'false'
         tpl_lines.append('''        allTemplates.put("%s", new BlockTemplate[]{
                 new BlockTemplate(null, new Block.Builder(BlockType.%s).build(), %s, 0x%08x, %s)
         });''' % (name, const, icon, argb, shade))

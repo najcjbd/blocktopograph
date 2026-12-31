@@ -173,4 +173,17 @@ public class LegacyChunksIntegrationTest {
         assertEquals("minecraft:stone", chunk.getBlockTemplate(3, 10, 5, 0).getBlock().getName());
         assertArrayEquals(new byte[]{22}, wd.get(0, 0, ChunkTag.VERSION, Dimension.OVERWORLD, (byte) 0, false));
     }
+
+    @Test
+    public void modernVersionRecordWinsOverLegacyVersionRecord() throws Exception {
+        FakeWorldData wd = new FakeWorldData();
+        // Real 1.21.50 worlds can contain both records: 0x76 = 7 and 0x2C = 41.
+        wd.put(0, 0, ChunkTag.VERSION_PRE16, Dimension.OVERWORLD, (byte) 0, false, new byte[]{7});
+        wd.put(0, 0, ChunkTag.VERSION, Dimension.OVERWORLD, (byte) 0, false, new byte[]{41});
+        Chunk chunk = Chunk.create(wd, 0, 0, Dimension.OVERWORLD, false, null);
+        assertTrue(chunk instanceof BedrockChunk);
+        assertEquals(Version.V1_18_PLUS, chunk.mVersion);
+        assertEquals(-64, chunk.getMinY());
+        assertEquals(320, chunk.getHeightLimit());
+    }
 }
