@@ -1,31 +1,39 @@
-/*
 package com.mithrilmania.blocktopograph.chunk;
 
 import android.graphics.Color;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import com.mithrilmania.blocktopograph.WorldData;
-import com.mithrilmania.blocktopograph.block.OldBlock;
+import com.mithrilmania.blocktopograph.block.Block;
+import com.mithrilmania.blocktopograph.block.BlockTemplate;
+import com.mithrilmania.blocktopograph.block.BlockTemplates;
 import com.mithrilmania.blocktopograph.block.KnownBlockRepr;
+import com.mithrilmania.blocktopograph.block.LegacyBlockCompat;
+import com.mithrilmania.blocktopograph.map.Biome;
 import com.mithrilmania.blocktopograph.map.Dimension;
 
 import java.nio.ByteBuffer;
 
+/**
+ * v0.9.x (and early 1.0 legacy terrain) chunk stored in a single LegacyTerrain (0x30) record:
+ * 32768 block ids, 16384 metadata nibbles, 16384 skylight nibbles, 16384 blocklight nibbles,
+ * 256 height bytes and 256 x (biome id, r, g, b) entries.
+ */
 public final class PocketChunk extends Chunk {
-
 
     private static final int POS_BLOCK_IDS = 0;
     private static final int POS_META_DATA = 0x8000;
     private static final int POS_SKY_LIGHT = 0xc000;
     private static final int POS_BLOCK_LIGHT = 0x10000;
-    //Isn't this "dirty table"?
-    //Seems Proto got it wrong...
     private static final int POS_HEIGHTMAP = 0x14000;
     private static final int POS_BIOME_DATA = 0x14100;
     private static final int LENGTH = 0x14500;
 
     private volatile ByteBuffer mData;
+    private boolean mDirty;
+    private boolean mHasBlockLight;
 
     PocketChunk(WorldData worldData, Version version, int chunkX, int chunkZ, Dimension dimension) {
         super(worldData, version, chunkX, chunkZ, dimension);
@@ -33,75 +41,27 @@ public final class PocketChunk extends Chunk {
     }
 
     private void tryLoad() {
-        if (mData == null) {
-            try {
-                byte[] rawData = mWorldData.get().getChunkData(mChunkX, mChunkZ, ChunkTag.V0_9_LEGACY_TERRAIN, mDimension, (byte) 0, false);
-                if (rawData == null) {
-                    mIsVoid = true;
-                    return;
-                }
-                mData = ByteBuffer.allocate(rawData.length);
-                mData.put(rawData, 0, rawData.length);
-                mIsVoid = false;
-            } catch (Exception e) {
-                mIsError = true;
+        if (mData != null) return;
+        try {
+            WorldData worldData = mWorldData.get();
+            byte[] rawData = worldData.getChunkData(mChunkX, mChunkZ, ChunkTag.V0_9_LEGACY_TERRAIN, mDimension, (byte) 0, false);
+            if (rawData == null || rawData.length < POS_BIOME_DATA) {
+                // 1.0/1.1 chunks do not have a LegacyTerrain record; treat as error/void here.
                 mIsVoid = true;
+                return;
             }
+            byte[] data = new byte[LENGTH];
+            System.arraycopy(rawData, 0, data, 0, Math.min(rawData.length, LENGTH));
+            mData = ByteBuffer.wrap(data);
+            mHasBlockLight = rawData.length >= POS_BLOCK_LIGHT;
+            mIsVoid = false;
+        } catch (Exception e) {
+            mIsError = true;
+            mIsVoid = true;
         }
-    }
-
-    public void createEmpty() {
-        byte[] chunk = new byte[LENGTH];
-        int x, y, z, i = 0;
-        byte bedrock = (byte) 7;
-        byte sandstone = (byte) 24;
-
-        //generate super basic terrain (one layer of bedrock, 31 layers of sandstone)
-        //Emmm but why
-        for (x = 0; x < 16; x++) {
-            for (z = 0; z < 16; z++) {
-                for (y = 0; y < 128; y++, i++) {
-                    chunk[i] = (y == 0 ? bedrock : (y < 32 ? sandstone : 0));
-                }
-            }
-        }
-
-        //fill meta-data with 0
-        for (; i < POS_SKY_LIGHT; i++) {
-            chunk[i] = 0;
-        }
-
-        //fill blocklight with 0xff
-        for (; i < POS_BLOCK_LIGHT; i++) {
-            chunk[i] = (byte) 0xff;
-        }
-
-        //fill block-light with 0xff
-        for (; i < POS_HEIGHTMAP; i++) {
-            chunk[i] = (byte) 0xff;
-        }
-
-        //fill heightmap
-        for (; i < POS_BIOME_DATA; i++) {
-            chunk[i] = 32;
-        }
-
-        //fill biome data
-        for (; i < LENGTH; ) {
-            chunk[i++] = 1;//biome: plains
-            chunk[i++] = (byte) 42;//r
-            chunk[i++] = (byte) 42;//g
-            chunk[i++] = (byte) 42;//b
-        }
-
-        this.mData = ByteBuffer.wrap(chunk);
     }
 
     private int getOffset(int x, int y, int z) {
-        // I prefer shifts than multiplies, prefer "bit or" than plus.
-        // I know compiler and Android runtime can optimize
-        // but this is cool, right?!
-        // No, not at all. I saw you filled the shift wrong and debugged for an hour one day.
         return (((x << 4) | z) << 7) | y;
     }
 
@@ -111,12 +71,17 @@ public final class PocketChunk extends Chunk {
 
     @Override
     public boolean supportsBlockLightValues() {
-        return false;
+        return mHasBlockLight;
     }
 
     @Override
     public boolean supportsHeightMap() {
-        return false;
+        return true;
+    }
+
+    @Override
+    public int getMinY() {
+        return 0;
     }
 
     @Override
@@ -126,48 +91,51 @@ public final class PocketChunk extends Chunk {
 
     @Override
     public int getHeightMapValue(int x, int z) {
-        if (x >= 16 || z >= 16 || x < 0 || z < 0 || mIsVoid)
-            return 0;
-        //There's no height map saved here!
-        //Do it the hard way!
-        for (int offset = POS_BLOCK_IDS + getOffset(x, 127, z), y = 127; y >= 0; y--, offset--) {
-            if (mData.get(offset) != 0) return y + 1;
+        if (x >= 16 || z >= 16 || x < 0 || z < 0 || mIsVoid) return 0;
+        for (int y = 127; y >= 0; y--) {
+            int offset = getOffset(x, y, z);
+            if ((mData.get(POS_BLOCK_IDS + offset) & 0xff) != 0) return y + 1;
         }
         return 0;
     }
 
     @Override
     public int getBiome(int x, int z) {
-        return mData.get(POS_BIOME_DATA + (get2dOffset(x, z) << 2));
+        if (mIsVoid || x < 0 || z < 0 || x >= 16 || z >= 16) return 0;
+        return mData.get(POS_BIOME_DATA + (get2dOffset(x, z) << 2)) & 0xff;
     }
 
     @Override
     public void setBiome(int x, int z, int id) {
-        mData.put(POS_BIOME_DATA + (get2dOffset(x, z) << 2), (byte) id);
+        if (mIsVoid || x < 0 || z < 0 || x >= 16 || z >= 16) return;
+        int offset = POS_BIOME_DATA + (get2dOffset(x, z) << 2);
+        mData.put(offset, (byte) id);
+        Biome biome = Biome.getBiome(id & 0xff);
+        if (biome != null) {
+            mData.put(offset + 1, (byte) biome.color.red);
+            mData.put(offset + 2, (byte) biome.color.green);
+            mData.put(offset + 3, (byte) biome.color.blue);
+        }
+        mDirty = true;
     }
 
     @Override
     public int getGrassColor(int x, int z) {
+        if (mIsVoid || x < 0 || z < 0 || x >= 16 || z >= 16) return 0;
         int offset = POS_BIOME_DATA + (get2dOffset(x, z) << 2);
-        return Color.rgb(mData.get(offset + 1) & 0xff, mData.get(offset + 2) & 0xff, mData.get(offset + 3) & 0xff);
+        int r = mData.get(offset + 1) & 0xff;
+        int g = mData.get(offset + 2) & 0xff;
+        int b = mData.get(offset + 3) & 0xff;
+        if (r == 0 && g == 0 && b == 0) {
+            Biome biome = Biome.getBiome(getBiome(x, z));
+            if (biome != null) return Color.rgb(biome.color.red, biome.color.green, biome.color.blue);
+        }
+        return Color.rgb(r, g, b);
     }
 
-    @NonNull
-    @Override
-    public OldBlock getBlock(int x, int y, int z) {
-        return getBlock(x, y, z, 0);
-    }
-
-    @NonNull
-    @Override
-    public OldBlock getBlock(int x, int y, int z, int layer) {
-        return mWorldData.get().mOldBlockRegistry.createBlock(getKnownBlock(x, y, z, layer));
-    }
-
-    @NonNull
-    private KnownBlockRepr getKnownBlock(int x, int y, int z, int layer) {
-        if (x >= 16 || y >= 128 || z >= 16 || x < 0 || y < 0 || z < 0 || mIsVoid)
-            return KnownBlockRepr.B_0_0_AIR;
+    @Nullable
+    private KnownBlockRepr getKnownBlock(int x, int y, int z) {
+        if (x >= 16 || y >= 128 || z >= 16 || x < 0 || y < 0 || z < 0 || mIsVoid) return null;
         int offset = getOffset(x, y, z);
         int id = mData.get(POS_BLOCK_IDS + offset) & 0xff;
         int data = mData.get(POS_META_DATA + (offset >>> 1));
@@ -175,49 +143,80 @@ public final class PocketChunk extends Chunk {
         return KnownBlockRepr.getBestBlock(id, data);
     }
 
+    @NonNull
     @Override
-    public void setBlock(int x, int y, int z, int layer, @NonNull OldBlock oldBlock) {
-        //TODO implement setBlock for pocket chunk
+    public BlockTemplate getBlockTemplate(int x, int y, int z, int layer) {
+        KnownBlockRepr repr = getKnownBlock(x, y, z);
+        if (repr == null) return BlockTemplates.getAirTemplate();
+        return LegacyBlockCompat.toTemplate(repr);
+    }
+
+    @NonNull
+    @Override
+    public Block getBlock(int x, int y, int z, int layer) {
+        KnownBlockRepr repr = getKnownBlock(x, y, z);
+        if (repr == null) return BlockTemplates.getAirTemplate().getBlock();
+        return LegacyBlockCompat.toBlock(repr);
+    }
+
+    @Override
+    public void setBlock(int x, int y, int z, int layer, @NonNull Block block) {
+        if (mIsVoid || x < 0 || y < 0 || z < 0 || x >= 16 || y >= 128 || z >= 16) return;
+        KnownBlockRepr repr = LegacyBlockCompat.toLegacy(block);
+        int offset = getOffset(x, y, z);
+        mData.put(POS_BLOCK_IDS + offset, (byte) repr.id);
+        int metaOffset = POS_META_DATA + (offset >>> 1);
+        int raw = mData.get(metaOffset) & 0xff;
+        if ((offset & 1) == 1) raw = (raw & 0x0f) | ((repr.subId & 0x0f) << 4);
+        else raw = (raw & 0xf0) | (repr.subId & 0x0f);
+        mData.put(metaOffset, (byte) raw);
+        mDirty = true;
     }
 
     @Override
     public int getBlockLightValue(int x, int y, int z) {
-        if (x >= 16 || y >= 128 || z >= 16 || x < 0 || y < 0 || z < 0 || mIsVoid)
-            return 0;
+        if (mIsVoid || !mHasBlockLight || x >= 16 || y >= 128 || z >= 16 || x < 0 || y < 0 || z < 0) return 0;
         int offset = getOffset(x, y, z);
-        int dualData = mData.get(POS_BLOCK_LIGHT + (offset >>> 1));
-        return (offset & 1) == 1 ? (dualData >>> 4) & 0xf : dualData & 0xf;
+        int b = mData.get(POS_BLOCK_LIGHT + (offset >>> 1)) & 0xff;
+        return (offset & 1) == 1 ? (b >>> 4) : (b & 0xf);
     }
 
     @Override
     public int getSkyLightValue(int x, int y, int z) {
-        if (x >= 16 || y >= 128 || z >= 16 || x < 0 || y < 0 || z < 0 || mIsVoid)
-            return 0;
+        if (mIsVoid || x >= 16 || y >= 128 || z >= 16 || x < 0 || y < 0 || z < 0) return 0;
         int offset = getOffset(x, y, z);
-        int dualData = mData.get(POS_SKY_LIGHT + (offset >>> 1));
-        return (offset & 1) == 1 ? (dualData >>> 4) & 0xf : dualData & 0xf;
+        int b = mData.get(POS_SKY_LIGHT + (offset >>> 1)) & 0xff;
+        return (offset & 1) == 1 ? (b >>> 4) : (b & 0xf);
     }
 
     @Override
     public int getHighestBlockYUnderAt(int x, int z, int y) {
-        for (int yy = y; yy >= 0; yy--) {
-            if (getKnownBlock(x & 0xf, yy, z & 0xf, 0) != KnownBlockRepr.B_0_0_AIR) return yy;
+        if (mIsVoid) return -1;
+        int top = Math.min(y, 127);
+        for (int yy = top; yy >= 0; yy--) {
+            KnownBlockRepr repr = getKnownBlock(x & 0xf, yy, z & 0xf);
+            if (repr != null && repr != KnownBlockRepr.B_0_0_AIR) return yy;
         }
         return -1;
     }
 
     @Override
     public int getCaveYUnderAt(int x, int z, int y) {
-        for (int yy = y; yy >= 0; yy--) {
-            if (getKnownBlock(x & 0xf, yy, z & 0xf, 0) == KnownBlockRepr.B_0_0_AIR) return yy;
+        if (mIsVoid) return -1;
+        int top = Math.min(y, 127);
+        for (int yy = top; yy >= 0; yy--) {
+            KnownBlockRepr repr = getKnownBlock(x & 0xf, yy, z & 0xf);
+            if (repr == KnownBlockRepr.B_0_0_AIR) return yy;
         }
         return -1;
     }
 
     @Override
-    public void save() {
-        // TODO implement save for pocket chunk
-        if (mIsError || mIsVoid) return;
+    public void save() throws WorldData.WorldDBException {
+        if (mIsError || mIsVoid || !mDirty) return;
+        WorldData worldData = mWorldData.get();
+        if (worldData == null) throw new RuntimeException("World data is null.");
+        worldData.writeChunkData(mChunkX, mChunkZ, ChunkTag.V0_9_LEGACY_TERRAIN, mDimension, (byte) 0, false, mData.array());
+        mDirty = false;
     }
 }
-*/

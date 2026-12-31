@@ -142,7 +142,7 @@ public final class EditLayerDialog extends AppCompatActivity {
             } catch (NumberFormatException e) {
                 return false;
             }
-            return val >= 0 && val < 128 - mExistingSum;
+            return val >= 0 && val < 384 - mExistingSum;
         }
     }
 }

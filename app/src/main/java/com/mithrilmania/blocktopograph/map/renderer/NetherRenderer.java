@@ -42,7 +42,7 @@ public class NetherRenderer implements MapRenderer {
                 layers = 1;
                 cavefloor = chunk.getHeightMapValue(x, z);//TODO test this
 
-                while (cavefloor > 0) {
+                while (cavefloor > chunk.getMinY()) {
                     caveceil = chunk.getCaveYUnderAt(x, z, cavefloor - 1);
 
 
@@ -129,7 +129,7 @@ public class NetherRenderer implements MapRenderer {
                 g = g < 0 ? 0 : Math.min(g, 255);
                 b = b < 0 ? 0 : Math.min(b, 255);
 
-                for (y = 0; y < chunk.getHeightLimit(); y++) {
+                for (y = chunk.getMinY(); y < chunk.getHeightLimit(); y++) {
 
                     //some x-ray for important stuff like portals
                     BlockTemplate blockTemplate = chunk.getBlockTemplate(x, y, z, 0);

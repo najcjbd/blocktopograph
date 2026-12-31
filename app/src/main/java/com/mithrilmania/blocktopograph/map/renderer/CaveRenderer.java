@@ -44,7 +44,8 @@ public class CaveRenderer implements MapRenderer {
 
                 int r = 0, g = 0, b = 0;
 
-                for (int y = chunk.getHeightMapValue(x, z); y >= 0; y--) {
+                int minY = chunk.getMinY();
+                for (int y = chunk.getHeightMapValue(x, z); y >= minY; y--) {
 
                     var blockTemplate = chunk.getBlockTemplate(x, y, z, 0);
 
@@ -92,7 +93,7 @@ public class CaveRenderer implements MapRenderer {
                     }
                     r += chunk.getBlockLightValue(x, y, z);
                     solid = Color.alpha(blockTemplate.getColor()) == 0xff;
-                    intoSurface |= solid && (y < 60 || layers > 0);
+                    intoSurface |= solid && (y < minY + 60 || layers > 0);
                 }
 
                 if (g == 0 && layers > 0) {

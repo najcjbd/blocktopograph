@@ -110,7 +110,7 @@ class AnalyzeTask extends AsyncTask<Void, Void, Rect> {
                 // Is it a key for a chunk of current dim's version record?
                 byte[] key = iterator.getKey();
                 if (key.length != verKeyLenOfDim) continue;
-                if (key[verKeyLenOfDim - 1] != (byte) 0x76) continue;
+                if (key[verKeyLenOfDim - 1] != (byte) 0x76 && key[verKeyLenOfDim - 1] != (byte) 0x2c) continue;
                 ByteBuffer byteBuffer = ByteBuffer.wrap(key);
                 byteBuffer.order(ByteOrder.LITTLE_ENDIAN);
                 int x = byteBuffer.getInt();

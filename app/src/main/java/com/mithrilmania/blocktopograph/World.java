@@ -158,7 +158,8 @@ public class World implements Serializable {
                 int count = 0;
                 for (iterator.seekToFirst(); iterator.isValid() && count < 800; iterator.next(), count++) {
                     byte[] key = iterator.getKey();
-                    if ((key.length == 9 && key[8] == 0x76) || (key.length == 13 && key[12] == 0x76)) {
+                    if ((key.length == 9 && (key[8] == 0x76 || key[8] == 0x2c))
+                            || (key.length == 13 && (key[12] == 0x76 || key[12] == 0x2c))) {
                         //if (key.length == 9) dimensions.put(0, dimensions.get(0) + 1);
                         //else {
                         //    int dimension = (key[8] & 0xff) | ((key[9] & 0xff) << 8) | ((key[10] & 0xff) << 16) | (key[11] << 24);
@@ -265,10 +266,11 @@ public class World implements Serializable {
             int spawnX = ((IntTag) level.getChildTagByKey("SpawnX")).getValue();
             int spawnY = ((IntTag) level.getChildTagByKey("SpawnY")).getValue();
             int spawnZ = ((IntTag) level.getChildTagByKey("SpawnZ")).getValue();
-            if (spawnY >= 256) try {
+            try {
                 Chunk chunk = getWorldData().getChunk(spawnX >> 4, spawnZ >> 4, Dimension.OVERWORLD);
-                if (!chunk.isError())
-                    spawnY = chunk.getHeightMapValue(spawnX % 16, spawnZ % 16) + 1;
+                if (chunk != null && !chunk.isError()
+                        && (spawnY >= chunk.getHeightLimit() || spawnY < chunk.getMinY()))
+                    spawnY = chunk.getHeightMapValue(Math.floorMod(spawnX, 16), Math.floorMod(spawnZ, 16)) + 1;
             } catch (Exception ignored) {
             }
             return new DimensionVector3<>(spawnX, spawnY, spawnZ, Dimension.OVERWORLD);

@@ -31,8 +31,9 @@ public class SatelliteRenderer implements MapRenderer {
         float biomeG = (float) Color.green(grassColor) / 255f;
         float biomeB = (float) Color.blue(grassColor) / 255f;
 
+        int minY = chunk.getMinY();
         y--;
-        for (; y >= 0 && alphaRemain >= .1f; y--) {
+        for (; y >= minY && alphaRemain >= .1f; y--) {
 
             var blockTemplate = chunk.getBlockTemplate(x, y, z, 0);
 
@@ -68,6 +69,7 @@ public class SatelliteRenderer implements MapRenderer {
 
         //go back to "surface"
         y++;
+        if (finalR <= 0f && finalG <= 0f && finalB <= 0f) return 0;
         //light sources
         int lightValue = chunk.getBlockLightValue(x, y, z) & 0xff;
         float lightShading = (float) lightValue / 15f + 1;
@@ -103,7 +105,7 @@ public class SatelliteRenderer implements MapRenderer {
             for (int x = 0, tX = pX; x < 16; x++, tX += pW) {
 
                 int y = chunk.getHeightMapValue(x, z);
-                if (y == 0) continue;
+                if (y <= chunk.getMinY()) continue;
 
                 int color = getColumnColour(chunk, x, y, z,
                         (x == 0) ? (west ? dataW.getHeightMapValue(dimension.chunkW - 1, z) : y)//chunk edge
@@ -127,15 +129,10 @@ public class SatelliteRenderer implements MapRenderer {
         int samples = 0;
         float heightDiff = 0;
 
-        if (heightW > 0) {
-            heightDiff += height - heightW;
-            samples++;
-        }
-
-        if (heightN > 0) {
-            heightDiff += height - heightN;
-            samples++;
-        }
+        heightDiff += height - heightW;
+        samples++;
+        heightDiff += height - heightN;
+        samples++;
 
         heightDiff *= Math.pow(1.05f, samples);
 

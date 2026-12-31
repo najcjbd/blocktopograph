@@ -47,9 +47,15 @@ public abstract class Chunk {
         switch (createOfVersion) {
             case V1_2_PLUS:
             case V1_16_PLUS:
+            case V1_18_PLUS:
                 try {
                     worldData.writeChunkData(chunkX, chunkZ, ChunkTag.GENERATOR_STAGE, dimension, (byte) 0, false, new byte[]{2, 0, 0, 0});
-                    worldData.writeChunkData(chunkX, chunkZ, ChunkTag.VERSION_PRE16, dimension, (byte) 0, false, new byte[]{0xf});
+                    if (createOfVersion == Version.V1_18_PLUS) {
+                        worldData.writeChunkData(chunkX, chunkZ, ChunkTag.VERSION, dimension, (byte) 0, false,
+                                new byte[]{(byte) Version.V1_18_PLUS.id});
+                    } else {
+                        worldData.writeChunkData(chunkX, chunkZ, ChunkTag.VERSION_PRE16, dimension, (byte) 0, false, new byte[]{0xf});
+                    }
                     chunk = new BedrockChunk(worldData, createOfVersion, chunkX, chunkZ, dimension, true);
                 } catch (Exception e) {
                     Log.d(Chunk.class, e);
@@ -71,26 +77,34 @@ public abstract class Chunk {
                 data = worldData.getChunkData(chunkX, chunkZ, ChunkTag.VERSION, dimension);
             if (data == null && createIfMissing)
                 return createEmpty(worldData, chunkX, chunkZ, dimension, createOfVersion);
-            version = Version.getVersion(data);
+            if (data == null) {
+                // Very early v0.9 worlds may not have a Version record; detect them by the
+                // legacy terrain record instead.
+                byte[] legacyTerrain = worldData.getChunkData(chunkX, chunkZ,
+                        ChunkTag.V0_9_LEGACY_TERRAIN, dimension);
+                version = legacyTerrain != null ? Version.v0_9 : Version.NULL;
+            } else {
+                version = Version.getVersion(data);
+            }
         } catch (WorldData.WorldDBLoadException | WorldData.WorldDBException e) {
             Log.d(Chunk.class, e);
             version = Version.ERROR;
         }
         Chunk chunk;
         switch (version) {
-//            case ERROR:
-//            case OLD_LIMITED:
-//                chunk = new VoidChunk(worldData, version, chunkX, chunkZ, dimension);
-//                chunk.mIsError = true;
-//                break;
-//            case v0_9:
-//                chunk = new PocketChunk(worldData, version, chunkX, chunkZ, dimension);
-//                break;
-//            case V1_0:
-//            case V1_1:
+            case v0_9:
+                chunk = new PocketChunk(worldData, version, chunkX, chunkZ, dimension);
+                break;
+            case V1_0:
+            case V1_1:
             case V1_2_PLUS:
             case V1_16_PLUS:
+            case V1_18_PLUS:
                 chunk = new BedrockChunk(worldData, version, chunkX, chunkZ, dimension, false);
+                break;
+            case ERROR:
+                chunk = new VoidChunk(worldData, version, chunkX, chunkZ, dimension);
+                chunk.mIsError = true;
                 break;
             case NULL:
             default:
@@ -114,6 +128,8 @@ public abstract class Chunk {
     abstract public boolean supportsBlockLightValues();
 
     abstract public boolean supportsHeightMap();
+
+    abstract public int getMinY();
 
     abstract public int getHeightLimit();
 

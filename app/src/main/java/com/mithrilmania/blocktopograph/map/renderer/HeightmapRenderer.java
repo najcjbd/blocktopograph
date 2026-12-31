@@ -32,9 +32,13 @@ public class HeightmapRenderer implements MapRenderer {
                 //smooth step function: 6x^5 - 15x^4 + 10x^3
                 y = chunk.getHeightMapValue(x, z);
 
-                if (y < 0) continue;
+                int minY = chunk.getMinY();
+                if (y < minY) continue;
 
-                yNorm = (float) y / (float) dimension.chunkH;
+                float yNormTmp = (float) (y - minY) / (float) Math.max(1, chunk.getHeightLimit() - minY);
+                if (yNormTmp < 0f) yNormTmp = 0f;
+                if (yNormTmp > 1f) yNormTmp = 1f;
+                yNorm = yNormTmp;
                 yNorm2 = yNorm * yNorm;
                 yNorm = ((6f * yNorm2) - (15f * yNorm) + 10f) * yNorm2 * yNorm;
 

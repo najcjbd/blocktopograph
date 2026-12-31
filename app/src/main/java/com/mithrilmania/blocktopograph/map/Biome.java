@@ -121,15 +121,19 @@ public enum Biome {
 	WARPED_FOREST(180, "Warped Forest", ColorWrapper.fromRGB(22, 126, 134)),
 	BASALT_DELTAS(181, "Basalt Deltas", ColorWrapper.fromRGB(75, 69, 71)),
 
-	// 1.17 BIOME ?
-	JAGGED_PEAKS(182, "Jagged Peaks", ColorWrapper.fromRGB(0, 0, 0)),
-	FROZEN_PEAKS(183, "Frozen Peaks", ColorWrapper.fromRGB(0, 0, 0)),
-	SNOWY_SLOPES(184, "Snowy Slopes", ColorWrapper.fromRGB(0, 0, 0)),
-	GROVE(185, "Grove", ColorWrapper.fromRGB(0, 0, 0)),
-	MEADOW(186, "Meadow", ColorWrapper.fromRGB(0, 0, 0)),
-	LUSH_CAVES(187, "Lush Caves", ColorWrapper.fromRGB(0, 0, 0)),
-	DRIPSTONE_CAVES(188, "Dripstone Caves", ColorWrapper.fromRGB(0, 0, 0)),
-	STONY_PEAKS(189, "Stony Peaks", ColorWrapper.fromRGB(0, 0, 0))
+	// 1.17 / 1.18+ BIOMES
+	JAGGED_PEAKS(182, "Jagged Peaks", ColorWrapper.fromRGB(127, 137, 143)),
+	FROZEN_PEAKS(183, "Frozen Peaks", ColorWrapper.fromRGB(127, 164, 191)),
+	SNOWY_SLOPES(184, "Snowy Slopes", ColorWrapper.fromRGB(145, 179, 191)),
+	GROVE(185, "Grove", ColorWrapper.fromRGB(136, 155, 155)),
+	MEADOW(186, "Meadow", ColorWrapper.fromRGB(127, 186, 97)),
+	LUSH_CAVES(187, "Lush Caves", ColorWrapper.fromRGB(124, 181, 79)),
+	DRIPSTONE_CAVES(188, "Dripstone Caves", ColorWrapper.fromRGB(124, 103, 96)),
+	STONY_PEAKS(189, "Stony Peaks", ColorWrapper.fromRGB(127, 137, 143)),
+	DEEP_DARK(190, "Deep Dark", ColorWrapper.fromRGB(30, 40, 42)),
+	MANGROVE_SWAMP(191, "Mangrove Swamp", ColorWrapper.fromRGB(77, 118, 77)),
+	CHERRY_GROVE(192, "Cherry Grove", ColorWrapper.fromRGB(240, 182, 200)),
+	PALE_GARDEN(193, "Pale Garden", ColorWrapper.fromRGB(155, 155, 155))
 	;
 
 	private static final SparseArray<Biome> biomeMap;

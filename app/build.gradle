@@ -17,6 +17,9 @@ android {
     dataBinding {
         enabled true
     }
+    testOptions {
+        unitTests.returnDefaultValues = true
+    }
     configurations {
         implementation.exclude group: 'org.jetbrains', module: 'annotations'
     }

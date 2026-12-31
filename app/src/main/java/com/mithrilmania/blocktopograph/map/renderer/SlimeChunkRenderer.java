@@ -33,6 +33,11 @@ public class SlimeChunkRenderer implements MapRenderer {
             for (x = 0, tX = pX; x < 16; x++, tX += pW) {
 
                 int y = chunk.getHeightMapValue(x, z);
+                if (y <= chunk.getMinY()) {
+                    paint.setColor(0);
+                    canvas.drawRect(new Rect(tX, tY, tX + pW, tY + pL), paint);
+                    continue;
+                }
 
                 color = SatelliteRenderer.getColumnColour(chunk, x, y, z,
                         (x == 0) ? (west ? dataW.getHeightMapValue(dimension.chunkW - 1, z) : y)//chunk edge

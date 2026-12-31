@@ -20,18 +20,26 @@ public class Block implements Serializable {
 
     private final Map<String, Object> customProperties;
 
-    Block(String name, Map<String, Object> customProperties) {
+    private final int stateVersion;
+
+    Block(String name, Map<String, Object> customProperties, int stateVersion) {
         this.name = name;
         this.type = null;
         this.knownProperties = null;
         this.customProperties = customProperties;
+        this.stateVersion = stateVersion;
     }
 
-    Block(BlockType type, Object[] knownProperties, Map<String, Object> customProperties) {
+    Block(BlockType type, Object[] knownProperties, Map<String, Object> customProperties, int stateVersion) {
         this.name = type.getName();
         this.type = type;
         this.knownProperties = knownProperties;
         this.customProperties = customProperties;
+        this.stateVersion = stateVersion;
+    }
+
+    public int getStateVersion() {
+        return stateVersion;
     }
 
     public String getName() {
@@ -77,6 +85,8 @@ public class Block implements Serializable {
 
         private final Map<String, Object> customProperties = new HashMap<>();
 
+        private int stateVersion = 2012;
+
         public Builder(@NonNull String name) {
             this.name = name;
             this.type = null;
@@ -100,9 +110,14 @@ public class Block implements Serializable {
             return setProperty(tag.getName(), tag.getValue());
         }
 
+        public Builder setStateVersion(int stateVersion) {
+            this.stateVersion = stateVersion;
+            return this;
+        }
+
         public Block build() {
-            if (type == null) return new Block(name, customProperties);
-            return new Block(type, knownProperties, customProperties);
+            if (type == null) return new Block(name, customProperties, stateVersion);
+            return new Block(type, knownProperties, customProperties, stateVersion);
         }
     }
 }

@@ -37,7 +37,7 @@ public class XRayRenderer implements MapRenderer {
         for (int z = 0; z < 16; z++) {
             for (int x = 0; x < 16; x++) {
 
-                for (int y = 0; y < chunk.getHeightLimit(); y++) {
+                for (int y = chunk.getMinY(); y < chunk.getHeightLimit(); y++) {
                     blockTemplate = chunk.getBlockTemplate(x, y, z, 0);
                     var blockName = blockTemplate.getBlock().getName();
                     index2D = (z * rW) + x;

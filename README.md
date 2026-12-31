@@ -4,7 +4,8 @@
 
 By *Proto Lambda*\(Link removed, as he asked to\), [@MithrilMania](https://github.com/MithrilMania),
 [@flagmaggot](https://github.com/flagmaggot) and many other community contributors, including translation.  
-This fork is the only one supporting MCPE 1.13+ for now.
+This fork supports LevelDB worlds from Pocket Edition v0.9.0 through the latest Bedrock Edition
+(including 1.18+ world height -64..320, Data3D, sub-chunk v9 and modern actor storage).
 
 ## Redirection
 Update is currently paused due to several difficulties (including sections below). The current active fork is now https://github.com/NguyenDuck/blocktopograph

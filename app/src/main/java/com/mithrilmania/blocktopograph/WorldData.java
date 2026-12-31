@@ -179,6 +179,37 @@ public class WorldData {
         iterator.close();
     }
 
+    /**
+     * Modern actor storage: returns the concatenated 8-byte actor tokens for a chunk
+     * (digp + chunk key), or null when absent.
+     */
+    @Nullable
+    public byte[] getActorDigest(int x, int z, Dimension dimension) throws WorldDBException, WorldDBLoadException {
+        this.openDB();
+        int len = dimension == Dimension.OVERWORLD ? 12 : 16;
+        byte[] key = new byte[len];
+        key[0] = 'd'; key[1] = 'i'; key[2] = 'g'; key[3] = 'p';
+        System.arraycopy(getReversedBytes(x), 0, key, 4, 4);
+        System.arraycopy(getReversedBytes(z), 0, key, 8, 4);
+        if (dimension != Dimension.OVERWORLD) {
+            System.arraycopy(getReversedBytes(dimension.id), 0, key, 12, 4);
+        }
+        return db.get(key);
+    }
+
+    /**
+     * Modern actor storage: returns the little-endian NBT payload for an 8-byte actor token.
+     */
+    @Nullable
+    public byte[] getActorData(@Nullable byte[] actorToken) throws WorldDBException {
+        if (actorToken == null || actorToken.length != 8) return null;
+        this.openDB();
+        byte[] key = new byte[11 + 8];
+        System.arraycopy("actorprefix".getBytes(), 0, key, 0, 11);
+        System.arraycopy(actorToken, 0, key, 11, 8);
+        return db.get(key);
+    }
+
     public Chunk getChunk(int cX, int cZ, Dimension dimension, boolean createIfMissing, Version createOfVersion) {
         Key key = new Key(cX, cZ, dimension);
         key.createIfMissng = createIfMissing;

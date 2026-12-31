@@ -18,10 +18,6 @@ public class RectEditTarget extends EditTarget {
     @NonNull
     private final Rect mArea;
 
-    private final int yLowest;
-
-    private final int yHighest;
-
     @NonNull
     private final Dimension dimension;
 
@@ -30,8 +26,6 @@ public class RectEditTarget extends EditTarget {
         mArea = new Rect(area);
         mArea.right--;
         mArea.bottom--;
-        yLowest = 0;
-        yHighest = 255;
         this.dimension = dimension;
     }
 
@@ -73,6 +67,8 @@ public class RectEditTarget extends EditTarget {
                 int innerMaxZ = (chunkZ == chunkMaxZ) ? (mArea.bottom & 0xf) : 15;
 
                 Chunk chunk = mWorldData.getChunkStreaming(chunkX, chunkZ, dimension, false, Version.V1_2_PLUS);
+                int yLowest = chunk.getMinY();
+                int yHighest = Math.max(yLowest, chunk.getHeightLimit() - 1);
 
                 if (chunkBased) {
                     int result = chunkBasedEdit.edit(chunk, innerMinX, innerMaxX, yLowest, yHighest, innerMinZ, innerMaxZ);

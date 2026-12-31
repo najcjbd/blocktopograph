@@ -1,12 +1,8 @@
 package com.mithrilmania.blocktopograph.chunk.terrain;
 
-import android.util.Pair;
-
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
-import com.google.common.collect.Lists;
-import com.google.common.collect.Maps;
-import com.google.common.collect.Streams;
 import com.mithrilmania.blocktopograph.BuildConfig;
 import com.mithrilmania.blocktopograph.Log;
 import com.mithrilmania.blocktopograph.WorldData;
@@ -14,15 +10,15 @@ import com.mithrilmania.blocktopograph.block.Block;
 import com.mithrilmania.blocktopograph.block.BlockTemplate;
 import com.mithrilmania.blocktopograph.block.BlockTemplates;
 import com.mithrilmania.blocktopograph.block.BlockType;
-import com.mithrilmania.blocktopograph.block.blockproperty.BlockProperty;
+import com.mithrilmania.blocktopograph.block.LegacyBlockCompat;
 import com.mithrilmania.blocktopograph.chunk.ChunkTag;
 import com.mithrilmania.blocktopograph.map.Dimension;
 import com.mithrilmania.blocktopograph.nbt.convert.NBTInputStream;
 import com.mithrilmania.blocktopograph.nbt.convert.NBTOutputStream;
-import com.mithrilmania.blocktopograph.nbt.tags.ByteTag;
 import com.mithrilmania.blocktopograph.nbt.tags.CompoundTag;
 import com.mithrilmania.blocktopograph.nbt.tags.IntTag;
 import com.mithrilmania.blocktopograph.nbt.tags.StringTag;
+import com.mithrilmania.blocktopograph.nbt.tags.Tag;
 import com.mithrilmania.blocktopograph.util.LittleEndianOutputStream;
 
 import java.io.ByteArrayInputStream;
@@ -35,109 +31,138 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
-import java.util.function.Predicate;
-import java.util.stream.Collectors;
 
 public final class V1d2d13TerrainSubChunk extends TerrainSubChunk {
 
+    private static final int[] VALID_BITS = {1, 2, 3, 4, 5, 6, 8, 16};
+
+    // Sub-chunk format version actually used on disk: 1, 8 or 9 (or >9 treated as v9-like).
+    private int mVersion;
+    // For v9 this is stored in the sub-chunk header; for older formats it is the key index.
+    private int mIndex;
+    private int mDeclaredStorageCount = 1;
     private boolean mIsDualStorageSupported;
+    private final BlockStorage[] mStorages = new BlockStorage[2];
+    // Any layers beyond the first two are kept verbatim so that saving does not destroy them.
+    private byte[] mExtraStorageBytes;
 
-    // Masks used to extract BlockState bits of a certain oldBlock out of a int32, and vice-versa.
-    private static final int[] msk = {0b1, 0b11, 0b111, 0b1111, 0b11111, 0b111111, 0b1111111,
-            0b11111111,
-            0b111111111, 0b1111111111, 0b11111111111,
-            0b111111111111,
-            0b1111111111111, 0b11111111111111, 0b11111111111111};
-    // There could be multiple BlockStorage let's read the first two.
-    private final BlockStorage[] mStorages;
-
-    V1d2d13TerrainSubChunk() {
-        mStorages = new BlockStorage[2];
-        mIsDualStorageSupported = true;
-        createEmptyBlockStorage(0);
-    }
-
-    V1d2d13TerrainSubChunk(@NonNull ByteBuffer raw) {
-
-        raw.order(ByteOrder.LITTLE_ENDIAN);
-        mStorages = new BlockStorage[2];
-
-        // The first byte indicates version.
-        switch (raw.get(0)) {
-            // 1: Only one BlockStorage starting from the next byte.
-            case 1:
-                mIsDualStorageSupported = false;
-                raw.position(1);
-                try {
-                    mStorages[0] = BlockStorage.loadAndMoveForward(raw);
-                } catch (IOException e) {
-                    if (BuildConfig.DEBUG) {
-                        Log.d(this, e);
-                    }
-                    mIsError = true;
-                }
-                break;
-            // 8: One or more BlockStorage's, next byte is the count.
-            case 8:
-                mIsDualStorageSupported = true;
-                raw.position(1);
-                int count = raw.get();
-                if (count < 1) {
-                    mIsError = true;
-                    return;
-                }
-                try {
-                    mStorages[0] = BlockStorage.loadAndMoveForward(raw);
-                    if (count > 1) mStorages[1] = BlockStorage.loadAndMoveForward(raw);
-                } catch (IOException e) {
-                    if (BuildConfig.DEBUG) {
-                        Log.d(this, e);
-                    }
-                    mIsError = true;
-                }
-                break;
-            default:
-                mIsError = true;
-                return;
-        }
+    V1d2d13TerrainSubChunk(int version, int index) {
+        mVersion = version;
+        mIndex = index;
+        mDeclaredStorageCount = 1;
+        mIsDualStorageSupported = version != 1;
+        mStorages[0] = BlockStorage.createNew();
         mHasBlockLight = false;
         mHasSkyLight = false;
+    }
+
+    V1d2d13TerrainSubChunk(@NonNull byte[] raw) {
+        mHasBlockLight = false;
+        mHasSkyLight = false;
+        if (raw.length == 0) {
+            mIsError = true;
+            mIsDualStorageSupported = true;
+            return;
+        }
+        mVersion = raw[0] & 0xff;
+        if (raw.length == 1) {
+            // Uninitialized / empty sub-chunk: only the version byte was written.
+            mDeclaredStorageCount = 1;
+            mIsDualStorageSupported = mVersion != 1;
+            mStorages[0] = BlockStorage.createNew();
+            return;
+        }
+        int pos = 1;
+        int count;
+        switch (mVersion) {
+            case 1:
+                mIsDualStorageSupported = false;
+                count = 1;
+                break;
+            case 8:
+                mIsDualStorageSupported = true;
+                count = raw[pos++] & 0xff;
+                break;
+            case 9:
+            default:
+                mIsDualStorageSupported = true;
+                if (mVersion > 9) {
+                    // Best-effort for future versions: assume v9 header layout.
+                }
+                if (pos >= raw.length) {
+                    mIsError = true;
+                    mStorages[0] = BlockStorage.createNew();
+                    return;
+                }
+                count = raw[pos++] & 0xff;
+                if (pos >= raw.length) {
+                    mIsError = true;
+                    mStorages[0] = BlockStorage.createNew();
+                    return;
+                }
+                mIndex = raw[pos++]; // signed byte
+                break;
+        }
+        if (count < 1) {
+            mIsError = true;
+            mStorages[0] = BlockStorage.createNew();
+            return;
+        }
+        mDeclaredStorageCount = count;
+        try {
+            BlockStorage.Cursor cursor = new BlockStorage.Cursor(raw, pos);
+            mStorages[0] = BlockStorage.load(cursor);
+            if (count > 1 && cursor.pos < raw.length) {
+                mStorages[1] = BlockStorage.load(cursor);
+            }
+            if (count > 2 && cursor.pos < raw.length) {
+                mExtraStorageBytes = Arrays.copyOfRange(raw, cursor.pos, raw.length);
+            }
+        } catch (Exception e) {
+            if (BuildConfig.DEBUG) Log.d(this, e);
+            mIsError = true;
+            if (mStorages[0] == null) mStorages[0] = BlockStorage.createNew();
+        }
+    }
+
+    public int getVersion() {
+        return mVersion;
+    }
+
+    public int getIndex() {
+        return mIndex;
     }
 
     @NonNull
     @Override
     public BlockTemplate getBlockTemplate(int x, int y, int z, int layer) {
         if (mIsError) return BlockTemplates.getAirTemplate();
-        BlockStorage storage = mStorages[layer];
+        BlockStorage storage = layer >= 0 && layer < mStorages.length ? mStorages[layer] : null;
         if (storage == null) return BlockTemplates.getAirTemplate();
-        return storage.getBlock(x, y, z).second;
+        return storage.getBlock(x, y, z).template;
     }
 
     @NonNull
     @Override
     public Block getBlock(int x, int y, int z, int layer) {
-        if (mIsError) throw new RuntimeException();
-        BlockStorage storage = mStorages[layer];
+        if (mIsError) return BlockTemplates.getAirTemplate().getBlock();
+        BlockStorage storage = layer >= 0 && layer < mStorages.length ? mStorages[layer] : null;
         if (storage == null) return BlockTemplates.getAirTemplate().getBlock();
-        return storage.getBlock(x, y, z).first;
+        return storage.getBlock(x, y, z).block;
     }
 
     @Override
     public void setBlock(int x, int y, int z, int layer, @NonNull Block block) {
-
-        // Has error or not supported.
-        if (mIsError || (layer > 0 && !mIsDualStorageSupported)) throw new RuntimeException();
-
+        if (mIsError || layer < 0 || layer > 1 || (layer > 0 && !mIsDualStorageSupported)) {
+            throw new RuntimeException();
+        }
         BlockStorage storage = mStorages[layer];
-        // Main storage won't be null unless error.
-        if (storage == null) storage = createEmptyBlockStorage(layer);
-
-        // If space is enough.
+        if (storage == null) {
+            storage = BlockStorage.createNew();
+            mStorages[layer] = storage;
+        }
         if (storage.setBlockIfSpace(x, y, z, block)) return;
-
-        // Or we have to extend the whole storage.
         storage = BlockStorage.extend(storage);
-
         mStorages[layer] = storage;
         storage.setBlockIfSpace(x, y, z, block);
     }
@@ -152,276 +177,338 @@ public final class V1d2d13TerrainSubChunk extends TerrainSubChunk {
         return 0;
     }
 
-    private BlockStorage createEmptyBlockStorage(int which) {
-        BlockStorage storage = BlockStorage.createNew();
-        mStorages[which] = storage;
-        return storage;
-    }
-
-    @Override
-    public void save(WorldData worldData, int chunkX, int chunkZ, Dimension dimension, int which) throws WorldData.WorldDBException, IOException {
-
-        if (mIsError) return;
-
+    byte[] serialize(int subChunk) throws IOException {
         ByteArrayOutputStream baos = new ByteArrayOutputStream();
         LittleEndianOutputStream leos = new LittleEndianOutputStream(baos);
-
-        int storageCount = mIsDualStorageSupported ? (mStorages[1] == null ? 1 : 2) : 1;
-
-        if (mIsDualStorageSupported) {
+        int storageCount = 1;
+        if (mStorages[1] != null) storageCount = 2;
+        if (mDeclaredStorageCount > storageCount) storageCount = mDeclaredStorageCount;
+        if (mVersion == 1) {
+            leos.write(1);
+            mStorages[0].write(leos);
+        } else if (mVersion == 8) {
             leos.write(8);
             leos.write(storageCount);
             mStorages[0].write(leos);
-            if (storageCount == 2) mStorages[1].write(leos);
+            if (storageCount >= 2 && mStorages[1] != null) mStorages[1].write(leos);
         } else {
-            leos.write(1);
+            // version 9 (and newer treated as v9-like)
+            leos.write(mVersion);
+            leos.write(storageCount);
+            int index = mVersion == 9 ? mIndex : subChunk;
+            if (mVersion > 9 && mIndex == 0) index = subChunk;
+            leos.write(index & 0xff);
             mStorages[0].write(leos);
+            if (storageCount >= 2 && mStorages[1] != null) mStorages[1].write(leos);
+            if (mExtraStorageBytes != null) leos.write(mExtraStorageBytes);
         }
         leos.flush();
+        return baos.toByteArray();
+    }
 
-        byte[] arr = baos.toByteArray();
-        worldData.writeChunkData(chunkX, chunkZ, ChunkTag.TERRAIN, dimension, (byte) which, true, arr);
+    @Override
+    public void save(WorldData worldData, int chunkX, int chunkZ, Dimension dimension, int subChunk) throws WorldData.WorldDBException, IOException {
+        if (mIsError) return;
+        byte[] arr = serialize(subChunk);
+        worldData.writeChunkData(chunkX, chunkZ, ChunkTag.TERRAIN, dimension, (byte) subChunk, true, arr);
+    }
 
+    static final class BlockEntry {
+        final Block block;
+        final BlockTemplate template;
+
+        BlockEntry(Block block, BlockTemplate template) {
+            this.block = block;
+            this.template = template;
+        }
+    }
+
+    private static int maskFor(int bits) {
+        return bits >= 16 ? 0xFFFF : ((1 << bits) - 1);
+    }
+
+    private static boolean blocksEqual(@NonNull Block a, @NonNull Block b) {
+        if (a == b) return true;
+        if (!Objects.equals(a.getName(), b.getName())) return false;
+        if (!Arrays.deepEquals(a.getKnownProperties(), b.getKnownProperties())) return false;
+        if (!Objects.equals(a.getCustomProperties(), b.getCustomProperties())) return false;
+        return a.getStateVersion() == b.getStateVersion();
     }
 
     private static class BlockStorage {
 
-        public static final String PALETTE_KEY_ROOT = "";
-        public static final String PALETTE_KEY_NAME = "name";
-        public static final String PALETTE_KEY_STATES = "states";
-        public static final String PALETTE_KEY_VERSION = "version";
+        static final class Cursor {
+            final byte[] data;
+            int pos;
+
+            Cursor(byte[] data, int pos) {
+                this.data = data;
+                this.pos = pos;
+            }
+        }
 
         private final byte[] raw;
-
-        // records is a view into raw
+        // records is a view into raw, little-endian uint32 words
         private final IntBuffer records;
-
         private final List<Block> palette;
-
         private final List<BlockTemplate> renderPalette;
-
-        private final int blockCodeLenth;
+        // Original NBT tags of palette entries read from disk; preserved on save.
+        private final List<CompoundTag> rawPalette;
+        private final int blockCodeLength;
 
         private BlockStorage() {
+            blockCodeLength = 1;
             raw = new byte[512];
             ByteBuffer bbuff = ByteBuffer.wrap(raw);
             bbuff.order(ByteOrder.LITTLE_ENDIAN);
             records = bbuff.asIntBuffer();
-
             palette = new ArrayList<>(4);
             renderPalette = new ArrayList<>(4);
-            var airTemplate = BlockTemplates.getAirTemplate();
-            renderPalette.add(airTemplate);
-            palette.add(airTemplate.getBlock());
-
-            blockCodeLenth = 1;
+            rawPalette = new ArrayList<>(4);
+            BlockTemplate air = BlockTemplates.getAirTemplate();
+            renderPalette.add(air);
+            palette.add(air.getBlock());
+            rawPalette.add(null);
         }
 
-        // stateful! wrapping with static creation method
-        private BlockStorage(@NonNull ByteBuffer buffer) throws IOException {
-
-            //Read BlockState length.
-            //this byte = (length << 2) | serializedType.
-            blockCodeLenth = (buffer.get() & 0xff) >> 1;
-
-            if (blockCodeLenth > 16) throw new IOException("mBlockLength > 16");
-
-            //We use this much of bytes to store BlockStates.
-            int bufsize = (4095 / (32 / blockCodeLenth) + 1) << 2;
-            byte[] arr = new byte[bufsize];
-            ByteBuffer byteBuffer = ByteBuffer.wrap(arr);
-            byteBuffer.order(ByteOrder.LITTLE_ENDIAN);
-            records = byteBuffer.asIntBuffer();
-            raw = arr;
-
-            //No convenient way copy these stuff.
-            byteBuffer.put(buffer.array(), buffer.position(), bufsize);
-            buffer.position(buffer.position() + bufsize);
-
-            //Palette items count.
-            int psize = buffer.getInt();
-
-//        if(psize>(1<<mMainBlockCodeLenth)){
-//            throw new IOException("psize > most possible bound");
-//        }
-
-            //Construct the palette. Each item is a piece of nbt data.
-            palette = new ArrayList<>(16);
-            renderPalette = new ArrayList<>(16);
-
-            //NBT reader requires a stream.
-            var bais = new ByteArrayInputStream(buffer.array());
-
-            // Skip for byte array would not fail.
-            //noinspection ResultOfMethodCallIgnored
-            bais.skip(buffer.position());
-
-            //Wrap it.
-            var nis = new NBTInputStream(bais, false);
-            for (int i = 0; i < psize; i++)
-                //Read a piece of nbt data, represented by a root CompoundTag.
-                addToPalette(deserializeBlock((CompoundTag) nis.readTag()));
-
-            //If one day we need to read more BlockStorage's, this line helps.
-            buffer.position(buffer.position() + nis.getReadCount());
+        private BlockStorage(@NonNull Cursor cursor) throws IOException {
+            byte[] data = cursor.data;
+            int pos = cursor.pos;
+            if (pos >= data.length) throw new IOException("Truncated block storage");
+            int header = data[pos++] & 0xff;
+            blockCodeLength = header >> 1;
+            if (blockCodeLength < 0 || blockCodeLength > 16) throw new IOException("bits per block out of range: " + blockCodeLength);
+            if (blockCodeLength == 0) {
+                raw = new byte[0];
+                records = IntBuffer.allocate(0);
+            } else {
+                int perWord = 32 / blockCodeLength;
+                int words = (4096 + perWord - 1) / perWord;
+                int byteCount = words * 4;
+                if (pos + byteCount > data.length) throw new IOException("Truncated block indices");
+                raw = Arrays.copyOfRange(data, pos, pos + byteCount);
+                pos += byteCount;
+                ByteBuffer bbuff = ByteBuffer.wrap(raw);
+                bbuff.order(ByteOrder.LITTLE_ENDIAN);
+                records = bbuff.asIntBuffer();
+            }
+            if (pos + 4 > data.length) throw new IOException("Truncated palette size");
+            int paletteSize = readIntLE(data, pos);
+            pos += 4;
+            if (paletteSize < 0 || paletteSize > 65536) throw new IOException("Invalid palette size: " + paletteSize);
+            palette = new ArrayList<>(Math.max(4, paletteSize));
+            renderPalette = new ArrayList<>(Math.max(4, paletteSize));
+            rawPalette = new ArrayList<>(Math.max(4, paletteSize));
+            for (int i = 0; i < paletteSize; i++) {
+                ByteArrayInputStream bais = new ByteArrayInputStream(data, pos, data.length - pos);
+                NBTInputStream nis = new NBTInputStream(bais, false);
+                Tag tag = nis.readTag();
+                int consumed = nis.getReadCount();
+                if (consumed <= 0) break;
+                pos += consumed;
+                CompoundTag compound;
+                if (tag instanceof CompoundTag) {
+                    compound = (CompoundTag) tag;
+                } else {
+                    continue;
+                }
+                Block block = deserializeBlock(compound);
+                palette.add(block);
+                rawPalette.add(compound);
+                renderPalette.add(BlockTemplates.getBest(block));
+            }
+            if (palette.isEmpty()) {
+                BlockTemplate air = BlockTemplates.getAirTemplate();
+                palette.add(air.getBlock());
+                renderPalette.add(air);
+                rawPalette.add(null);
+            }
+            cursor.pos = pos;
         }
 
         private BlockStorage(@NonNull BlockStorage old) {
-            blockCodeLenth = old.blockCodeLenth + 1;
+            int newBits = old.blockCodeLength + 1;
+            if (old.blockCodeLength == 0) newBits = 1;
+            else {
+                for (int b : VALID_BITS) {
+                    if (b > old.blockCodeLength) {
+                        newBits = b;
+                        break;
+                    }
+                    newBits = 16;
+                }
+            }
+            if (newBits > 16) throw new RuntimeException("Block palette cannot grow beyond 16 bits");
+            blockCodeLength = newBits;
             palette = new ArrayList<>(old.palette);
             renderPalette = new ArrayList<>(old.renderPalette);
-            int capa_new = 32 / blockCodeLenth;
-            int capa_old = 32 / old.blockCodeLenth;
-            int stick = 4095 / capa_new + 1;
-            byte[] newRecs = new byte[stick << 2];
+            rawPalette = new ArrayList<>(old.rawPalette);
+            int perWordNew = 32 / blockCodeLength;
+            int wordsNew = (4096 + perWordNew - 1) / perWordNew;
+            byte[] newRecs = new byte[wordsNew * 4];
             ByteBuffer newBb = ByteBuffer.wrap(newRecs);
             newBb.order(ByteOrder.LITTLE_ENDIAN);
             records = newBb.asIntBuffer();
             raw = newRecs;
-            for (int i = 0, hold = 0, hnew = 0, mold = 0, mnew = 0; i < 4096; i++) {
-                int idold =
-                        (old.records.get(hold) >> (mold * old.blockCodeLenth)) & msk[old.blockCodeLenth - 1];
-                idold <<= mnew * blockCodeLenth;
-                records.put(hnew, records.get(hnew) | idold);
-                mold++;
-                mnew++;
-                if (mold == capa_old) {
-                    mold = 0;
-                    hold++;
+            int oldBits = old.blockCodeLength;
+            int oldPerWord = oldBits == 0 ? 4096 : 32 / oldBits;
+            int newMask = maskFor(blockCodeLength);
+            for (int i = 0; i < 4096; i++) {
+                int oldIdx;
+                if (oldBits == 0) oldIdx = 0;
+                else {
+                    int word = old.records.get(i / oldPerWord);
+                    int shift = (i % oldPerWord) * oldBits;
+                    oldIdx = (word >>> shift) & maskFor(oldBits);
                 }
-                if (mnew == capa_new) {
-                    mnew = 0;
-                    hnew++;
-                }
+                int newWordIdx = i / perWordNew;
+                int newShift = (i % perWordNew) * blockCodeLength;
+                int cur = records.get(newWordIdx);
+                cur |= (oldIdx & newMask) << newShift;
+                records.put(newWordIdx, cur);
             }
+        }
+
+        private static int readIntLE(byte[] data, int pos) {
+            return (data[pos] & 0xff) | ((data[pos + 1] & 0xff) << 8)
+                    | ((data[pos + 2] & 0xff) << 16) | ((data[pos + 3] & 0xff) << 24);
         }
 
         public static BlockStorage createNew() {
             return new BlockStorage();
         }
 
-        public static BlockStorage loadAndMoveForward(@NonNull ByteBuffer buffer) throws IOException {
-            return new BlockStorage(buffer);
+        public static BlockStorage load(@NonNull Cursor cursor) throws IOException {
+            return new BlockStorage(cursor);
         }
 
         public static BlockStorage extend(@NonNull BlockStorage storage) {
             return new BlockStorage(storage);
         }
 
-        private void addToPalette(Block block) {
-            palette.add(block);
-            renderPalette.add(BlockTemplates.getBest(block));
-        }
-
-        public boolean setBlockIfSpace(
-                int x, int y, int z, @NonNull Block block) {
+        public boolean setBlockIfSpace(int x, int y, int z, @NonNull Block block) {
             int code = -1;
-
-            // If in palette.
             for (int localId = 0, paletteSize = palette.size(); localId < paletteSize; localId++) {
-                Block blockInPalette = palette.get(localId);
-                if (block.equals(blockInPalette)) {
+                if (blocksEqual(block, palette.get(localId))) {
                     code = localId;
                     break;
                 }
             }
-
-            // Or not.
             if (code < 0) {
-                // Reached size limit.
-                int max = 1 << blockCodeLenth;
+                int max = blockCodeLength == 0 ? 1 : (1 << blockCodeLength);
                 int size = palette.size();
                 if (size >= max) return false;
-
-                addToPalette(block);
+                palette.add(block);
+                renderPalette.add(BlockTemplates.getBest(block));
+                rawPalette.add(null);
                 code = size;
             }
-
-            // The codeOffset'th BlockState is wanted.
+            if (blockCodeLength == 0) return true;
             int codeOffset = getOffset(x, y, z);
-
-            // How much BlockStates can one int32 hold?
-            int intCapa = 32 / blockCodeLenth;
-
-            // The int32 that holds the wanted BlockState.
+            int intCapa = 32 / blockCodeLength;
             int whichInt = codeOffset / intCapa;
             int stick = records.get(whichInt);
-            int shift = codeOffset % intCapa * blockCodeLenth;
-            stick &= ~(msk[blockCodeLenth - 1] << shift);
-            stick |= code << shift;
+            int shift = (codeOffset % intCapa) * blockCodeLength;
+            int mask = maskFor(blockCodeLength);
+            stick &= ~(mask << shift);
+            stick |= (code & mask) << shift;
             records.put(whichInt, stick);
-
             return true;
         }
 
-        public Pair<Block, BlockTemplate> getBlock(int x, int y, int z) {
-
-            //The codeOffset'th BlockState is wanted.
-            int codeOffset = getOffset(x, y, z);
-
-            //How much BlockStates can one int32 hold?
-            int intCapa = 32 / blockCodeLenth;
-
-            //The int32 that holds the wanted BlockState.
-            int stick = records.get(codeOffset / intCapa);
-
-            //Get the BlockState. It's also the index in palette array.
-            int ind = (stick >> (codeOffset % intCapa * blockCodeLenth)) & msk[blockCodeLenth - 1];
-
-            //Transform the local BlockState into global id<<8|data structure.
-            return new Pair<>(palette.get(ind), renderPalette.get(ind));
+        public BlockEntry getBlock(int x, int y, int z) {
+            int ind = 0;
+            if (blockCodeLength != 0) {
+                int codeOffset = getOffset(x, y, z);
+                int intCapa = 32 / blockCodeLength;
+                int whichInt = codeOffset / intCapa;
+                if (whichInt < records.capacity()) {
+                    int stick = records.get(whichInt);
+                    ind = (stick >>> ((codeOffset % intCapa) * blockCodeLength)) & maskFor(blockCodeLength);
+                }
+            }
+            if (ind < 0 || ind >= palette.size()) ind = 0;
+            return new BlockEntry(palette.get(ind), renderPalette.get(ind));
         }
 
         private void write(@NonNull LittleEndianOutputStream stream) throws IOException {
-
-            // Code length.
-            stream.write(blockCodeLenth << 1);
-
-            // Int32s.
+            stream.write(blockCodeLength << 1);
             stream.write(raw);
-
-            // Palette size.
             int size = palette.size();
             stream.writeInt(size);
-
-            // Palettes.
             NBTOutputStream nos = new NBTOutputStream(stream, false, true);
-
-            for (int j = 0; j < size; j++)
-                nos.writeTag(serializeBlock(palette.get(j)));
+            int defaultStateVersion = 2012;
+            for (int i = 0; i < palette.size(); i++) {
+                if (rawPalette.get(i) != null) {
+                    Tag versionTag = rawPalette.get(i).getChildTagByKey(PALETTE_KEY_VERSION);
+                    if (versionTag instanceof IntTag && ((IntTag) versionTag).getValue() != null) {
+                        defaultStateVersion = ((IntTag) versionTag).getValue();
+                        break;
+                    }
+                }
+            }
+            for (int j = 0; j < size; j++) {
+                CompoundTag rawTag = rawPalette.get(j);
+                if (rawTag != null) {
+                    nos.writeTag(rawTag);
+                } else {
+                    nos.writeTag(serializeBlock(palette.get(j), defaultStateVersion));
+                }
+            }
         }
 
-        private static CompoundTag serializeBlock(@NonNull Block block) {
-            return new CompoundTag(PALETTE_KEY_ROOT, Lists.newArrayList(
-                    new StringTag(PALETTE_KEY_NAME, block.getName()),
-                    new CompoundTag(PALETTE_KEY_STATES, new ArrayList<>(Streams.concat(Streams.zip(
-                            Arrays.stream(block.getType().getKnownProperties()).map(BlockProperty::getName),
-                            Arrays.stream(block.getKnownProperties()), Maps::immutableEntry).filter(Objects::nonNull),
-                            block.getCustomProperties().entrySet().stream()).map(
-                            (entry) -> {
-                                var name = entry.getKey();
-                                var val = entry.getValue();
-                                if (val instanceof Byte) return new ByteTag(name, (Byte) val);
-                                else if (val instanceof Integer)
-                                    return new IntTag(name, (Integer) val);
-                                else if (val instanceof String)
-                                    return new StringTag(name, (String) val);
-                                else
-                                    throw new RuntimeException("block state with unsupported type");
-                            }).collect(Collectors.toList()))),
-                    new IntTag(PALETTE_KEY_VERSION, 2012)
-            ));
+        private static final String PALETTE_KEY_ROOT = "";
+        private static final String PALETTE_KEY_NAME = "name";
+        private static final String PALETTE_KEY_STATES = "states";
+        private static final String PALETTE_KEY_VAL = "val";
+        private static final String PALETTE_KEY_VERSION = "version";
+
+        private static CompoundTag serializeBlock(@NonNull Block block, int defaultStateVersion) {
+            int version = block.getStateVersion();
+            if (version == 2012) version = defaultStateVersion;
+            ArrayList<Tag> children = new ArrayList<>(3);
+            children.add(new StringTag(PALETTE_KEY_NAME, block.getName()));
+            children.add(LegacyBlockCompat.buildStates(block));
+            children.add(new IntTag(PALETTE_KEY_VERSION, version));
+            return new CompoundTag(PALETTE_KEY_ROOT, children);
         }
 
+        @NonNull
         private static Block deserializeBlock(@NonNull CompoundTag tag) {
-            var name = ((StringTag) tag.getChildTagByKey(PALETTE_KEY_NAME)).getValue();
-            var blockType = BlockType.get(name);
-            var builder = (blockType == null ? new Block.Builder(name) : new Block.Builder(blockType));
-            for (var state : ((CompoundTag) tag.getChildTagByKey(PALETTE_KEY_STATES)).getValue())
-                builder.setProperty(state);
-            Log.d(BlockStorage.class, "fuckfuckversion" + tag.getChildTagByKey(PALETTE_KEY_VERSION).getValue());
-            return builder.build();
+            Tag nameTag = tag.getChildTagByKey(PALETTE_KEY_NAME);
+            if (!(nameTag instanceof StringTag) || ((StringTag) nameTag).getValue() == null) {
+                return BlockTemplates.getAirTemplate().getBlock();
+            }
+            String name = ((StringTag) nameTag).getValue();
+            int version = 2012;
+            Tag versionTag = tag.getChildTagByKey(PALETTE_KEY_VERSION);
+            if (versionTag instanceof IntTag && ((IntTag) versionTag).getValue() != null) {
+                version = ((IntTag) versionTag).getValue();
+            }
+            Tag statesTag = tag.getChildTagByKey(PALETTE_KEY_STATES);
+            if (statesTag instanceof CompoundTag) {
+                BlockType blockType = BlockType.get(name);
+                Block.Builder builder = blockType == null ? new Block.Builder(name) : new Block.Builder(blockType);
+                for (Tag state : ((CompoundTag) statesTag).getValue()) {
+                    builder.setProperty(state);
+                }
+                builder.setStateVersion(version);
+                return builder.build();
+            }
+            // Pre-1.12.1 palette entries use a single "val" tag instead of "states".
+            Tag valTag = tag.getChildTagByKey(PALETTE_KEY_VAL);
+            if (valTag != null) {
+                int val = 0;
+                Object v = valTag.getValue();
+                if (v instanceof Number) val = ((Number) v).intValue();
+                Block legacy = LegacyBlockCompat.fromLegacyVal(name, val);
+                return legacy;
+            }
+            BlockType blockType = BlockType.get(name);
+            if (blockType != null) {
+                return new Block.Builder(blockType).setStateVersion(version).build();
+            }
+            return new Block.Builder(name).setStateVersion(version).build();
         }
-
     }
 }

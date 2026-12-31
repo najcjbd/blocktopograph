@@ -6,51 +6,46 @@ import androidx.annotation.Nullable;
 import com.mithrilmania.blocktopograph.WorldData;
 import com.mithrilmania.blocktopograph.block.Block;
 import com.mithrilmania.blocktopograph.block.BlockTemplate;
-import com.mithrilmania.blocktopograph.block.OldBlock;
 import com.mithrilmania.blocktopograph.map.Dimension;
 
 import java.io.IOException;
-import java.nio.ByteBuffer;
 
 public abstract class TerrainSubChunk {
-
-//    private final WeakReference<OldBlockRegistry> mBlockRegistry;
 
     boolean mHasSkyLight;
     boolean mHasBlockLight;
     boolean mIsError;
 
     protected TerrainSubChunk() {
-//        mBlockRegistry = new WeakReference<>(oldBlockRegistry);
     }
 
     @Nullable
     public static TerrainSubChunk create(@NonNull byte[] rawData) {
-        TerrainSubChunk subChunk;
-        ByteBuffer byteBuffer = ByteBuffer.wrap(rawData);
-        switch (rawData[0]) {
-//            case 0:
-//            case 2:
-//            case 3:
-//            case 4:
-//            case 5:
-//            case 6:
-//            case 7:
-//                subChunk = new PreV1d2d13TerrainSubChunk(byteBuffer, oldBlockRegistry);
-//                break;
+        if (rawData.length == 0) return null;
+        int version = rawData[0] & 0xff;
+        switch (version) {
+            case 0:
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+            case 6:
+            case 7:
+                return new PreV1d2d13TerrainSubChunk(rawData);
             case 1:
             case 8:
-                subChunk = new V1d2d13TerrainSubChunk(byteBuffer);
-                break;
+            case 9:
+                return new V1d2d13TerrainSubChunk(rawData);
             default:
-                subChunk = null;
+                // Unknown future sub-chunk version. Current Bedrock only uses up to 9, and newer
+                // versions keep the paletted layout, so try the latest known layout.
+                if (version > 9) return new V1d2d13TerrainSubChunk(rawData);
+                return null;
         }
-        return subChunk;
     }
 
     @Nullable
-    public static TerrainSubChunk createEmpty(int preferredVersion) {
-        TerrainSubChunk subChunk;
+    public static TerrainSubChunk createEmpty(int preferredVersion, int subChunkIndex) {
         switch (preferredVersion) {
             case 0:
             case 2:
@@ -59,23 +54,16 @@ public abstract class TerrainSubChunk {
             case 5:
             case 6:
             case 7:
-                subChunk = null;
-                break;
+                return new PreV1d2d13TerrainSubChunk();
             case 1:
+                return new V1d2d13TerrainSubChunk(1, subChunkIndex == 0 ? -1 : subChunkIndex);
             case 8:
-                subChunk = new V1d2d13TerrainSubChunk();
-                break;
+                return new V1d2d13TerrainSubChunk(8, subChunkIndex);
+            case 9:
             default:
-                subChunk = null;
+                return new V1d2d13TerrainSubChunk(9, subChunkIndex);
         }
-        return subChunk;
     }
-
-//    @NonNull
-//    protected OldBlock wrapKnownBlock(KnownBlockRepr knownBlock) {
-//        // TODO: This would be not efficiency for old saves, add corresponding oldBlock to known blocks.
-//        return mBlockRegistry.get().createBlock(knownBlock);
-//    }
 
     @NonNull
     abstract public BlockTemplate getBlockTemplate(int x, int y, int z, int layer);
@@ -89,29 +77,22 @@ public abstract class TerrainSubChunk {
 
     abstract public int getSkyLightValue(int x, int y, int z);
 
-    protected static final int getOffset(int x, int y, int z) {
+    protected static int getOffset(int x, int y, int z) {
         return (((x << 4) | z) << 4) | y;
     }
-
 
     public final boolean hasBlockLight() {
         return mHasBlockLight;
     }
 
+    public final boolean hasSkyLight() {
+        return mHasSkyLight;
+    }
 
     public final boolean isError() {
         return mIsError;
     }
 
-//    @Nullable
-//    protected OldBlockRegistry getBlockRegistry() {
-//        OldBlockRegistry oldBlockRegistry = mBlockRegistry.get();
-//        if (oldBlockRegistry == null) {
-//            mIsError = true;
-//        }
-//        return oldBlockRegistry;
-//    }
-
-    abstract public void save(WorldData worldData, int chunkX, int chunkZ, Dimension dimension, int which) throws WorldData.WorldDBException, IOException;
+    abstract public void save(WorldData worldData, int chunkX, int chunkZ, Dimension dimension, int subChunk) throws WorldData.WorldDBException, IOException;
 
 }

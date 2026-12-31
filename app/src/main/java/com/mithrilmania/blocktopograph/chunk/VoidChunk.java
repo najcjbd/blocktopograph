@@ -28,6 +28,11 @@ public final class VoidChunk extends Chunk {
     }
 
     @Override
+    public int getMinY() {
+        return 0;
+    }
+
+    @Override
     public int getHeightLimit() {
         return 0;
     }
