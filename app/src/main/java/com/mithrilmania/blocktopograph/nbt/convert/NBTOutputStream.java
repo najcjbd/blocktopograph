@@ -143,9 +143,15 @@ public class NBTOutputStream
             throws IOException {
         List<Tag> tags = tag.getValue();
         int size = tags.size();
-        Tag first = size > 0 ? tags.get(0) : null;
-        //empty lists have END(0) as listType
-        byte listType = (byte) (first == null ? NBTConstants.NBTType.END.id : first.getType().id);
+        NBTConstants.NBTType listTypeType;
+        if (size > 0) {
+            listTypeType = tags.get(0).getType();
+        } else if (tag.getElementType() >= 0 && NBTConstants.NBTType.typesByID.containsKey(tag.getElementType())) {
+            listTypeType = NBTConstants.NBTType.typesByID.get(tag.getElementType());
+        } else {
+            listTypeType = NBTConstants.NBTType.END;
+        }
+        byte listType = (byte) listTypeType.id;
         this.os.writeByte(listType);
         //length of the list
         this.os.writeInt(this.littleEndian ? Integer.reverseBytes(size) : size);
@@ -157,8 +163,17 @@ public class NBTOutputStream
 
     private void writeStringTagPayload(StringTag tag)
             throws IOException {
-        byte[] bytes = tag.getValue().getBytes(NBTConstants.CHARSET.name());
-        this.os.writeShort(this.littleEndian ? Short.reverseBytes((short) bytes.length) : bytes.length);
+        byte[] raw = tag.getRawValue();
+        byte[] bytes = raw != null ? raw : tag.getValue().getBytes(NBTConstants.CHARSET.name());
+        if (tag.isIntLength()) {
+            if (this.littleEndian) {
+                this.os.writeInt(Integer.reverseBytes(bytes.length));
+            } else {
+                this.os.writeInt(bytes.length);
+            }
+        } else {
+            this.os.writeShort(this.littleEndian ? Short.reverseBytes((short) bytes.length) : bytes.length);
+        }
         this.os.write(bytes);
     }
 

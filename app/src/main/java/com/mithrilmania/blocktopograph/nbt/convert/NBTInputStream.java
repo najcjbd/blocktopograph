@@ -6,12 +6,18 @@ import java.io.Closeable;
 import java.io.DataInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.PushbackInputStream;
+import java.nio.ByteBuffer;
+import java.nio.charset.CharacterCodingException;
+import java.nio.charset.CodingErrorAction;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.zip.GZIPInputStream;
 
 public final class NBTInputStream
         implements Closeable {
     private final DataInputStream is;
+    private final PushbackInputStream pushback;
     private final boolean littleEndian;
 
     private int readCount;
@@ -29,7 +35,8 @@ public final class NBTInputStream
     public NBTInputStream(InputStream is, boolean compressed, boolean littleEndian)
             throws IOException {
         this.littleEndian = littleEndian;
-        this.is = new DataInputStream(compressed ? new GZIPInputStream(is) : is);
+        this.pushback = new PushbackInputStream(compressed ? new GZIPInputStream(is) : is, 8);
+        this.is = new DataInputStream(this.pushback);
         this.readCount = 0;
     }
 
@@ -113,12 +120,42 @@ public final class NBTInputStream
                 return new ByteArrayTag(name, bytes);
             }
             case STRING: {
-                length = this.littleEndian ? Short.reverseBytes(this.is.readShort()) : this.is.readShort();
-                readCount+=2;
+                boolean intLength = false;
+                if (this.littleEndian && "scriptData".equals(name)) {
+                    // Some 1.18-era (NetEase/custom) player records store scriptData with a 32-bit length.
+                    byte[] header = new byte[4];
+                    this.is.readFully(header);
+                    readCount += 4;
+                    int len16 = (header[0] & 0xff) | ((header[1] & 0xff) << 8);
+                    int high = (header[2] & 0xff) | ((header[3] & 0xff) << 8);
+                    if (high == 0 && len16 > 0) {
+                        length = len16;
+                        intLength = true;
+                    } else {
+                        this.pushback.unread(header, 2, 2);
+                        readCount -= 2;
+                        length = len16;
+                    }
+                } else {
+                    length = this.littleEndian ? Short.reverseBytes(this.is.readShort()) : this.is.readShort();
+                    readCount += 2;
+                }
+                if (length < 0 || length > (1 << 26)) throw new IOException("Invalid string length: " + length);
                 bytes = new byte[length];
                 this.is.readFully(bytes);
                 readCount += length;
-                return new StringTag(name, new String(bytes, NBTConstants.CHARSET.name()));
+                String value;
+                byte[] rawValue = null;
+                try {
+                    value = StandardCharsets.UTF_8.newDecoder()
+                            .onMalformedInput(CodingErrorAction.REPORT)
+                            .onUnmappableCharacter(CodingErrorAction.REPORT)
+                            .decode(ByteBuffer.wrap(bytes)).toString();
+                } catch (CharacterCodingException e) {
+                    value = new String(bytes, NBTConstants.CHARSET);
+                    rawValue = bytes;
+                }
+                return new StringTag(name, value, intLength, rawValue);
             }
             case LIST: {
                 int childType = this.is.readByte();
@@ -127,7 +164,12 @@ public final class NBTInputStream
                 readCount += 4;
 
                 NBTConstants.NBTType childNbtType = NBTConstants.NBTType.typesByID.get(childType);
-                if (childNbtType.id == 0) return new ListTag(name, new ArrayList<Tag>());
+                if (childNbtType == null) throw new IOException("Invalid list element type: " + childType);
+                if (childNbtType.id == 0 || length == 0) {
+                    ListTag emptyList = new ListTag(name, new ArrayList<Tag>());
+                    emptyList.setElementType(childType);
+                    return emptyList;
+                }
                 Class<? extends Tag> clazz = childNbtType.tagClazz;
                 ArrayList<Tag> tagList = new ArrayList<>();
                 for (int i = 0; i < length; i++) {

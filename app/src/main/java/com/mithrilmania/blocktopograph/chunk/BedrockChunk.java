@@ -15,6 +15,7 @@ import com.mithrilmania.blocktopograph.map.Dimension;
 import com.mithrilmania.blocktopograph.util.ColorUtil;
 import com.mithrilmania.blocktopograph.util.Noise;
 
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
@@ -176,7 +177,8 @@ public final class BedrockChunk extends Chunk {
                 if (off + 5 > len) break;
                 int id = readIntLE(data, off + 1);
                 java.util.Arrays.fill(biomes, id);
-                return;
+                off += 5;
+                continue;
             }
             if (bits < 1 || bits > 16) return;
             int perWord = 32 / bits;
@@ -190,9 +192,10 @@ public final class BedrockChunk extends Chunk {
             int[] palette = new int[paletteSize];
             for (int i = 0; i < paletteSize; i++) palette[i] = readIntLE(data, palStart + i * 4);
             int mask = bits >= 16 ? 0xffff : ((1 << bits) - 1);
+            // Later storages are higher sub-chunks, so keep overwriting to end up with the top sub-chunk's biomes.
             for (int z = 0; z < 16; z++) {
                 for (int x = 0; x < 16; x++) {
-                    int idx = x * 256 + z * 16;
+                    int idx = x * 256 + z * 16 + 15;
                     int wordIdx = idx / perWord;
                     int shift = (idx % perWord) * bits;
                     int word = readIntLE(data, idxStart + wordIdx * 4);
@@ -201,7 +204,7 @@ public final class BedrockChunk extends Chunk {
                     biomes[(z << 4) | x] = palette[local];
                 }
             }
-            return;
+            off = palStart + paletteSize * 4;
         }
     }
 
@@ -249,7 +252,7 @@ public final class BedrockChunk extends Chunk {
         }
     }
 
-    static byte[] buildData3DBiomeSection(int[] biomes, int storageCount) {
+    static byte[] buildData3DBiomeSection(int[] biomes, boolean[] presentSubChunks) {
         int[] palette = new int[256];
         int paletteSize = 0;
         for (int i = 0; i < 256; i++) {
@@ -263,18 +266,17 @@ public final class BedrockChunk extends Chunk {
         for (int i = 0; i < 256; i++) {
             for (int j = 0; j < paletteSize; j++) if (palette[j] == biomes[i]) { columnPaletteIdx[i] = j; break; }
         }
-        ByteBuffer bb = ByteBuffer.allocate(4096 * 4 + 64);
-        bb.order(ByteOrder.LITTLE_ENDIAN);
-        storageCount = Math.max(1, storageCount);
+
+        ByteBuffer storage = ByteBuffer.allocate(4096 * 4 + 64).order(ByteOrder.LITTLE_ENDIAN);
         if (paletteSize == 1) {
-            bb.put((byte) 1); // bits=0, runtime flag set
-            bb.putInt(palette[0]);
+            storage.put((byte) 1); // bits=0, runtime flag set
+            storage.putInt(palette[0]);
         } else {
             int bits = 16;
             for (int b : new int[]{1, 2, 3, 4, 5, 6, 8, 16}) {
                 if (paletteSize <= (1 << b)) { bits = b; break; }
             }
-            bb.put((byte) ((bits << 1) | 1));
+            storage.put((byte) ((bits << 1) | 1));
             int perWord = 32 / bits;
             int words = (4096 + perWord - 1) / perWord;
             int[] wordVals = new int[words];
@@ -285,15 +287,26 @@ public final class BedrockChunk extends Chunk {
                 int code = columnPaletteIdx[(z << 4) | x] & mask;
                 wordVals[i / perWord] |= code << ((i % perWord) * bits);
             }
-            for (int w : wordVals) bb.putInt(w);
-            bb.putInt(paletteSize);
-            for (int j = 0; j < paletteSize; j++) bb.putInt(palette[j]);
+            for (int w : wordVals) storage.putInt(w);
+            storage.putInt(paletteSize);
+            for (int j = 0; j < paletteSize; j++) storage.putInt(palette[j]);
         }
-        for (int i = 1; i < storageCount; i++) bb.put((byte) 0xff);
-        byte[] out = new byte[bb.position()];
-        bb.flip();
-        bb.get(out);
-        return out;
+        byte[] storageBytes = new byte[storage.position()];
+        storage.flip();
+        storage.get(storageBytes);
+
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        int count = presentSubChunks == null ? 0 : presentSubChunks.length;
+        if (count == 0) {
+            // Keep backwards compatible behavior when no presence info is supplied: one storage.
+            out.write(storageBytes, 0, storageBytes.length);
+            return out.toByteArray();
+        }
+        for (int i = 0; i < count; i++) {
+            if (presentSubChunks[i]) out.write(storageBytes, 0, storageBytes.length);
+            else out.write(0xff);
+        }
+        return out.toByteArray();
     }
 
     private int getSubChunkArrayIndex(int which) {
@@ -578,7 +591,25 @@ public final class BedrockChunk extends Chunk {
             if (mBiomesDirty) {
                 byte[] heightsPart = new byte[DATA3D_MIN_LENGTH];
                 System.arraycopy(mData3D, 0, heightsPart, 0, DATA3D_MIN_LENGTH);
-                byte[] biomePart = buildData3DBiomeSection(mBiomes, Math.max(1, mMaxSubChunk - mMinSubChunk));
+                int count = Math.max(1, mMaxSubChunk - mMinSubChunk);
+                boolean[] present = new boolean[count];
+                WorldData worldData = mWorldData.get();
+                for (int i = 0; i < count; i++) {
+                    if (mTerrainSubChunks[i] != null && !mErrorList[i]) {
+                        present[i] = true;
+                    } else if (mVoidList[i] || mErrorList[i]) {
+                        present[i] = false;
+                    } else if (worldData != null) {
+                        int which = mMinSubChunk + i;
+                        try {
+                            present[i] = worldData.getChunkData(mChunkX, mChunkZ, ChunkTag.TERRAIN,
+                                    mDimension, (byte) which, true) != null;
+                        } catch (Exception e) {
+                            present[i] = false;
+                        }
+                    }
+                }
+                byte[] biomePart = buildData3DBiomeSection(mBiomes, present);
                 byte[] out = new byte[DATA3D_MIN_LENGTH + biomePart.length];
                 System.arraycopy(heightsPart, 0, out, 0, DATA3D_MIN_LENGTH);
                 System.arraycopy(biomePart, 0, out, DATA3D_MIN_LENGTH, biomePart.length);

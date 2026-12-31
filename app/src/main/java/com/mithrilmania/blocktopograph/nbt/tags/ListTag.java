@@ -9,8 +9,19 @@ public class ListTag extends Tag<ArrayList<Tag>> {
 
     private static final long serialVersionUID = -4765717626522070446L;
 
+    // Element type of an empty list; needed to round-trip lists whose length is 0.
+    private int elementType = -1;
+
     public ListTag(String name, ArrayList<Tag> value) {
         super(name, value);
+    }
+
+    public int getElementType() {
+        return elementType;
+    }
+
+    public void setElementType(int elementType) {
+        this.elementType = elementType;
     }
 
     @Override
@@ -32,7 +43,7 @@ public class ListTag extends Tag<ArrayList<Tag>> {
                 .append(value.size())
                 .append(" entries\n[\n");
             for (Tag entry : value) {
-                //pad every line of the value
+                //pad each line of the value
                 bldr.append("   ")
                     .append(entry.toString().replaceAll("\n", "\n   "))
                     .append("\n");
@@ -46,13 +57,16 @@ public class ListTag extends Tag<ArrayList<Tag>> {
 
     @Override
     public ListTag getDeepCopy() {
+        ListTag copy;
         if(value != null){
-            ArrayList<Tag> copy = new ArrayList<>();
+            ArrayList<Tag> listCopy = new ArrayList<>();
             for(Tag tag : value){
-                copy.add(tag.getDeepCopy());
+                listCopy.add(tag.getDeepCopy());
             }
-            return new ListTag(name, copy);
-        } else return new ListTag(name, null);
+            copy = new ListTag(name, listCopy);
+        } else copy = new ListTag(name, null);
+        copy.setElementType(elementType);
+        return copy;
     }
 
 }

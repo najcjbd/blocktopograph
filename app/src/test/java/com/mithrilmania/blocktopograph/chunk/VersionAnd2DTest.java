@@ -58,6 +58,7 @@ public class VersionAnd2DTest {
         data[514] = (byte) ((191 >> 8) & 0xff);
         data[515] = (byte) ((191 >> 16) & 0xff);
         data[516] = (byte) ((191 >> 24) & 0xff);
+        for (int i = 517; i < data.length; i++) data[i] = (byte) 0xff;
         int[] heights = new int[256];
         int[] biomes = new int[256];
         BedrockChunk.parseData3D(data, heights, biomes, -64);
@@ -71,7 +72,9 @@ public class VersionAnd2DTest {
     public void data3dBiomesRoundTrip() {
         int[] biomes = new int[256];
         for (int i = 0; i < 256; i++) biomes[i] = 1 + (i % 5);
-        byte[] section = BedrockChunk.buildData3DBiomeSection(biomes, 24);
+        boolean[] present = new boolean[24];
+        java.util.Arrays.fill(present, 0, 10, true);
+        byte[] section = BedrockChunk.buildData3DBiomeSection(biomes, present);
         byte[] data = new byte[512 + section.length];
         System.arraycopy(section, 0, data, 512, section.length);
         int[] heights = new int[256];
@@ -82,7 +85,9 @@ public class VersionAnd2DTest {
         // single value round trip
         int[] single = new int[256];
         for (int i = 0; i < 256; i++) single[i] = 190;
-        byte[] singleSection = BedrockChunk.buildData3DBiomeSection(single, 16);
+        boolean[] singlePresent = new boolean[16];
+        java.util.Arrays.fill(singlePresent, true);
+        byte[] singleSection = BedrockChunk.buildData3DBiomeSection(single, singlePresent);
         byte[] singleData = new byte[512 + singleSection.length];
         System.arraycopy(singleSection, 0, singleData, 512, singleSection.length);
         int[] parsedSingle = new int[256];

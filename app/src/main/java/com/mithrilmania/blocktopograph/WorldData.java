@@ -165,18 +165,52 @@ public class WorldData {
         db.delete(getChunkDataKey(x, z, type, dimension, subChunk, asSubChunk));
     }
 
-    public void removeFullChunk(int x, int z, Dimension dimension) {
-        var iterator = db.iterator();
-        int count = 0;
+    public void removeFullChunk(int x, int z, Dimension dimension) throws WorldDBException {
+        this.openDB();
+        // Remove modern actor payloads referenced by this chunk's digp record.
+        try {
+            byte[] digest = getActorDigest(x, z, dimension);
+            if (digest != null) {
+                for (int i = 0; i + 8 <= digest.length; i += 8) {
+                    byte[] token = java.util.Arrays.copyOfRange(digest, i, i + 8);
+                    db.delete(getActorDataKey(token));
+                }
+            }
+        } catch (Exception ignored) {
+        }
+        db.delete(getActorDigestKey(x, z, dimension));
+
         var compareKey = getChunkDataKey(x, z, ChunkTag.DATA_2D, dimension, (byte) 0, false);
         int baseKeyLength = dimension == Dimension.OVERWORLD ? 8 : 12;
-        for (iterator.seekToFirst(); iterator.isValid() && count < 800; iterator.next(), count++) {
+        List<byte[]> toDelete = new ArrayList<>();
+        var iterator = db.iterator();
+        for (iterator.seekToFirst(); iterator.isValid(); iterator.next()) {
             byte[] key = iterator.getKey();
-            if (key.length > baseKeyLength && key.length <= baseKeyLength + 3 &&
+            if (key != null && key.length > baseKeyLength && key.length <= baseKeyLength + 3 &&
                     IntStream.range(0, baseKeyLength).allMatch(i -> key[i] == compareKey[i]))
-                db.delete(key);
+                toDelete.add(key);
         }
         iterator.close();
+        for (byte[] key : toDelete) db.delete(key);
+    }
+
+    private static byte[] getActorDigestKey(int x, int z, Dimension dimension) {
+        int len = dimension == Dimension.OVERWORLD ? 12 : 16;
+        byte[] key = new byte[len];
+        key[0] = 'd'; key[1] = 'i'; key[2] = 'g'; key[3] = 'p';
+        System.arraycopy(getReversedBytes(x), 0, key, 4, 4);
+        System.arraycopy(getReversedBytes(z), 0, key, 8, 4);
+        if (dimension != Dimension.OVERWORLD) {
+            System.arraycopy(getReversedBytes(dimension.id), 0, key, 12, 4);
+        }
+        return key;
+    }
+
+    private static byte[] getActorDataKey(byte[] actorToken) {
+        byte[] key = new byte[11 + 8];
+        System.arraycopy("actorprefix".getBytes(), 0, key, 0, 11);
+        System.arraycopy(actorToken, 0, key, 11, 8);
+        return key;
     }
 
     /**
@@ -186,15 +220,7 @@ public class WorldData {
     @Nullable
     public byte[] getActorDigest(int x, int z, Dimension dimension) throws WorldDBException, WorldDBLoadException {
         this.openDB();
-        int len = dimension == Dimension.OVERWORLD ? 12 : 16;
-        byte[] key = new byte[len];
-        key[0] = 'd'; key[1] = 'i'; key[2] = 'g'; key[3] = 'p';
-        System.arraycopy(getReversedBytes(x), 0, key, 4, 4);
-        System.arraycopy(getReversedBytes(z), 0, key, 8, 4);
-        if (dimension != Dimension.OVERWORLD) {
-            System.arraycopy(getReversedBytes(dimension.id), 0, key, 12, 4);
-        }
-        return db.get(key);
+        return db.get(getActorDigestKey(x, z, dimension));
     }
 
     /**
@@ -204,10 +230,26 @@ public class WorldData {
     public byte[] getActorData(@Nullable byte[] actorToken) throws WorldDBException {
         if (actorToken == null || actorToken.length != 8) return null;
         this.openDB();
-        byte[] key = new byte[11 + 8];
-        System.arraycopy("actorprefix".getBytes(), 0, key, 0, 11);
-        System.arraycopy(actorToken, 0, key, 11, 8);
-        return db.get(key);
+        return db.get(getActorDataKey(actorToken));
+    }
+
+    public void writeActorDigest(int x, int z, Dimension dimension, @Nullable byte[] digest) throws WorldDBException {
+        this.openDB();
+        byte[] key = getActorDigestKey(x, z, dimension);
+        if (digest == null || digest.length < 8) db.delete(key);
+        else db.put(key, digest);
+    }
+
+    public void writeActorData(@Nullable byte[] actorToken, byte[] payload) throws WorldDBException {
+        if (actorToken == null || actorToken.length != 8) return;
+        this.openDB();
+        db.put(getActorDataKey(actorToken), payload);
+    }
+
+    public void removeActorData(@Nullable byte[] actorToken) throws WorldDBException {
+        if (actorToken == null || actorToken.length != 8) return;
+        this.openDB();
+        db.delete(getActorDataKey(actorToken));
     }
 
     public Chunk getChunk(int cX, int cZ, Dimension dimension, boolean createIfMissing, Version createOfVersion) {
