@@ -45,6 +45,7 @@ public final class BedrockChunk extends Chunk {
 
     private final int[] mHeights = new int[256];
     private final int[] mBiomes = new int[256];
+    private final boolean[] mHeightsFromTerrain = new boolean[256];
     private boolean mHasStoredHeights;
 
     BedrockChunk(WorldData worldData, Version version, int chunkX, int chunkZ, Dimension dimension,
@@ -94,7 +95,7 @@ public final class BedrockChunk extends Chunk {
             if (data3d != null && data3d.length >= DATA3D_MIN_LENGTH) {
                 mData3D = data3d;
                 m2dTag = ChunkTag.DATA_3D;
-                parseData3D(mData3D, mHeights, mBiomes);
+                parseData3D(mData3D, mHeights, mBiomes, mMinY);
                 mHasStoredHeights = true;
             } else if (data2d != null) {
                 mData2D = data2d;
@@ -110,6 +111,7 @@ public final class BedrockChunk extends Chunk {
                 if (mVersion.usesData3D()) {
                     m2dTag = ChunkTag.DATA_3D;
                     mData3D = new byte[DATA3D_MIN_LENGTH];
+                    java.util.Arrays.fill(mHeights, mMinY);
                     java.util.Arrays.fill(mBiomes, 1);
                     mHasStoredHeights = true;
                     mBiomesDirty = true;
@@ -150,10 +152,11 @@ public final class BedrockChunk extends Chunk {
         data[pos + 1] = (byte) (value >> 8);
     }
 
-    static void parseData3D(byte[] data, int[] heights, int[] biomes) {
+    static void parseData3D(byte[] data, int[] heights, int[] biomes, int minY) {
         if (data == null || data.length < DATA3D_MIN_LENGTH) return;
+        // Data3D stores heights relative to the dimension's minimum Y.
         for (int i = 0; i < 256; i++) {
-            heights[i] = readShortLE(data, i * 2);
+            heights[i] = readShortLE(data, i * 2) + minY;
         }
         java.util.Arrays.fill(biomes, 1); // plains fallback
         parseData3DBiomes(data, biomes);
@@ -237,8 +240,13 @@ public final class BedrockChunk extends Chunk {
         }
     }
 
-    static void writeHeights(byte[] data, int[] heights) {
-        for (int i = 0; i < 256; i++) writeShortLE(data, i * 2, heights[i]);
+    static void writeHeights(byte[] data, int[] heights, int minY) {
+        for (int i = 0; i < 256; i++) {
+            int stored = heights[i] - minY;
+            if (stored < 0) stored = 0;
+            if (stored > 32767) stored = 32767;
+            writeShortLE(data, i * 2, stored);
+        }
     }
 
     static byte[] buildData3DBiomeSection(int[] biomes, int storageCount) {
@@ -365,24 +373,29 @@ public final class BedrockChunk extends Chunk {
     }
 
     private int computeHeightFromTerrain(int x, int z) {
-        for (int y = mMaxY - 1; y >= mMinY; y--) {
-            if (getBlockTemplate(x, y, z, 0) != BlockTemplates.getAirTemplate()) {
-                return y + 1;
+        for (int which = mMaxSubChunk - 1; which >= mMinSubChunk; which--) {
+            TerrainSubChunk subChunk = getSubChunk(which, false);
+            if (subChunk == null) continue;
+            for (int innerY = 15; innerY >= 0; innerY--) {
+                if (subChunk.getBlockTemplate(x, innerY, z, 0) != BlockTemplates.getAirTemplate()) {
+                    return (which << 4) + innerY + 1;
+                }
             }
         }
-        return 0;
+        return mMinY;
     }
 
     @Override
     public int getHeightMapValue(int x, int z) {
         if (mIsVoid || x < 0 || z < 0 || x >= 16 || z >= 16) return 0;
-        if (!mHasStoredHeights) {
-            int idx = get2dOffset(x, z);
+        int idx = get2dOffset(x, z);
+        // Missing or zeroed heightmaps (seen in real 1.18+ chunks and legacy-data chunks)
+        // must fall back to scanning the terrain for the highest non-air block.
+        if (!mHeightsFromTerrain[idx] && (!mHasStoredHeights || mHeights[idx] <= mMinY)) {
             mHeights[idx] = computeHeightFromTerrain(x, z);
-            mHasStoredHeights = true;
-            return mHeights[idx];
+            mHeightsFromTerrain[idx] = true;
         }
-        return mHeights[get2dOffset(x, z)];
+        return mHeights[idx];
     }
 
     private void setHeightMapValue(int x, int z, int height) {
@@ -470,7 +483,7 @@ public final class BedrockChunk extends Chunk {
         if (template != BlockTemplates.getAirTemplate() && currentHeight < y + 1) {
             setHeightMapValue(x, z, y + 1);
         } else if (template == BlockTemplates.getAirTemplate() && currentHeight == y + 1) {
-            int height = 0;
+            int height = mMinY;
             for (int h = y - 1; h >= mMinY; h--) {
                 if (getBlockTemplate(x, h, z) != BlockTemplates.getAirTemplate()) {
                     height = h + 1;
@@ -560,7 +573,7 @@ public final class BedrockChunk extends Chunk {
         ensure2dBufferForWrite();
         if (m2dTag == ChunkTag.DATA_3D) {
             if (mHeightsDirty) {
-                writeHeights(mData3D, mHeights);
+                writeHeights(mData3D, mHeights, mMinY);
             }
             if (mBiomesDirty) {
                 byte[] heightsPart = new byte[DATA3D_MIN_LENGTH];

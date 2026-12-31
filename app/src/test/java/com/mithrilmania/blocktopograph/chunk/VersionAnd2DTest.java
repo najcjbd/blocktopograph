@@ -49,9 +49,9 @@ public class VersionAnd2DTest {
     public void data3dSingleBiome() {
         byte[] data = new byte[512 + 1 + 4 + 15];
         for (int i = 0; i < 256; i++) {
-            int h = i - 64;
-            data[i * 2] = (byte) h;
-            data[i * 2 + 1] = (byte) (h >> 8);
+            int stored = i;
+            data[i * 2] = (byte) stored;
+            data[i * 2 + 1] = (byte) (stored >> 8);
         }
         data[512] = 1;
         data[513] = (byte) (191 & 0xff);
@@ -60,7 +60,7 @@ public class VersionAnd2DTest {
         data[516] = (byte) ((191 >> 24) & 0xff);
         int[] heights = new int[256];
         int[] biomes = new int[256];
-        BedrockChunk.parseData3D(data, heights, biomes);
+        BedrockChunk.parseData3D(data, heights, biomes, -64);
         for (int i = 0; i < 256; i++) {
             assertEquals(i - 64, heights[i]);
             assertEquals(191, biomes[i]);
@@ -76,7 +76,7 @@ public class VersionAnd2DTest {
         System.arraycopy(section, 0, data, 512, section.length);
         int[] heights = new int[256];
         int[] parsed = new int[256];
-        BedrockChunk.parseData3D(data, heights, parsed);
+        BedrockChunk.parseData3D(data, heights, parsed, -64);
         assertArrayEquals(biomes, parsed);
 
         // single value round trip
@@ -86,7 +86,7 @@ public class VersionAnd2DTest {
         byte[] singleData = new byte[512 + singleSection.length];
         System.arraycopy(singleSection, 0, singleData, 512, singleSection.length);
         int[] parsedSingle = new int[256];
-        BedrockChunk.parseData3D(singleData, new int[256], parsedSingle);
+        BedrockChunk.parseData3D(singleData, new int[256], parsedSingle, -64);
         assertArrayEquals(single, parsedSingle);
     }
 
@@ -142,9 +142,15 @@ public class VersionAnd2DTest {
         byte[] data = new byte[512];
         int[] heights = new int[256];
         for (int i = 0; i < 256; i++) heights[i] = i - 64;
-        BedrockChunk.writeHeights(data, heights);
+        BedrockChunk.writeHeights(data, heights, -64);
         int[] parsed = new int[256];
-        BedrockChunk.parseData3D(data, parsed, new int[256]);
+        BedrockChunk.parseData3D(data, parsed, new int[256], -64);
         assertArrayEquals(heights, parsed);
+        byte[] legacy = new byte[512];
+        int[] legacyHeights = new int[256];
+        for (int i = 0; i < 256; i++) legacyHeights[i] = i;
+        BedrockChunk.writeHeights(legacy, legacyHeights, 0);
+        BedrockChunk.parseData3D(legacy, parsed, new int[256], 0);
+        assertArrayEquals(legacyHeights, parsed);
     }
 }

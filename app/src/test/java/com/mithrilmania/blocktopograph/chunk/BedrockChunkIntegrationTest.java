@@ -170,6 +170,35 @@ public class BedrockChunkIntegrationTest {
     }
 
     @Test
+    public void zeroHeightmapFallsBackToTerrainAndRoundTrips() throws Exception {
+        FakeWorldData wd = new FakeWorldData(loadFixture());
+        byte[] data3d = wd.getChunkData(CHUNK_X, CHUNK_Z, ChunkTag.DATA_3D, Dimension.OVERWORLD, (byte) 0, false);
+        assertNotNull(data3d);
+        byte[] zeroed = java.util.Arrays.copyOf(data3d, data3d.length);
+        java.util.Arrays.fill(zeroed, 0, 512, (byte) 0);
+        wd.writeChunkData(CHUNK_X, CHUNK_Z, ChunkTag.DATA_3D, Dimension.OVERWORLD, (byte) 0, false, zeroed);
+
+        Chunk chunk = Chunk.create(wd, CHUNK_X, CHUNK_Z, Dimension.OVERWORLD, false, null);
+        // Stored height 0 in Data3D means minY (-64); real chunks with terrain still
+        // carry an all-zero heightmap, so the map must derive it from terrain.
+        int actualTop = chunk.getHighestBlockYUnderAt(5, 5, chunk.getHeightLimit() - 1);
+        assertTrue(actualTop > chunk.getMinY());
+        assertEquals(actualTop + 1, chunk.getHeightMapValue(5, 5));
+
+        Block glass = BlockTemplates.getOfType("minecraft:glass")[0].getBlock();
+        chunk.setBlock(5, 200, 5, 0, glass);
+        assertEquals(201, chunk.getHeightMapValue(5, 5));
+        chunk.save();
+
+        byte[] saved = wd.getChunkData(CHUNK_X, CHUNK_Z, ChunkTag.DATA_3D, Dimension.OVERWORLD, (byte) 0, false);
+        assertNotNull(saved);
+        int stored = (short) ((saved[(5 << 4 | 5) * 2] & 0xff) | ((saved[(5 << 4 | 5) * 2 + 1] & 0xff) << 8));
+        assertEquals(201 - chunk.getMinY(), stored);
+        Chunk reloaded = Chunk.create(wd, CHUNK_X, CHUNK_Z, Dimension.OVERWORLD, false, null);
+        assertEquals(201, reloaded.getHeightMapValue(5, 5));
+    }
+
+    @Test
     public void readEarly118ChunkWithZeroBitSubchunk() throws Exception {
         FakeWorldData wd = new FakeWorldData(loadFixture("/chunk_1_18_0.bin"));
         Chunk chunk = Chunk.create(wd, 0, -1608, Dimension.OVERWORLD, false, null);
