@@ -166,7 +166,9 @@ public class World implements Serializable {
                         //    dimensions.put(dimension, dimensions.get(dimension) + 1);
                         //}
                         byte[] val = iterator.getValue();
-                        versions.put(val[0], versions.get(val[0]) + 1);
+                        if (val != null && val.length > 0) {
+                            versions.put(val[0] & 0xff, versions.get(val[0] & 0xff) + 1);
+                        }
                     }
                 }
                 iterator.close();

@@ -94,12 +94,32 @@ public class LegacyChunksIntegrationTest {
         assertEquals(1, chunk.getHeightMapValue(0, 0));
         assertEquals(5, chunk.getBiome(0, 0));
         chunk.setBiome(1, 1, 4);
+        com.mithrilmania.blocktopograph.block.Block glass =
+                com.mithrilmania.blocktopograph.block.BlockTemplates.getOfType("minecraft:glass")[0].getBlock();
+        chunk.setBlock(2, 4, 3, 0, glass);
+        assertEquals(5, chunk.getHeightMapValue(2, 3));
         chunk.save();
         byte[] written = wd.get(0, 0, ChunkTag.V0_9_LEGACY_TERRAIN, Dimension.OVERWORLD, (byte) 0, false);
         assertNotNull(written);
         assertEquals(4, written[0x14100 + ((1 << 4) | 1) * 4] & 0xff);
+        assertEquals(5, written[0x14000 + ((3 << 4) | 2)] & 0xff);
         Chunk reloaded = Chunk.create(wd, 0, 0, Dimension.OVERWORLD, false, null);
+        assertTrue(reloaded instanceof PocketChunk);
+        assertFalse(reloaded.isVoid());
+        assertEquals("legacy id", 20, written[(((2 << 4) | 3) << 7) | 4] & 0xff);
+        assertEquals("block direct", "minecraft:glass",
+                com.mithrilmania.blocktopograph.block.LegacyBlockCompat
+                        .toBlock(com.mithrilmania.blocktopograph.block.KnownBlockRepr.B_20_0_GLASS).getName());
         assertEquals(4, reloaded.getBiome(1, 1));
+        assertEquals("written len", 0x14500, written.length);
+        assertEquals("reloaded height scan", 5, reloaded.getHeightMapValue(2, 3));
+        assertEquals("bestblock", com.mithrilmania.blocktopograph.block.KnownBlockRepr.B_20_0_GLASS,
+                com.mithrilmania.blocktopograph.block.KnownBlockRepr.getBestBlock(20, 0));
+        assertEquals("template id", "minecraft:glass",
+                com.mithrilmania.blocktopograph.block.LegacyBlockCompat
+                        .toTemplate(com.mithrilmania.blocktopograph.block.KnownBlockRepr.B_20_0_GLASS).getBlock().getName());
+        assertEquals("minecraft:glass", reloaded.getBlockTemplate(2, 4, 3, 0).getBlock().getName());
+        assertEquals(5, reloaded.getHeightMapValue(2, 3));
     }
 
     @Test

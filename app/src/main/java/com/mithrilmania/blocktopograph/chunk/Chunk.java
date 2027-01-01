@@ -53,6 +53,9 @@ public abstract class Chunk {
                     if (createOfVersion == Version.V1_18_PLUS) {
                         worldData.writeChunkData(chunkX, chunkZ, ChunkTag.VERSION, dimension, (byte) 0, false,
                                 new byte[]{(byte) Version.V1_18_PLUS.id});
+                    } else if (createOfVersion == Version.V1_16_PLUS) {
+                        worldData.writeChunkData(chunkX, chunkZ, ChunkTag.VERSION, dimension, (byte) 0, false,
+                                new byte[]{(byte) Version.V1_16_PLUS.id});
                     } else {
                         worldData.writeChunkData(chunkX, chunkZ, ChunkTag.VERSION_PRE16, dimension, (byte) 0, false, new byte[]{0xf});
                     }

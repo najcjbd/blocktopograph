@@ -1,0 +1,101 @@
+name: Android CI
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK components
+        run: sdkmanager "platforms;android-30" "platforms;android-29" "build-tools;30.0.3" "ndk;21.4.7075529"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Run JVM unit tests and build debug APK
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon testDebugUnitTest assembleDebug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-debug
+          path: app/build/outputs/apk/debug/app-debug.apk
+
+  emulator-smoke:
+    needs: unit-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK components
+        run: sdkmanager "platforms;android-30" "platforms;android-29" "build-tools;30.0.3" "ndk;21.4.7075529"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build debug APK
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
+
+      - name: Smoke test on Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
+          script: |
+            set -e
+            adb install -r app/build/outputs/apk/debug/app-debug.apk
+            adb shell pm grant rbq2012.blocktopograph android.permission.READ_EXTERNAL_STORAGE || true
+            adb shell pm grant rbq2012.blocktopograph android.permission.WRITE_EXTERNAL_STORAGE || true
+            adb shell am start -W -n rbq2012.blocktopograph/com.mithrilmania.blocktopograph.worldlist.WorldItemListActivity
+            sleep 8
+            PID=$(adb shell pidof rbq2012.blocktopograph | tr -d '\r')
+            echo "App PID: $PID"
+            test -n "$PID"
+            adb shell dumpsys activity activities | grep -E "mResumedActivity|topResumedActivity" || true
+            adb exec-out screencap -p > /tmp/emulator-smoke.png
+            if adb logcat -d -t 800 | grep -E "FATAL EXCEPTION|AndroidRuntime: Process: rbq2012.blocktopograph"; then
+              echo "App crashed on emulator"
+              adb logcat -d -t 800
+              exit 1
+            fi
+            echo "Emulator smoke test passed"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: emulator-smoke-screenshot
+          path: /tmp/emulator-smoke.png
+          if-no-files-found: ignore

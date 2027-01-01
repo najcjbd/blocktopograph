@@ -48,7 +48,17 @@ public class NBTChunkData extends ChunkData {
     public void load() throws WorldData.WorldDBLoadException, WorldData.WorldDBException, IOException {
         Chunk chunk = this.chunk.get();
         if (chunk == null) return;
-        if (dataType == ChunkTag.ENTITY && loadModernActors(chunk)) return;
+        if (dataType == ChunkTag.ENTITY) {
+            if (loadModernActors(chunk)) return;
+            loadFromByteArray(chunk.getWorldData().getChunkData(chunk.mChunkX, chunk.mChunkZ, dataType, chunk.mDimension, (byte) 0, false));
+            if ((tags == null || tags.isEmpty()) && chunk.mVersion == Version.V1_18_PLUS) {
+                // New/empty 1.18+ chunks store actors in digp/actorprefix, not the legacy 0x32 record.
+                tags = new ArrayList<>();
+                mOriginalActors.clear();
+                mModernActors = true;
+            }
+            return;
+        }
         loadFromByteArray(chunk.getWorldData().getChunkData(chunk.mChunkX, chunk.mChunkZ, dataType, chunk.mDimension, (byte) 0, false));
     }
 
@@ -78,13 +88,6 @@ public class NBTChunkData extends ChunkData {
                 mModernActors = true;
                 return true;
             }
-        }
-        if (chunk.mVersion == Version.V1_18_PLUS) {
-            // 1.18+ actors are stored as individual actorprefix records; avoid creating a legacy 0x32 record.
-            tags = new ArrayList<>();
-            mOriginalActors.clear();
-            mModernActors = true;
-            return true;
         }
         return false;
     }

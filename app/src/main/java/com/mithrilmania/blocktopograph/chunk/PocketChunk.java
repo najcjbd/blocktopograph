@@ -170,7 +170,19 @@ public final class PocketChunk extends Chunk {
         if ((offset & 1) == 1) raw = (raw & 0x0f) | ((repr.subId & 0x0f) << 4);
         else raw = (raw & 0xf0) | (repr.subId & 0x0f);
         mData.put(metaOffset, (byte) raw);
+        updateStoredHeight(x, z);
         mDirty = true;
+    }
+
+    private void updateStoredHeight(int x, int z) {
+        int height = 0;
+        for (int yy = 127; yy >= 0; yy--) {
+            if ((mData.get(POS_BLOCK_IDS + getOffset(x, yy, z)) & 0xff) != 0) {
+                height = yy + 1;
+                break;
+            }
+        }
+        mData.put(POS_HEIGHTMAP + get2dOffset(x, z), (byte) height);
     }
 
     @Override

@@ -96,7 +96,45 @@ public final class LegacyBlockCompat {
         CompoundTag states = buildStates(block);
         OldBlock oldBlock = new OldBlock(new OldBlockType(block.getName()), states, block.getStateVersion());
         KnownBlockRepr repr = oldBlock.getLegacyBlock();
+        if (repr != null && repr != KnownBlockRepr.B_0_0_AIR) return repr;
+        KnownBlockRepr colored = resolveColoredLegacy(block.getName());
+        if (colored != null) return colored;
         return repr != null ? repr : KnownBlockRepr.B_0_0_AIR;
+    }
+
+    private static final String[] COLOR_NAMES = {
+            "white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray",
+            "light_gray", "cyan", "purple", "blue", "brown", "green", "red", "black"
+    };
+
+    private static final Map<String, String> COLORED_LEGACY_BASES = new java.util.HashMap<>();
+
+    static {
+        COLORED_LEGACY_BASES.put("wool", "minecraft:wool");
+        COLORED_LEGACY_BASES.put("carpet", "minecraft:carpet");
+        COLORED_LEGACY_BASES.put("concrete", "minecraft:concrete");
+        COLORED_LEGACY_BASES.put("concrete_powder", "minecraft:concretePowder");
+        COLORED_LEGACY_BASES.put("stained_glass", "minecraft:stained_glass");
+        COLORED_LEGACY_BASES.put("stained_glass_pane", "minecraft:stained_glass_pane");
+        COLORED_LEGACY_BASES.put("hard_stained_glass", "minecraft:hard_stained_glass");
+        COLORED_LEGACY_BASES.put("hard_stained_glass_pane", "minecraft:hard_stained_glass_pane");
+    }
+
+    @Nullable
+    private static KnownBlockRepr resolveColoredLegacy(@Nullable String name) {
+        if (name == null) return null;
+        String bare = name.startsWith("minecraft:") ? name.substring("minecraft:".length()) : name;
+        for (int i = 0; i < COLOR_NAMES.length; i++) {
+            String prefix = COLOR_NAMES[i] + "_";
+            if (bare.startsWith(prefix)) {
+                String base = COLORED_LEGACY_BASES.get(bare.substring(prefix.length()));
+                if (base != null) {
+                    KnownBlockRepr repr = KnownBlockRepr.getBlockNew(base, i);
+                    if (repr != null) return repr;
+                }
+            }
+        }
+        return null;
     }
 
     @NonNull

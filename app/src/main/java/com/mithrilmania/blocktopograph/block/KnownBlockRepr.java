@@ -3,7 +3,6 @@ package com.mithrilmania.blocktopograph.block;
 import android.content.res.AssetManager;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
-import android.util.SparseArray;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -1133,12 +1132,12 @@ public enum KnownBlockRepr implements NamedBitmapProviderHandle, NamedBitmapProv
     B_4475_7_sea_pickle("minecraft:sea_pickle", "", 4475, 7, "blocks/observer.png", 0xff10C38e, false);
 
     private static final Map<String, KnownBlockRepr> byDataName = new HashMap<>();
-    private static final SparseArray<KnownBlockRepr[]> blockMap;
+    private static final HashMap<Integer, KnownBlockRepr[]> blockMap;
     private static final Map<String, Integer> nameService;
     private static final Map<String, KnownBlockRepr[]> resolver;
 
     static {
-        blockMap = new SparseArray<>();
+        blockMap = new HashMap<>();
         nameService = new HashMap<>(256);
         resolver = new HashMap<>(256);
         KnownBlockRepr[] subMap;

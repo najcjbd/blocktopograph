@@ -95,7 +95,6 @@ class AnalyzeTask extends AsyncTask<Void, Void, Rect> {
 
         // Iterate over all items.
         try {
-            db.put(new byte[]{0, 1, 2, 3, 0, 1, 2, 3, 118}, new byte[]{0});
             Iterator iterator = db.iterator();
             boolean cancelled = false;
             int loopCount = 0;
@@ -118,6 +117,7 @@ class AnalyzeTask extends AsyncTask<Void, Void, Rect> {
                 // Wrong dim.
                 if (verKeyLenOfDim == 13 && dimension.id != byteBuffer.getInt()) continue;
                 byte[] value = iterator.getValue();
+                if (value == null || value.length == 0) continue;
                 Version version = Version.getVersion(value);
                 // Record unsupported stuff and skip.
                 switch (version) {
@@ -178,8 +178,8 @@ class AnalyzeTask extends AsyncTask<Void, Void, Rect> {
         if (rect != null) {
             rect.left *= 16;
             rect.top *= 16;
-            rect.right *= 16 + 15;
-            rect.bottom *= 16 + 15;
+            rect.right = rect.right * 16 + 15;
+            rect.bottom = rect.bottom * 16 + 15;
         }
         return rect;
     }

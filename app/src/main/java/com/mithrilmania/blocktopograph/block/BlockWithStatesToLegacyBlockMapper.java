@@ -1,6 +1,5 @@
 package com.mithrilmania.blocktopograph.block;
 
-import android.util.Pair;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -14,6 +13,16 @@ import java.util.Hashtable;
 import java.util.List;
 
 public class BlockWithStatesToLegacyBlockMapper {
+
+    public static final class Pair<A, B> {
+        public final A first;
+        public final B second;
+
+        public Pair(A first, B second) {
+            this.first = first;
+            this.second = second;
+        }
+    }
 
     private static Hashtable<String, Pair<CompoundTag, KnownBlockRepr>[]> mMapTypeToBlocks;
 
@@ -4787,28 +4796,49 @@ public class BlockWithStatesToLegacyBlockMapper {
 
     @Nullable
     public static KnownBlockRepr getBestRepr(@NonNull OldBlock oldBlock) {
-        Pair<CompoundTag, KnownBlockRepr>[] list = mMapTypeToBlocks.get(oldBlock.getBlockType());
+        String type = oldBlock.getBlockType();
+        Pair<CompoundTag, KnownBlockRepr>[] list = mMapTypeToBlocks.get(type);
+        if (list == null && type != null) {
+            if (type.startsWith("minecraft:")) list = mMapTypeToBlocks.get(type.substring("minecraft:".length()));
+            else list = mMapTypeToBlocks.get("minecraft:" + type);
+        }
         if (list == null || list.length <= 0)
             // Already the best we can d for now.
             return null;
-        String[] checks = new String[]{"color", "type", "direction"};
-        ArrayList<Tag> tags = oldBlock.getStates().getValue();
-        List<Pair<CompoundTag, KnownBlockRepr>> range = new ArrayList<>(list.length);
-        range.addAll(Arrays.asList(list));
-        for (String check : checks) {
-            List<Pair<CompoundTag, KnownBlockRepr>> rangeNew = new ArrayList<>(range.size());
-            for (Tag tag : tags) {
-                if (tag.getName().contains(check)) {
-                    for (Pair<CompoundTag, KnownBlockRepr> pair : range) {
-                        if (tag.equals(pair.first)) {
-                            rangeNew.add(pair);
-                            break;
-                        }
+        CompoundTag states = oldBlock.getStates();
+        KnownBlockRepr best = null;
+        int bestScore = -1;
+        for (Pair<CompoundTag, KnownBlockRepr> pair : list) {
+            ArrayList<Tag> required = pair.first == null ? null : pair.first.getValue();
+            int score = 0;
+            boolean matches = true;
+            if (required != null) {
+                for (Tag req : required) {
+                    Tag actual = states == null ? null : states.getChildTagByKey(req.getName());
+                    if (actual == null || !stateValueEquals(actual, req)) {
+                        matches = false;
+                        break;
                     }
+                    score++;
                 }
             }
-            if (rangeNew.size() > 0) range = rangeNew;
+            if (matches && score > bestScore) {
+                best = pair.second;
+                bestScore = score;
+            }
         }
-        return range.get(0).second;
+        return best != null ? best : list[0].second;
+    }
+
+    private static boolean stateValueEquals(@NonNull Tag a, @NonNull Tag b) {
+        if (a.getType() == b.getType()) {
+            return java.util.Objects.equals(a.getValue(), b.getValue());
+        }
+        Object va = a.getValue();
+        Object vb = b.getValue();
+        if (va instanceof Number && vb instanceof Number) {
+            return ((Number) va).longValue() == ((Number) vb).longValue();
+        }
+        return String.valueOf(va).equals(String.valueOf(vb));
     }
 }

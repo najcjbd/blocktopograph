@@ -165,6 +165,27 @@ public class ModernNBTTest {
     }
 
     @Test
+    public void legacyEntityRecordInModernChunkStillReadable() throws Exception {
+        FakeWorldData wd = new FakeWorldData();
+        wd.records.put(FakeWorldData.chunkKey(7, 8, ChunkTag.VERSION, Dimension.OVERWORLD), new byte[]{39});
+        byte[] actor = loadResource("/actor_item_1_21.bin");
+        wd.records.put(FakeWorldData.chunkKey(7, 8, ChunkTag.ENTITY, Dimension.OVERWORLD), actor);
+
+        Chunk chunk = Chunk.create(wd, 7, 8, Dimension.OVERWORLD, false, null);
+        NBTChunkData data = chunk.getEntity();
+        data.load();
+        assertEquals(1, data.tags.size());
+        assertEquals("minecraft:item",
+                ((StringTag) ((CompoundTag) data.tags.get(0)).getChildTagByKey("identifier")).getValue());
+        ((CompoundTag) data.tags.get(0)).getValue().add(new IntTag("LegacyEdit", 1));
+        data.write();
+        assertNotNull(wd.records.get(FakeWorldData.chunkKey(7, 8, ChunkTag.ENTITY, Dimension.OVERWORLD)));
+        CompoundTag saved = (CompoundTag) DataConverter.read(
+                wd.records.get(FakeWorldData.chunkKey(7, 8, ChunkTag.ENTITY, Dimension.OVERWORLD))).get(0);
+        assertEquals(Integer.valueOf(1), ((IntTag) saved.getChildTagByKey("LegacyEdit")).getValue());
+    }
+
+    @Test
     public void blockEntityNbtLoadEditSave() throws Exception {
         FakeWorldData wd = new FakeWorldData();
         wd.records.put(FakeWorldData.chunkKey(5, 6, ChunkTag.VERSION, Dimension.OVERWORLD), new byte[]{39});
